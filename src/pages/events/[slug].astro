@@ -3,10 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Countdown from '../../components/Countdown.astro';
 import { getCollection, render } from 'astro:content';
 import { longDate, time } from '../../lib/format';
-import { endsAt } from '../../lib/events';
+import { endsAt, getEvents } from '../../lib/events';
 
 export async function getStaticPaths() {
-  return (await getCollection('events')).filter((e) => !e.data.sample).map((e) => ({ params: { slug: e.id }, props: { e } }));
+  return (await getEvents()).all.map((e) => ({ params: { slug: e.id }, props: { e } }));
 }
 const { e } = Astro.props;
 const d = e.data;

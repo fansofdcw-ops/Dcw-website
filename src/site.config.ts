@@ -11,6 +11,9 @@ export const site = {
   handle: '@DCW2017',
   // Square links (paste real ones here once created in Square)
   shopLink: '#',
+  // One Square ticket link shared by every regular Synergy show.
+  // PPVs and special events use their own ticketLink in their event file.
+  synergyTicketLink: '',
   // Social links: leave '' to hide an icon
   socials: {
     facebook: 'https://facebook.com/',
