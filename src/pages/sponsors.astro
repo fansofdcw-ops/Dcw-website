@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
+import SponsorCta from '../components/SponsorCta.astro';
 import { site, sponsor } from '../site.config';
 
 // Diamond Partner packages. Each level includes everything in the one before it.
@@ -85,7 +86,7 @@ const legends = ['Scott Armstrong', 'Brian Armstrong', 'Dr. Tom Prichard', 'Al S
               <dl class="cmp__m">
                 {rows.map(([label, ...vals]) => vals[tiers.indexOf(t)] && <><dt>{label}</dt><dd>{vals[tiers.indexOf(t)]}</dd></>)}
               </dl>
-              <a href="#inquire" class={t.core ? 'btn' : 'btn btn--ghost'} data-tier={t.name}>Choose {t.name.split(' ')[1]}</a>
+              <SponsorCta tier={t.name} cls={t.core ? 'btn' : 'btn btn--ghost'} label={`Sign up · ${t.price}/mo`} />
             </div>
           ))}
         </div>
@@ -128,7 +129,7 @@ const legends = ['Scott Armstrong', 'Brian Armstrong', 'Dr. Tom Prichard', 'Al S
       </div>
       <div class="ppv__cta reveal">
         <p>Your business becomes part of the show: every piece of promotion, content and live experience tied directly to your brand.</p>
-        <a href="#inquire" class="btn" data-tier="PPV Title Sponsor">Claim a pay-per-view</a>
+        <SponsorCta tier="PPV Title Sponsor" label="Claim a pay-per-view" />
       </div>
     </div>
   </section>
@@ -156,7 +157,7 @@ const legends = ['Scott Armstrong', 'Brian Armstrong', 'Dr. Tom Prichard', 'Al S
             <dt>DCW events</dt><dd>Occasional mentions at DCW events recognizing your support of the academy.</dd>
             <dt>Experience</dt><dd>2–4 tickets per month, invitations to training sessions and special events, and meet the students you sponsor.</dd>
           </dl>
-          <a href="#inquire" class="btn btn--ghost" data-tier="Next Generation Partner">Become a partner</a>
+          <SponsorCta tier="Next Generation Partner" cls="btn btn--ghost" label="Become a partner" />
         </div>
         <div class="acad__card acad__card--up">
           <span class="eyebrow">Upgrade</span>
@@ -170,7 +171,7 @@ const legends = ['Scott Armstrong', 'Brian Armstrong', 'Dr. Tom Prichard', 'Al S
             <li>Quarterly impact videos showing student progress and program growth</li>
           </ul>
           <p class="acad__note">Positions your business as a leading supporter of youth development and community growth in the region.</p>
-          <a href="#inquire" class="btn" data-tier="Program Partner">Become a Program Partner</a>
+          <SponsorCta tier="Program Partner" label="Become a Program Partner" />
         </div>
       </div>
     </div>

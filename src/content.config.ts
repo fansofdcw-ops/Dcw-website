@@ -45,6 +45,8 @@ const events = defineCollection({
     city: z.string(),
     address: z.string().optional(),
     ticketLink: z.string().optional(), // Square payment link
+    vipLink: z.string().optional(), // optional VIP / guest-experience Square link (second button)
+    vipLabel: z.string().optional(), // button text for vipLink
     priceFrom: z.number().optional(),
     prices: z.array(z.object({ tier: z.string(), price: z.number() })).default([]),
     admission: z.string().optional(), // e.g. "Free with an unopened toy ($10+ value)"

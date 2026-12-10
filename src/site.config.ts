@@ -31,6 +31,20 @@ export const sponsor = {
   contactTitle: 'Owner, Diamond Championship Wrestling',
   phone: '(251) 709-1515',
   packet: '/downloads/DCW-Sponsorship-Package-2027.pdf',
+  // Square sign-up links for each package (leave '' to send people to the inquiry form instead)
+  links: {
+    'Diamond Select': 'https://square.link/u/Xc9WfcoC',
+    'Diamond Signature': 'https://square.link/u/6sXsVwXm',
+    'Diamond Premier': 'https://square.link/u/jHzeXPeF',
+    'PPV Title Sponsor': 'https://square.link/u/FhpIewXF',
+    'Next Generation Partner': 'https://square.link/u/UTd84z0A',
+    'Program Partner': 'https://square.link/u/jm3r7owj',
+  } as Record<string, string>,
+};
+
+// Diamond Mine Wrestling Academy
+export const academy = {
+  monthlyLink: 'https://square.link/u/fsUZ63nh', // Square link for monthly academy dues
 };
 
 // DCW Synergy, the weekly show on YouTube

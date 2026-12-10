@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Form from '../components/Form.astro';
+import { academy } from '../site.config';
 ---
 <Base title="Diamond Mine Wrestling Academy" description="Train to become a professional wrestler at the Diamond Mine Wrestling Academy, home of DCW. Beginners welcome.">
   <section class="ah">
@@ -11,7 +12,7 @@ import Form from '../components/Form.astro';
         <span class="eyebrow">The official school of DCW</span>
         <h1 class="display ah__title"><span class="steel-text">Pressure makes</span> <span class="ah__blue">diamonds</span></h1>
         <p class="ah__sub">Real ring time, real coaching, and a real path to the DCW roster. No experience needed, just the will to show up and work.</p>
-        <div class="ah__btns"><a href="#tryouts" class="btn">Apply for tryouts</a><a href="#program" class="btn btn--ghost">The program</a></div>
+        <div class="ah__btns"><a href="#tryouts" class="btn">Apply for tryouts</a><a href="#program" class="btn btn--ghost">The program</a>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn btn--ghost" target="_blank" rel="noopener">Current students: pay dues</a>}</div>
       </div>
     </div>
   </section>
@@ -31,7 +32,7 @@ import Form from '../components/Form.astro';
   <section class="section section--ink">
     <div class="wrap info reveal-stagger">
       <div class="box"><span class="eyebrow">Schedule</span><ul><li><b>Tuesday</b> 6 PM to 9 PM</li><li><b>Thursday</b> 6 PM to 9 PM</li><li><b>Saturday</b> 10 AM to 1 PM</li></ul><p class="tbd">Sample times. Replace with the real schedule.</p></div>
-      <div class="box"><span class="eyebrow">Tuition</span><p class="price"><b class="display">$000</b> / month</p><p>Includes all classes and open ring time. Ask about payment plans.</p><p class="tbd">Sample price.</p></div>
+      <div class="box"><span class="eyebrow">Tuition</span><p class="price"><b class="display">$000</b> / month</p><p>Includes all classes and open ring time. Ask about payment plans.</p><p class="tbd">Sample price.</p>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn" target="_blank" rel="noopener">Pay monthly dues</a>}</div>
       <div class="box"><span class="eyebrow">What to bring</span><ul><li>Athletic clothes and wrestling or court shoes</li><li>Water and a towel</li><li>Signed waiver (provided at tryout)</li><li>Must be 18+, or 16+ with a parent's signature</li></ul></div>
     </div>
   </section>
@@ -87,6 +88,7 @@ import Form from '../components/Form.astro';
   .steps p { margin: 0; color: var(--muted); }
   .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
   .box { padding: 2rem; background: var(--panel); border: 1px solid var(--line); }
+  .box .btn { margin-top: 1.2rem; }
   .box ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; color: var(--silver); }
   .box li { padding-left: 1.2rem; position: relative; }
   .box li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; background: var(--blue-bright); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }

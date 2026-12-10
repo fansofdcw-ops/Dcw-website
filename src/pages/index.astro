@@ -61,7 +61,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
           </div>
           <Countdown to={n.data.date} />
           {n.data.ticketLink
-            ? <TicketButton e={n} cls="btn btn--steel" label={`Tickets${n.data.priceFrom ? ` from $${n.data.priceFrom}` : ''}`} />
+            ? <TicketButton e={n} cls="btn btn--steel" label={n.data.priceFrom ? `Tickets from $${n.data.priceFrom}` : 'Get tickets'} />
             : <a href={`/events/${n.id}/`} class="btn btn--steel">{n.data.admission ? 'Free with a toy' : n.data.priceFrom ? `Tickets from $${n.data.priceFrom}` : 'Details'}</a>}
         </div>
       </div>
@@ -124,6 +124,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
               <p class="feat__where">{n.data.venue}<br />{n.data.address && <>{n.data.address}, </>}{n.data.city}</p>
               <div class="hero__btns" style="animation:none">
                 <TicketButton e={n} label="Get tickets" />
+                {n.data.vipLink && <a href={n.data.vipLink} class="btn btn--steel" target="_blank" rel="noopener">{n.data.vipLabel ?? 'VIP experience'}</a>}
                 <a href={`/events/${n.id}/`} class={n.data.ticketLink ? 'btn btn--ghost' : 'btn'}>Event details</a>
               </div>
               <p class="feat__note">Card subject to change.</p>

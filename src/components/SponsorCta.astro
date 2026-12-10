@@ -1,0 +1,19 @@
+---
+// Sponsor sign-up button. If the package has a Square link (site.config.ts -> sponsor.links)
+// it opens Square checkout; a small "Questions?" link still jumps to the inquiry form.
+import { sponsor } from '../site.config';
+interface Props { tier: string; label: string; cls?: string }
+const { tier, label, cls = 'btn' } = Astro.props;
+const link = sponsor.links[tier];
+---
+<div class="scta">
+  {link
+    ? <a href={link} class={cls} target="_blank" rel="noopener">{label}</a>
+    : <a href="#inquire" class={cls} data-tier={tier}>{label}</a>}
+  {link && <a href="#inquire" class="scta__ask" data-tier={tier}>Questions first? Ask us →</a>}
+</div>
+<style>
+  .scta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .scta__ask { font-size: 0.85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .scta__ask:hover { color: #fff; }
+</style>
