@@ -4,14 +4,15 @@ import Countdown from '../components/Countdown.astro';
 import WrestlerCard from '../components/WrestlerCard.astro';
 import SynergyBand from '../components/SynergyBand.astro';
 import { getCollection } from 'astro:content';
+import { getEvents, endsAt } from '../lib/events';
 import { month, day, weekday, time, longDate, initials, shortDate, monthYear } from '../lib/format';
 
-const now = new Date();
-const events = (await getCollection('events'))
-  .filter((e) => e.data.date >= now)
-  .sort((a, b) => +a.data.date - +b.data.date);
-const next = events[0];
-const later = events.slice(1, 4);
+// Build blocks for the next two shows; the page shows the first that hasn't ended.
+const { upcoming } = await getEvents();
+const next = upcoming[0];
+const nextTwo = upcoming.slice(0, 2);
+const later = upcoming.slice(1, 4);
+const exp = (e: (typeof upcoming)[number]) => endsAt(e).toISOString();
 
 const roster = await getCollection('roster');
 const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
@@ -35,7 +36,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         </h1>
         <p class="hero__tag">Where legends are cut. Hard-hitting, family-friendly, unforgettable nights of pro wrestling.</p>
         <div class="hero__btns">
-          <a href={next ? `/events/` : '/events/'} class="btn">Get tickets</a>
+          <a href="/events/" class="btn">Upcoming shows</a>
           <a href="/roster/" class="btn btn--ghost">Meet the roster</a>
         </div>
       </div>
@@ -45,23 +46,25 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <span class="hero__spark" aria-hidden="true"></span>
       </div>
     </div>
-    {next && (
-      <div class="wrap">
+    {nextTwo.map((n) => (
+      <div class="wrap" data-next="bar" data-expires={exp(n)}>
         <div class="nextbar">
           <div class="nextbar__date">
-            <span class="nextbar__m">{month(next.data.date)}</span>
-            <span class="nextbar__d display">{day(next.data.date)}</span>
+            <span class="nextbar__m">{month(n.data.date)}</span>
+            <span class="nextbar__d display">{day(n.data.date)}</span>
           </div>
           <div class="nextbar__info">
-            <span class="eyebrow">{next.data.kind === 'PPV' ? 'Next pay-per-view' : 'Next live event'}</span>
-            <h2 class="display">{next.data.title}</h2>
-            <p>{next.data.venue} · {next.data.city} · Bell {time(next.data.date)}{next.data.tapings > 0 && ` · Synergy taping`}</p>
+            <span class="eyebrow">{n.data.kind === 'PPV' ? 'Next pay-per-view' : 'Next live event'}</span>
+            <h2 class="display">{n.data.title}</h2>
+            <p>{n.data.venue} · {n.data.city} · Bell {time(n.data.date)}{n.data.tapings > 0 && ` · Synergy taping`}</p>
           </div>
-          <Countdown to={next.data.date} />
-          <a href={next.data.ticketLink ?? '/events/'} class="btn btn--steel">Tickets{next.data.priceFrom ? ` from $${next.data.priceFrom}` : ''}</a>
+          <Countdown to={n.data.date} />
+          {n.data.ticketLink
+            ? <a href={n.data.ticketLink} class="btn btn--steel">Tickets{n.data.priceFrom ? ` from $${n.data.priceFrom}` : ''}</a>
+            : <a href={`/events/${n.id}/`} class="btn btn--steel">{n.data.admission ? 'Free with a toy' : 'Details'}</a>}
         </div>
       </div>
-    )}
+    ))}
   </section>
 
   <!-- ============ TICKER ============ -->
@@ -70,49 +73,75 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       {[0, 1].map(() => (
         <span>
           {next && <>Next show · {next.data.title} · {month(next.data.date)} {day(next.data.date)} <i>◆</i></>}
-          Tickets on sale now <i>◆</i> Diamond Mine Academy tryouts open <i>◆</i> New merch drop <i>◆</i> Synergy · Tuesdays 7 PM CT on YouTube <i>◆</i>
+          Live events twice a month <i>◆</i> Diamond Mine Academy tryouts open <i>◆</i> New merch drop <i>◆</i> Synergy · Tuesdays 7 PM CT on YouTube <i>◆</i>
         </span>
       ))}
     </div>
   </div>
 
-  <!-- ============ FIGHT CARD ============ -->
-  {next && (
-    <section class="section">
+  <!-- ============ NEXT SHOW ============ -->
+  {nextTwo.map((n) => (
+    <section class="section" data-next="show" data-expires={exp(n)}>
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">{longDate(next.data.date)}</span>
-            <h2 class="display section-title">The card is <span class="steel-text">stacked</span></h2>
+            <span class="eyebrow">{longDate(n.data.date)}</span>
+            {n.data.card.length > 0
+              ? <h2 class="display section-title">The card is <span class="steel-text">stacked</span></h2>
+              : <h2 class="display section-title">{n.data.title}</h2>}
           </div>
           <a href="/events/" class="link-arrow">Full schedule →</a>
         </div>
-        <div class="card reveal-stagger">
-          {next.data.card.map((m, i) => {
-            const [a, b] = m.match.split(/\s+vs\.?\s+/i);
-            return (
-              <article class:list={['bout', { 'bout--main': i === 0, 'bout--title': m.title }]}>
-                {m.stipulation && <span class="bout__stip">{i === 0 ? 'Main event · ' : ''}{m.stipulation}</span>}
-                <div class="bout__row">
-                  <span class="bout__name display">{a}</span>
-                  <span class="bout__vs display">VS</span>
-                  <span class="bout__name bout__name--r display">{b ?? 'TBA'}</span>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-        {later.length > 0 && (
-          <div class="upcoming reveal-stagger">
-            {later.map((e) => (
-              <a href={`/events/${e.id}/`} class:list={["up", { "up--ppv": e.data.kind === "PPV" }]}>
-                <span class="up__date"><b class="display">{day(e.data.date)}</b>{month(e.data.date)}</span>
-                <span class="up__info">{e.data.kind === 'PPV' && <em class="up__ppv">PPV · Live stream</em>}<b class="display">{e.data.title}</b><span>{weekday(e.data.date)} · {e.data.venue}, {e.data.city}</span></span>
-                <span class="up__go">Tickets →</span>
-              </a>
-            ))}
+        {n.data.card.length > 0 ? (
+          <div class="card reveal-stagger">
+            {n.data.card.map((m, i) => {
+              const [a, b] = m.match.split(/\s+vs\.?\s+/i);
+              return (
+                <article class:list={['bout', { 'bout--main': i === 0, 'bout--title': m.title }]}>
+                  {m.stipulation && <span class="bout__stip">{i === 0 ? 'Main event · ' : ''}{m.stipulation}</span>}
+                  <div class="bout__row">
+                    <span class="bout__name display">{a}</span>
+                    <span class="bout__vs display">VS</span>
+                    <span class="bout__name bout__name--r display">{b ?? 'TBA'}</span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div class="feat reveal">
+            {n.data.flyer && <a href={`/events/${n.id}/`} class="feat__flyer"><img src={n.data.flyer} alt={`${n.data.title} flyer`} loading="lazy" /></a>}
+            <div class="feat__info">
+              <span class="eyebrow">{n.data.kind === 'PPV' ? 'Pay-per-view' : 'Live event'}{n.data.tapings > 0 && ' · Synergy taping'}</span>
+              <h3 class="display">{n.data.title}</h3>
+              {n.data.admission && <p class="feat__adm">{n.data.admission}</p>}
+              <dl>
+                <div><dt>Doors</dt><dd class="display">{n.data.doors ?? 'TBA'}</dd></div>
+                <div><dt>Bell</dt><dd class="display">{time(n.data.date)}</dd></div>
+              </dl>
+              <p class="feat__where">{n.data.venue}<br />{n.data.address && <>{n.data.address}, </>}{n.data.city}</p>
+              <div class="hero__btns" style="animation:none">
+                {n.data.ticketLink && <a href={n.data.ticketLink} class="btn">Get tickets</a>}
+                <a href={`/events/${n.id}/`} class={n.data.ticketLink ? 'btn btn--ghost' : 'btn'}>Event details</a>
+              </div>
+              <p class="feat__note">Card subject to change.</p>
+            </div>
           </div>
         )}
+      </div>
+    </section>
+  ))}
+
+  {later.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap upcoming reveal-stagger">
+        {later.map((e) => (
+          <a href={`/events/${e.id}/`} class:list={["up", { "up--ppv": e.data.kind === "PPV" }]} data-expires={exp(e)}>
+            <span class="up__date"><b class="display">{day(e.data.date)}</b>{month(e.data.date)}</span>
+            <span class="up__info">{e.data.kind === 'PPV' && <em class="up__ppv">PPV · Live stream</em>}<b class="display">{e.data.title}</b><span>{weekday(e.data.date)} · {e.data.venue}, {e.data.city}</span></span>
+            <span class="up__go">Details →</span>
+          </a>
+        ))}
       </div>
     </section>
   )}
@@ -295,6 +324,18 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   .up--ppv { border-top-color: var(--gold); }
   .up__go { grid-column: 1 / -1; font: 700 0.78rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); }
 
+  .feat { display: grid; grid-template-columns: minmax(0, 0.9fr) 1fr; gap: 3rem; align-items: center; }
+  .feat__flyer img { width: 100%; border: 1px solid var(--line); box-shadow: 0 40px 80px -24px rgba(0,0,0,0.9), 0 0 60px -20px rgba(43,140,240,0.5); transform: rotate(-2deg); transition: transform 0.5s var(--ease); }
+  .feat__flyer:hover img { transform: rotate(0) scale(1.02); }
+  .feat__info h3 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 0.6rem 0 1rem; }
+  .feat__adm { display: inline-block; margin: 0 0 1.2rem; padding: 0.6rem 1rem; font: 700 0.85rem var(--font-head); letter-spacing: 0.12em; text-transform: uppercase; color: #0b1a0d; background: #7fe08a; }
+  .feat dl { display: flex; gap: 1px; background: var(--line); border: 1px solid var(--line); width: fit-content; margin: 0 0 1.2rem; }
+  .feat dl div { background: var(--panel); padding: 0.8rem 1.4rem; }
+  .feat dt { font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
+  .feat dd { margin: 0; font-size: 2rem; color: #fff; }
+  .feat__where { color: var(--silver); margin: 0; }
+  .feat__note { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
+
   /* ---------- champions ---------- */
   .champs { background: radial-gradient(50% 60% at 50% 0%, rgba(217,165,32,0.12), transparent 70%), var(--ink); }
   .champs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
@@ -350,6 +391,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     .nextbar :global(.cd), .nextbar .btn { grid-column: 1 / -1; }
     .roster { grid-template-columns: repeat(2, 1fr); }
     .champs__grid, .news, .upcoming { grid-template-columns: 1fr; }
+    .feat { grid-template-columns: 1fr; gap: 2rem; }
+    .feat__flyer { max-width: 460px; }
     .academy__in { grid-template-columns: 1fr; gap: 2rem; }
   }
   @media (max-width: 560px) {

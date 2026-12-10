@@ -30,6 +30,20 @@ const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.ta
     <Footer />
     {showSampleFlag && <div class="sample-flag">Preview · sample content</div>}
     <script>
+      // The site is pre-built, so shows that ended since the last update are removed here.
+      const now = Date.now();
+      document.querySelectorAll<HTMLElement>('[data-expires]').forEach((el) => {
+        if (Date.parse(el.dataset.expires!) <= now) el.remove();
+      });
+      // Where several "next show" blocks were built, show only the first one left.
+      const groups = new Map<string, HTMLElement[]>();
+      document.querySelectorAll<HTMLElement>('[data-next]').forEach((el) => {
+        const g = el.dataset.next!;
+        groups.set(g, [...(groups.get(g) ?? []), el]);
+      });
+      groups.forEach((els) => els.forEach((el, i) => (el.hidden = i > 0)));
+    </script>
+    <script>
       // Reveal sections as they scroll into view
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),

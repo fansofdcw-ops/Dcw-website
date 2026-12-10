@@ -1,12 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { month, day, weekday, time } from '../lib/format';
+import { endsAt } from '../lib/events';
 interface Props { e: CollectionEntry<'events'>; past?: boolean }
 const { e, past = false } = Astro.props;
 const d = e.data;
 const ppv = d.kind === 'PPV';
 ---
-<article class:list={['ev', { 'ev--ppv': ppv, 'ev--past': past }]}>
+<article class:list={['ev', { 'ev--ppv': ppv, 'ev--past': past }]} data-expires={past ? undefined : endsAt(e).toISOString()}>
   <a href={`/events/${e.id}/`} class="ev__date" aria-label={`${d.title} details`}>
     <span class="ev__m">{month(d.date)}</span>
     <b class="display">{day(d.date)}</b>
@@ -28,7 +29,8 @@ const ppv = d.kind === 'PPV';
     ) : (
       <>
         {d.priceFrom && <span class="ev__price">From <b class="display">${d.priceFrom}</b></span>}
-        {d.ticketLink && <a href={d.ticketLink} class="btn">Tickets</a>}
+        {d.admission && !d.priceFrom && <span class="ev__adm">{d.admission}</span>}
+        {d.ticketLink ? <a href={d.ticketLink} class="btn">Tickets</a> : <a href={`/events/${e.id}/`} class="btn">Details</a>}
         {ppv && d.streamLink && <a href={d.streamLink} class="btn btn--steel">Watch live</a>}
       </>
     )}
@@ -53,6 +55,7 @@ const ppv = d.kind === 'PPV';
   .ev p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
   .ev__main { color: var(--silver) !important; font-weight: 500; }
   .ev__act { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .ev__adm { max-width: 220px; font: 700 0.75rem var(--font-head); letter-spacing: 0.12em; text-transform: uppercase; color: #7fe08a; text-align: right; }
   .ev__price { font: 700 0.72rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.1; }
   .ev__price b { display: block; font-size: 1.9rem; color: #fff; font-weight: 400; letter-spacing: 0; }
   @media (max-width: 820px) {

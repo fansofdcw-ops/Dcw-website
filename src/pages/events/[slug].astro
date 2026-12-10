@@ -3,13 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Countdown from '../../components/Countdown.astro';
 import { getCollection, render } from 'astro:content';
 import { longDate, time } from '../../lib/format';
+import { endsAt } from '../../lib/events';
 
 export async function getStaticPaths() {
-  return (await getCollection('events')).map((e) => ({ params: { slug: e.id }, props: { e } }));
+  return (await getCollection('events')).filter((e) => !e.data.sample).map((e) => ({ params: { slug: e.id }, props: { e } }));
 }
 const { e } = Astro.props;
 const d = e.data;
-const past = d.date < new Date();
+const past = +endsAt(e) <= Date.now();
 const ppv = d.kind === 'PPV';
 const { Content } = await render(e);
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.venue} ${d.address ?? ''} ${d.city}`)}`;
@@ -23,15 +24,16 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       <h1 class="display eh__title"><span class={ppv ? 'gold-text' : 'steel-text'}>{d.title}</span></h1>
       <p class="eh__meta display">{longDate(d.date)}</p>
       <p class="eh__sub">{d.venue} · {d.city}{!past && <> · Doors {d.doors ?? 'TBA'} · Bell {time(d.date)} CT</>}</p>
+      {d.admission && <p class="eh__adm">{d.admission}</p>}
       {!past && (
-        <>
+        <div data-expires={endsAt(e).toISOString()}>
           <Countdown to={d.date} />
           <div class="eh__btns">
             {d.ticketLink && <a href={d.ticketLink} class="btn">Get tickets{d.priceFrom ? ` · from $${d.priceFrom}` : ''}</a>}
             {ppv && d.streamLink && <a href={d.streamLink} class="btn btn--steel">Watch live</a>}
-            <a href={mapUrl} class="btn btn--ghost" target="_blank" rel="noopener">Directions</a>
+            <a href={mapUrl} class={d.ticketLink ? 'btn btn--ghost' : 'btn'} target="_blank" rel="noopener">Directions</a>
           </div>
-        </>
+        </div>
       )}
     </div>
   </section>
@@ -62,11 +64,17 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
         <span class="eyebrow">{past ? 'Results' : 'Know before you go'}</span>
         <div class="prose"><Content /></div>
       </div>
-      <aside class="venue reveal">
+      <aside class="side reveal">
+      {d.flyer && <a href={d.flyer} target="_blank" rel="noopener" class="flyer"><img src={d.flyer} alt={`${d.title} event flyer`} loading="lazy" /></a>}
+      <div class="venue">
         <h3 class="display">{d.venue}</h3>
         {d.address && <p>{d.address}</p>}
         <p>{d.city}</p>
         <a href={mapUrl} class="link-arrow" target="_blank" rel="noopener">Open in Maps →</a>
+      </div>
+      {d.partners.length > 0 && (
+        <div class="venue partners"><span class="eyebrow">Event partners</span><ul>{d.partners.map((p) => <li>{p}</li>)}</ul></div>
+      )}
       </aside>
     </div>
   </section>
@@ -99,6 +107,11 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
   .twocol { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
   .prose { color: var(--silver); font-size: 1.08rem; }
   .prose :global(strong) { color: #fff; }
+  .eh__adm { display: inline-block; margin: 0 0 1.4rem; padding: 0.6rem 1rem; font: 700 0.85rem var(--font-head); letter-spacing: 0.12em; text-transform: uppercase; color: #0b1a0d; background: #7fe08a; }
+  .side { display: grid; gap: 1rem; }
+  .flyer img { width: 100%; border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8); transition: transform 0.4s var(--ease); }
+  .flyer:hover img { transform: scale(1.02); }
+  .partners ul { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.4rem; color: var(--silver); }
   .venue { padding: 1.8rem; background: var(--panel); border-top: 3px solid var(--blue); }
   .venue h3 { font-size: 1.8rem; margin-bottom: 0.6rem; }
   .venue p { margin: 0.2rem 0; color: var(--muted); }

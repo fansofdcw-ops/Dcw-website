@@ -2,14 +2,12 @@
 import Base from '../layouts/Base.astro';
 import SynergyCountdown from '../components/SynergyCountdown.astro';
 import YouTube from '../components/YouTube.astro';
-import { getCollection } from 'astro:content';
+import { getEvents, endsAt } from '../lib/events';
 import { synergy } from '../site.config';
 import { month, day, time, weekday } from '../lib/format';
 
 const [latest, ...older] = synergy.episodes;
-const ppvs = (await getCollection('events'))
-  .filter((e) => e.data.kind === 'PPV' && e.data.date >= new Date())
-  .sort((a, b) => +a.data.date - +b.data.date);
+const ppvs = (await getEvents()).upcoming.filter((e) => e.data.kind === 'PPV');
 const placeholders = Array.from({ length: 6 }, (_, i) => i);
 ---
 <Base title="Watch DCW Synergy" description="Watch DCW Synergy every Tuesday at 7 PM Central, free on YouTube, plus DCW pay-per-view live streams.">
@@ -66,7 +64,7 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
       <p class="ppv__intro reveal">Four times a year DCW goes big. Watch every pay-per-view live from home, or get a ticket and be in the building.</p>
       <div class="ppv__list reveal-stagger">
         {ppvs.map((e) => (
-          <article class="pv">
+          <article class="pv" data-expires={endsAt(e).toISOString()}>
             <span class="pv__date"><b class="display">{day(e.data.date)}</b>{month(e.data.date)}</span>
             <div class="pv__info">
               <b class="display">{e.data.title}</b>

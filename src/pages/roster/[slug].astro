@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import WrestlerCard from '../../components/WrestlerCard.astro';
 import { getCollection, render } from 'astro:content';
 import { initials, month, day } from '../../lib/format';
+import { getEvents, endsAt } from '../../lib/events';
 
 export async function getStaticPaths() {
   const roster = await getCollection('roster');
@@ -16,8 +17,8 @@ const { Content } = await render(w);
 const all = await getCollection('roster');
 const more = all.filter((r) => r.id !== w.id && r.data.division === d.division).concat(all.filter((r) => r.id !== w.id && r.data.division !== d.division)).slice(0, 4);
 
-const nextShow = (await getCollection('events'))
-  .filter((e) => e.data.date >= new Date() && e.data.card.some((m) => m.match.toLowerCase().includes(d.name.toLowerCase())))
+const nextShow = (await getEvents()).upcoming
+  .filter((e) => e.data.card.some((m) => m.match.toLowerCase().includes(d.name.toLowerCase())))
   .sort((a, b) => +a.data.date - +b.data.date)[0];
 const nextMatch = nextShow?.data.card.find((m) => m.match.toLowerCase().includes(d.name.toLowerCase()));
 
@@ -70,7 +71,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
 
   {nextShow && nextMatch && (
     <div class="wrap">
-      <a href="/events/" class="pf__next reveal">
+      <a href={`/events/${nextShow.id}/`} class="pf__next reveal" data-expires={endsAt(nextShow).toISOString()}>
         <span class="pf__next-date"><b class="display">{day(nextShow.data.date)}</b>{month(nextShow.data.date)}</span>
         <span><span class="eyebrow">Next match · {nextShow.data.title}</span><b class="display">{nextMatch.match}</b>{nextMatch.stipulation && <em>{nextMatch.stipulation}</em>}</span>
         <span class="btn">Tickets</span>

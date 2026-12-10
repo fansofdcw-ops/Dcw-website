@@ -2,11 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import EventRow from '../../components/EventRow.astro';
-import { getCollection } from 'astro:content';
-const now = new Date();
-const all = await getCollection('events');
-const upcoming = all.filter((e) => e.data.date >= now).sort((a, b) => +a.data.date - +b.data.date);
-const past = all.filter((e) => e.data.date < now).sort((a, b) => +b.data.date - +a.data.date);
+import { getEvents } from '../../lib/events';
+const { upcoming, past } = await getEvents();
 ---
 <Base title="Events & Tickets" description="Upcoming DCW live events and pay-per-views. Get tickets and see past results.">
   <PageHero eyebrow="Live events & pay-per-views" title="Events" accent="& Tickets" sub="DCW is live about twice a month, and every live event tapes two episodes of Synergy. Grab a seat and be part of the show." />
@@ -22,7 +19,10 @@ const past = all.filter((e) => e.data.date < now).sort((a, b) => +b.data.date - 
   <section class="section section--ink">
     <div class="wrap">
       <div class="section-head reveal"><div><span class="eyebrow">Look back</span><h2 class="display section-title">Past events &amp; <span class="steel-text">results</span></h2></div></div>
-      <div class="list reveal-stagger">{past.map((e) => <EventRow e={e} past />)}</div>
+      <div class="list reveal-stagger">
+        {past.map((e) => <EventRow e={e} past />)}
+        {past.length === 0 && <p class="empty">Results from past shows will show up here.</p>}
+      </div>
     </div>
   </section>
   <section class="section">
