@@ -11,7 +11,7 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
         <h2 class="display">First to know. First in line.</h2>
         <p>Show announcements, presale codes and card reveals, straight to your inbox.</p>
       </div>
-      <form class="ftr__form" onsubmit="return false">
+      <form class="ftr__form" data-signup>
         <label class="sr-only" for="email">Email address</label>
         <input id="email" type="email" placeholder="Your email" autocomplete="email" required />
         <button class="btn btn--steel" type="submit">Sign up</button>
@@ -46,6 +46,15 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
     </span>
   </div>
 </footer>
+
+<script>
+  // Email signup gets connected to the newsletter service in step 3
+  document.querySelector<HTMLFormElement>('[data-signup]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = (e.target as HTMLFormElement).querySelector('button')!;
+    btn.textContent = 'Coming soon';
+  });
+</script>
 
 <style>
   .ftr { background: #040507; border-top: 1px solid var(--line); }

@@ -31,5 +31,10 @@ with real info before launch.
 
 ## Publishing
 
-Every change saved to the `main` branch on GitHub is published
-automatically once hosting is connected (step 4 of the plan).
+The site is hosted on Cloudflare (settings in `wrangler.jsonc`) at
+https://dcw2017.com. Every change saved to the `main` branch on GitHub is
+built and published automatically within a minute or two.
+
+Security headers (HTTPS-only, a strict content security policy, no
+framing) are set in `public/_headers`. If you embed something new from
+another website, its address must be added there or the browser will block it.
