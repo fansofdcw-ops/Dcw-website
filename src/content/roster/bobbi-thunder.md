@@ -1,4 +1,5 @@
 ---
+photo: /images/roster/bobbi-thunder.webp
 name: Bobbi Thunder
 division: Women
 titles: [Women's Champion]

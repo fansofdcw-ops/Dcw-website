@@ -18,7 +18,9 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
     return (
       <section class:list={['section', { 'section--ink': i % 2 === 1 }]}>
         <div class="wrap belt reveal">
-          <div class="belt__plate" aria-hidden="true"><span class="display">{initials(name)}</span></div>
+          {w?.data.photo
+            ? <div class="belt__photo"><img src={w.data.photo} alt={name} loading="lazy" /></div>
+            : <div class="belt__plate" aria-hidden="true"><span class="display">{initials(name)}</span></div>}
           <div class="belt__info">
             <span class="eyebrow" style="color:var(--gold)">{c.data.title}</span>
             {c.data.subtitle && <p class="belt__sub">{c.data.subtitle}</p>}
@@ -53,6 +55,8 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
   });
 </script>
 <style>
+  .belt__photo { width: 300px; aspect-ratio: 4 / 5; position: relative; background: radial-gradient(70% 55% at 50% 75%, rgba(217,165,32,0.5), transparent 70%); border-bottom: 3px solid var(--gold); }
+  .belt__photo img { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 30px rgba(0,0,0,0.7)); }
   .belt { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; }
   .belt__plate { width: 200px; height: 200px; display: grid; place-items: center; background: var(--gold-metal); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); filter: drop-shadow(0 0 40px rgba(217,165,32,0.5)); animation: shine 4s ease-in-out infinite; }
   @keyframes shine { 50% { filter: drop-shadow(0 0 70px rgba(217,165,32,0.75)) brightness(1.08); } }
@@ -73,5 +77,5 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
   .hist b { font-size: 1.4rem; color: #fff; font-weight: 400; }
   .hist span { color: var(--muted); font-size: 0.9rem; text-align: right; }
   .hist em { grid-column: 1 / -1; font-style: normal; color: var(--gold); font: 700 0.7rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; }
-  @media (max-width: 700px) { .belt { grid-template-columns: 1fr; gap: 1.5rem; } .belt__plate { width: 140px; height: 140px; } .belt__plate span { font-size: 3rem; } .hist li { grid-template-columns: 1fr; } .hist span { text-align: left; } }
+  @media (max-width: 700px) { .belt { grid-template-columns: 1fr; gap: 1.5rem; } .belt__plate { width: 140px; height: 140px; } .belt__photo { width: min(100%, 320px); } .belt__plate span { font-size: 3rem; } .hist li { grid-template-columns: 1fr; } .hist span { text-align: left; } }
 </style>

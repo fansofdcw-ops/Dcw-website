@@ -106,7 +106,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
   @keyframes drift { to { transform: translateX(-30%); } }
   .pf__in { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; }
   .pf__media { aspect-ratio: 4 / 5; position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 70%), #0b0d12; animation: in-left 1s var(--ease) both; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8); }
-  .pf__media img { width: 100%; height: 100%; object-fit: cover; }
+  .pf__media img { position: absolute; left: 0; bottom: 0; width: 100%; height: 95%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.7)); }
   .pf__ph { position: absolute; inset: 0; display: grid; place-items: center; }
   .pf__ph span { position: absolute; top: 4%; font-size: 15rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.16); }
   .pf__ph svg { position: absolute; bottom: 0; width: 80%; fill: #04050a; }

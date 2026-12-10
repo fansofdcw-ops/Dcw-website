@@ -1,4 +1,5 @@
 ---
+photo: /images/roster/ace-lee-title.webp
 name: Ace Lee
 division: Men
 titles: [Junior Heavyweight Champion]

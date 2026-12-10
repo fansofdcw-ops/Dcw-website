@@ -168,7 +168,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
           const name = w ? w.data.name : c.data.holder;
           return (
             <a href={w ? `/roster/${w.id}/` : '/champions/'} class="champ">
-              <span class="champ__plate" aria-hidden="true"><span class="display">{initials(name)}</span></span>
+              {w?.data.photo
+                ? <span class="champ__photo"><img src={w.data.photo} alt="" loading="lazy" /></span>
+                : <span class="champ__plate" aria-hidden="true"><span class="display">{initials(name)}</span></span>}
               <span class="champ__title">{c.data.title}</span>
               <b class="display champ__name">{name}</b>
               {w?.data.division === 'Tag Team' && w.data.nickname && <span class="champ__since">{w.data.nickname}</span>}
@@ -346,6 +348,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   .champs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
   .champ { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2.4rem 1.5rem 2rem; background: linear-gradient(180deg, #1a1710, #0e0f13 60%); border: 1px solid rgba(217,165,32,0.25); transition: transform 0.4s var(--ease), box-shadow 0.4s, border-color 0.4s; }
   .champ:hover { transform: translateY(-8px); border-color: rgba(217,165,32,0.7); box-shadow: 0 20px 50px -12px rgba(217,165,32,0.35); }
+  .champ__photo { position: relative; width: 100%; aspect-ratio: 1; margin: -1rem 0 1.2rem; background: radial-gradient(60% 55% at 50% 75%, rgba(217,165,32,0.45), transparent 70%); border-bottom: 2px solid rgba(217,165,32,0.6); }
+  .champ__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: transform 0.5s var(--ease); transform-origin: center bottom; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.7)); }
+  .champ:hover .champ__photo img { transform: scale(1.06); }
   .champ__plate { width: 120px; height: 120px; display: grid; place-items: center; background: var(--gold-metal); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); margin-bottom: 1.4rem; transition: transform 0.6s var(--ease); }
   .champ:hover .champ__plate { transform: rotateY(360deg); }
   .champ__plate span { font-size: 2.6rem; color: #2a1d02; margin-top: 0.6rem; }

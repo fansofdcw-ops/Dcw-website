@@ -1,4 +1,5 @@
 ---
+photo: /images/roster/bobby-ford.webp
 name: Bobby Ford
 division: Men
 titles: [Diamond Destiny Champion]

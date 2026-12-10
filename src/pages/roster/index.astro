@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import WrestlerCard from '../../components/WrestlerCard.astro';
 import { getCollection } from 'astro:content';
-const roster = (await getCollection('roster')).sort((a, b) => a.data.order - b.data.order);
+const roster = (await getCollection('roster')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 const divisions = ['Men', 'Women', 'Tag Team'] as const;
 ---
 <Base title="Roster">
