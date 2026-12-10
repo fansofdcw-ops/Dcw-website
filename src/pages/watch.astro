@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro';
 import SynergyCountdown from '../components/SynergyCountdown.astro';
 import YouTube from '../components/YouTube.astro';
 import { getEvents, endsAt } from '../lib/events';
-import { synergy } from '../site.config';
-import { month, day, time, weekday } from '../lib/format';
+import { synergy, replays } from '../site.config';
+import { month, day, time, weekday, shortDate } from '../lib/format';
 
 const [latest, ...older] = synergy.episodes;
 const ppvs = (await getEvents()).upcoming.filter((e) => e.data.kind === 'PPV');
@@ -22,6 +22,7 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
       <div class="wh__btns">
         <a href={synergy.youtubeChannel} class="btn" target="_blank" rel="noopener">Subscribe on YouTube</a>
         {ppvs[0] && <a href="#ppv" class="btn btn--ghost">Pay-per-views</a>}
+        {replays.length > 0 && <a href="#replays" class="btn btn--ghost">PPV replays</a>}
       </div>
     </div>
   </section>
@@ -72,13 +73,26 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
             </div>
             <div class="pv__btns">
               {e.data.streamLink && <a href={e.data.streamLink} class="btn btn--steel">Watch live</a>}
-              {e.data.ticketLink && <a href={e.data.ticketLink} class="btn btn--ghost">Tickets</a>}
-              {!e.data.ticketLink && !e.data.streamLink && <a href={`/events/${e.id}/`} class="btn btn--ghost">Details</a>}
+              {e.data.ticketLink ? <a href={e.data.ticketLink} class="btn btn--ghost">Tickets</a> : <span class="btn soon">Tickets on sale soon</span>}
             </div>
           </article>
         ))}
         {ppvs.length === 0 && <p class="ppv__intro">The next pay-per-view will be announced soon.</p>}
       </div>
+
+      <div id="replays" class="section-head reveal" style="margin-top:4.5rem">
+        <div><span class="eyebrow" style="color:var(--gold)">On demand</span><h2 class="display section-title">Pay-per-view <span class="gold-text">replays</span></h2></div>
+      </div>
+      {replays.length > 0 ? (
+        <div class="rp reveal-stagger">
+          {replays.map((r) => (
+            <figure class="rp__item">
+              <div class="rp__frame"><iframe src={r.embed} title={`${r.title} replay`} loading="lazy" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>
+              <figcaption><b class="display">{r.title}</b><span>{shortDate(new Date(r.date))}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : <p class="ppv__intro">Replays of past pay-per-views will appear here.</p>}
     </div>
   </section>
 
@@ -123,6 +137,14 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
   .pv__date b { display: block; font-size: 2.8rem; color: var(--white); font-weight: 400; line-height: 1; }
   .pv__info b { display: block; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--white); font-weight: 400; }
   .pv__info span { color: var(--muted); font-size: 0.95rem; }
+  .soon { background: rgba(255,255,255,0.06) !important; color: var(--muted) !important; cursor: default; box-shadow: none !important; }
+  .rp { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 1.6rem; }
+  .rp__item { margin: 0; }
+  .rp__frame { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(212,175,55,0.35); }
+  .rp__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .rp__item figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.8rem; }
+  .rp__item figcaption b { font-size: 1.3rem; text-transform: uppercase; }
+  .rp__item figcaption span { color: var(--muted); }
   .pv__btns { display: flex; gap: 0.7rem; flex-wrap: wrap; }
   .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
   .how > div { padding: 2rem; background: var(--panel); border-top: 3px solid var(--blue); }

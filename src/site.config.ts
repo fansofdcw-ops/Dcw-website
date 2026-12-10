@@ -66,6 +66,12 @@ export const synergy = {
   ] as { id: string; title: string; date: string }[],
 };
 
+// Pay-per-view replays on the Watch page. These stay up permanently; newest first.
+// embed = the Dacast iframe "src" link for the replay.
+export const replays: { title: string; date: string; embed: string }[] = [
+  { title: 'All Sales Final 3', date: '2026-11-28', embed: 'https://iframe.dacast.com/vod/761a272c-dd65-f061-e626-902da1dba94b/4a6aeced-d741-4c14-700b-074132637978' },
+];
+
 export const nav = [
   { label: 'Events', href: '/events/' },
   { label: 'Watch', href: '/watch/' },

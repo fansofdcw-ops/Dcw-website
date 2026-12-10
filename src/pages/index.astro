@@ -60,7 +60,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
             <p>{n.data.venue} · {n.data.city} · Bell {time(n.data.date)}{n.data.tapings > 0 && ` · Synergy taping`}</p>
           </div>
           <Countdown to={n.data.date} />
-          {n.data.ticketLink
+          {n.data.ticketLink || n.data.kind === 'PPV'
             ? <TicketButton e={n} cls="btn btn--steel" label={n.data.priceFrom ? `Tickets from $${n.data.priceFrom}` : 'Get tickets'} />
             : <a href={`/events/${n.id}/`} class="btn btn--steel">{n.data.admission ? 'Free with a toy' : n.data.priceFrom ? `Tickets from $${n.data.priceFrom}` : 'Details'}</a>}
         </div>

@@ -31,7 +31,7 @@ const ppv = d.kind === 'PPV';
       <>
         {d.priceFrom && <span class="ev__price">From <b class="display">${d.priceFrom}</b></span>}
         {d.admission && !d.priceFrom && <span class="ev__adm">{d.admission}</span>}
-        {d.ticketLink ? <TicketButton e={e} label="Tickets" /> : <a href={`/events/${e.id}/`} class="btn">Details</a>}
+        {d.ticketLink || ppv ? <TicketButton e={e} label="Tickets" /> : <a href={`/events/${e.id}/`} class="btn">Details</a>}
         {ppv && d.streamLink && <a href={d.streamLink} class="btn btn--steel">Watch live</a>}
       </>
     )}
