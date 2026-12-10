@@ -46,6 +46,7 @@ const events = defineCollection({
     address: z.string().optional(),
     ticketLink: z.string().optional(), // Square payment link
     priceFrom: z.number().optional(),
+    prices: z.array(z.object({ tier: z.string(), price: z.number() })).default([]),
     admission: z.string().optional(), // e.g. "Free with an unopened toy ($10+ value)"
     flyer: z.string().optional(), // path under /public, e.g. /images/events/name.webp
     partners: z.array(z.string()).default([]), // sponsors shown on the event page

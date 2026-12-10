@@ -25,6 +25,11 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       <p class="eh__meta display">{longDate(d.date)}</p>
       <p class="eh__sub">{d.venue} · {d.city}{!past && <> · Doors {d.doors ?? 'TBA'} · Bell {time(d.date)} CT</>}</p>
       {d.admission && <p class="eh__adm">{d.admission}</p>}
+      {d.prices.length > 0 && (
+        <div class="tiers">
+          {d.prices.map((t) => <div class:list={{ 'tiers--vip': t.price >= 50 }}><span>{t.tier}</span><b class="display">${t.price}</b></div>)}
+        </div>
+      )}
       {!past && (
         <div data-expires={endsAt(e).toISOString()}>
           <Countdown to={d.date} />
@@ -108,6 +113,11 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
   .prose { color: var(--silver); font-size: 1.08rem; }
   .prose :global(strong) { color: #fff; }
   .eh__adm { display: inline-block; margin: 0 0 1.4rem; padding: 0.6rem 1rem; font: 700 0.85rem var(--font-head); letter-spacing: 0.12em; text-transform: uppercase; color: #0b1a0d; background: #7fe08a; }
+  .tiers { display: flex; gap: 1px; background: var(--line); border: 1px solid var(--line); width: fit-content; margin: 0 0 1.6rem; flex-wrap: wrap; }
+  .tiers div { background: rgba(14,16,22,0.9); padding: 0.8rem 1.4rem; }
+  .tiers span { display: block; font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
+  .tiers b { font-size: 2rem; color: #fff; font-weight: 400; }
+  .tiers .tiers--vip span { color: var(--gold); }
   .side { display: grid; gap: 1rem; }
   .flyer img { width: 100%; border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8); transition: transform 0.4s var(--ease); }
   .flyer:hover img { transform: scale(1.02); }

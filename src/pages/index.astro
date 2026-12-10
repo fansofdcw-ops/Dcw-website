@@ -61,7 +61,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
           <Countdown to={n.data.date} />
           {n.data.ticketLink
             ? <a href={n.data.ticketLink} class="btn btn--steel">Tickets{n.data.priceFrom ? ` from $${n.data.priceFrom}` : ''}</a>
-            : <a href={`/events/${n.id}/`} class="btn btn--steel">{n.data.admission ? 'Free with a toy' : 'Details'}</a>}
+            : <a href={`/events/${n.id}/`} class="btn btn--steel">{n.data.admission ? 'Free with a toy' : n.data.priceFrom ? `Tickets from $${n.data.priceFrom}` : 'Details'}</a>}
         </div>
       </div>
     ))}
@@ -115,6 +115,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
               <span class="eyebrow">{n.data.kind === 'PPV' ? 'Pay-per-view' : 'Live event'}{n.data.tapings > 0 && ' · Synergy taping'}</span>
               <h3 class="display">{n.data.title}</h3>
               {n.data.admission && <p class="feat__adm">{n.data.admission}</p>}
+              {n.data.prices.length > 0 && <p class="feat__prices">{n.data.prices.map((t) => <span><b class="display">${t.price}</b> {t.tier}</span>)}</p>}
               <dl>
                 <div><dt>Doors</dt><dd class="display">{n.data.doors ?? 'TBA'}</dd></div>
                 <div><dt>Bell</dt><dd class="display">{time(n.data.date)}</dd></div>
@@ -333,6 +334,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   .feat dl div { background: var(--panel); padding: 0.8rem 1.4rem; }
   .feat dt { font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
   .feat dd { margin: 0; font-size: 2rem; color: #fff; }
+  .feat__prices { display: flex; gap: 1.4rem; flex-wrap: wrap; margin: 0 0 1.2rem; color: var(--silver); font: 500 0.85rem var(--font-head); letter-spacing: 0.1em; text-transform: uppercase; }
+  .feat__prices b { font-size: 1.6rem; color: #fff; font-weight: 400; letter-spacing: 0; margin-right: 0.2rem; }
   .feat__where { color: var(--silver); margin: 0; }
   .feat__note { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
 
