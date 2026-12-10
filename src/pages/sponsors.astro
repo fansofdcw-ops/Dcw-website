@@ -2,45 +2,221 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
+import { site, sponsor } from '../site.config';
+
+// Diamond Partner packages. Each level includes everything in the one before it.
 const tiers = [
-  { name: 'Ringside', price: '$000', per: 'per show', perks: ['Logo on the event page and flyer', 'Social media shout-out', '2 ringside tickets'] },
-  { name: 'Diamond', price: '$000', per: 'per quarter', perks: ['Everything in Ringside', 'Banner at every live event', 'Logo in every Synergy episode', '30-second read on the pay-per-view'], hot: true },
-  { name: 'Presenting', price: '$000', per: 'per year', perks: ['Everything in Diamond', '"Presented by" naming on a show or title', 'Logo on the ring apron', 'Home page placement on this site'] },
+  { name: 'Diamond Select', price: '$500', best: 'Affordable entry point with guaranteed placement' },
+  { name: 'Diamond Signature', price: '$750', best: 'Consistent brand recognition and engagement', core: true },
+  { name: 'Diamond Premier', price: '$1,000', best: 'Maximum visibility and community engagement' },
 ];
+const rows: [string, string, string, string][] = [
+  ['Commercials', 'One 30-second spot, produced once and reused', 'A new commercial every month: wrestler cameo, owner message or skit', 'Two per month, or one plus a wrestler-driven segment filmed at your business'],
+  ['Airings on DCW Synergy', '2–4 per month', '6–10 per month', '12–20 per month'],
+  ['Placement', 'During the show', 'Mid-show and pre-main event', 'Premium, including main event lead-ins'],
+  ['Facebook', 'One post tagging your business', 'Two posts per month, shared in local community groups', 'Two posts per month, shared in local community groups'],
+  ['Live mic mentions', '', '1–2 per show', '2–3 per show, plus segment sponsorships'],
+  ['Local activation', '', '', 'One in-store appearance or on-site filming per month'],
+  ['Academy', '', '', 'Academy content mention and logo placement'],
+  ['VIP tickets', '', '2 per month for customers or staff', '4–6 per month, plus meet & greets'],
+];
+const ppv = [
+  ['Brand integration', ['Logo on event posters and promo graphics', 'Logo on social ads, posts, tickets and digital listings', 'Verbal recognition in all promotion leading up to the show']],
+  ['Broadcast exposure', ['Premium placement in the opening segment', 'Main event lead-in', 'Closing segment']],
+  ['Live event recognition', ['Opening announcement: "Tonight\'s event is presented by [Your Business]"', 'Multiple live mic mentions throughout the night', 'Recognition during the main event and featured matches']],
+  ['Marketing & promotion', ['Included in every promotional campaign for the event', 'Featured posts across DCW social media', 'Collaborative promotions and giveaways']],
+  ['Local activation', ['Wrestler appearance at your business', 'On-location filming of promo content', 'Cross-promotion: in-store signage, ticket giveaways and more']],
+  ['VIP experience', ['10 VIP tickets to the event', 'Meet & greets with DCW talent', 'Premium seating and event experience']],
+] as const;
+const legends = ['Scott Armstrong', 'Brian Armstrong', 'Dr. Tom Prichard', 'Al Snow', 'Mick Foley', 'Marcel Pringle'];
 ---
-<Base title="Sponsors" description="Sponsor Diamond Championship Wrestling. Reach local fans in the building, on YouTube and on pay-per-view.">
-  <PageHero eyebrow="Partner with DCW" title="Put your brand" accent="in the ring" sub="Every DCW show reaches fans three ways: in the building, on Synergy every week on YouTube, and live on pay-per-view." />
-  <section class="section" style="padding-top:3.5rem">
-    <div class="wrap stats reveal-stagger">
-      <div><b class="display">24</b><span>Live events a year</span></div>
-      <div><b class="display">52</b><span>Synergy episodes a year</span></div>
-      <div><b class="display">4</b><span>Pay-per-views a year</span></div>
-      <div><b class="display">000</b><span>Fans per show (sample)</span></div>
+<Base title="Sponsorship & Media Partnerships" description="Sponsor Diamond Championship Wrestling. Put your business in front of South Alabama's most loyal wrestling audience: live, on TV, and online.">
+  <PageHero eyebrow="2027 Partnership guide" title="Put your brand" accent="in the ring" sub="Put your business in front of South Alabama's most loyal wrestling audience: live, on TV, and online.">
+    <div class="hero-btns">
+      <a href="#packages" class="btn">See packages</a>
+      <a href={sponsor.packet} class="btn btn--ghost" download>Download the 2027 guide (PDF)</a>
+    </div>
+  </PageHero>
+
+  <!-- ===== Who we are ===== -->
+  <section class="section">
+    <div class="wrap who">
+      <div class="reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2 class="display section-title">Gulf Coast tradition, <span class="steel-text">built for today</span></h2>
+      </div>
+      <div class="reveal who__txt">
+        <p>Diamond Championship Wrestling is a locally owned professional wrestling company in South Alabama, delivering high-quality, family-friendly entertainment since 2017. Rooted in the tradition of legends like Bullet Bob Armstrong, DCW blends old-school storytelling with modern production.</p>
+        <p>Our flagship show, DCW Synergy, is filmed at the Bullet Bob Armstrong Memorial Arena and reaches a loyal, growing audience in person and online across Mobile, Baldwin County and beyond.</p>
+      </div>
+    </div>
+    <div class="wrap reach reveal-stagger">
+      <div><span class="reach__ic display">01</span><h3 class="display">Live events</h3><p>Packed, high-energy nights at the arena. Your brand on the mic and in the room.</p></div>
+      <div><span class="reach__ic display">02</span><h3 class="display">Television</h3><p>Commercials that air during DCW Synergy, with premium placement around the biggest moments.</p></div>
+      <div><span class="reach__ic display">03</span><h3 class="display">Digital &amp; social</h3><p>Sponsor posts on DCW's Facebook, shared into local community groups.</p></div>
+      <div><span class="reach__ic display">04</span><h3 class="display">Community</h3><p>The Diamond Mine Wrestling Academy builds discipline, confidence and real-world skills in local talent.</p></div>
+    </div>
+    <div class="wrap legends reveal">
+      <span>Led by veterans · Featuring national names</span>
+      <p>{legends.map((l, i) => <>{i > 0 && <i>◆</i>}<b class="display">{l}</b></>)}</p>
     </div>
   </section>
-  <section class="section section--ink">
+
+  <!-- ===== Monthly packages ===== -->
+  <section id="packages" class="section section--ink">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Packages</span><h2 class="display section-title">Sponsor <span class="steel-text">tiers</span></h2></div><a href="#" class="link-arrow">Download sponsor packet (PDF) →</a></div>
-      <div class="tiers reveal-stagger">
-        {tiers.map((t) => (
-          <div class:list={['tier', { 'tier--hot': t.hot }]}>
-            {t.hot && <span class="tier__badge">Most popular</span>}
-            <h3 class="display">{t.name}</h3>
-            <p class="tier__price"><b class="display">{t.price}</b> {t.per}</p>
-            <ul>{t.perks.map((p) => <li>{p}</li>)}</ul>
-            <a href="#inquire" class={t.hot ? 'btn' : 'btn btn--ghost'}>Get started</a>
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Monthly partnerships</span>
+          <h2 class="display section-title">Diamond partner <span class="steel-text">packages</span></h2>
+          <p class="sub">Each level includes everything in the one before it.</p>
+        </div>
+      </div>
+
+      <div class="cmp reveal" role="table" aria-label="Diamond partner packages compared">
+        <div class="cmp__row cmp__head" role="row">
+          <div role="columnheader"></div>
+          {tiers.map((t) => (
+            <div role="columnheader" class:list={['cmp__tier', { 'cmp__tier--core': t.core }]}>
+              {t.core && <span class="cmp__badge">Core package</span>}
+              <h3 class="display">{t.name}</h3>
+              <p class="cmp__price"><b class="display">{t.price}</b> /month</p>
+              <p class="cmp__best">{t.best}</p>
+              <dl class="cmp__m">
+                {rows.map(([label, ...vals]) => vals[tiers.indexOf(t)] && <><dt>{label}</dt><dd>{vals[tiers.indexOf(t)]}</dd></>)}
+              </dl>
+              <a href="#inquire" class={t.core ? 'btn' : 'btn btn--ghost'} data-tier={t.name}>Choose {t.name.split(' ')[1]}</a>
+            </div>
+          ))}
+        </div>
+        {rows.map(([label, ...vals]) => (
+          <div class="cmp__row" role="row">
+            <div role="rowheader" class="cmp__label">{label}</div>
+            {vals.map((v, i) => (
+              <div role="cell" class:list={['cmp__cell', { 'cmp__cell--core': i === 1, 'cmp__cell--none': !v }]} data-tier={tiers[i].name}>
+                {v || '—'}
+              </div>
+            ))}
           </div>
         ))}
       </div>
-      <p class="tbd">Sample tiers and prices. Replace with DCW's real packages.</p>
+      <p class="fine">Select commercials are shot at the DCW arena or on a quick on-location visit, with basic editing to keep costs down.</p>
     </div>
   </section>
-  <section id="inquire" class="section">
+
+  <!-- ===== PPV title sponsor ===== -->
+  <section class="section ppv">
+    <div class="wrap">
+      <div class="ppv__top reveal">
+        <div>
+          <span class="eyebrow" style="color:var(--gold)">Pay-per-view events</span>
+          <h2 class="display section-title"><span class="gold-text">Exclusive title sponsor</span></h2>
+        </div>
+        <p class="ppv__price"><b class="display gold-text">$1,500</b><span>one-time, per event</span></p>
+      </div>
+      <div class="ppv__banner reveal">
+        <p class="display">"[Event name], presented by <span style="color:var(--gold)">[your business]</span>"</p>
+        <span>Only one presenting sponsor per event. Your name is part of every official reference to the show, from the first poster to the final bell.</span>
+      </div>
+      <div class="ppv__grid reveal-stagger">
+        {ppv.map(([h, items]) => (
+          <div class="ppv__card">
+            <h3 class="display">{h}</h3>
+            <ul>{items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div class="ppv__cta reveal">
+        <p>Your business becomes part of the show: every piece of promotion, content and live experience tied directly to your brand.</p>
+        <a href="#inquire" class="btn" data-tier="PPV Title Sponsor">Claim a pay-per-view</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Academy ===== -->
+  <section class="section section--ink acad">
+    <div class="wrap">
+      <div class="acad__top reveal">
+        <img src="/images/academy-logo.webp" width="457" height="346" alt="Diamond Mine Wrestling Academy" />
+        <div>
+          <span class="eyebrow">Diamond Mine Wrestling Academy</span>
+          <h2 class="display section-title">Invest in the <span class="steel-text">next generation</span></h2>
+          <p class="sub">Community-impact partnerships that directly support students training at the academy, building mentorship, discipline and real opportunities for young people, with recognition for your business every step of the way.</p>
+        </div>
+      </div>
+      <div class="acad__grid reveal-stagger">
+        <div class="acad__card">
+          <span class="eyebrow">Partner level</span>
+          <h3 class="display">Next Generation Partner</h3>
+          <p class="acad__price"><b class="display">$300–$1,000</b> /month</p>
+          <dl>
+            <dt>Student support</dt><dd>Sponsor one or more student scholarships. Recognized as an Official Supporter of the Next Generation.</dd>
+            <dt>Content</dt><dd>Monthly "Future Star Spotlight" video on a student's journey, with your business mentioned in each one.</dd>
+            <dt>Community recognition</dt><dd>Monthly social posts highlighting your support of local youth development.</dd>
+            <dt>DCW events</dt><dd>Occasional mentions at DCW events recognizing your support of the academy.</dd>
+            <dt>Experience</dt><dd>2–4 tickets per month, invitations to training sessions and special events, and meet the students you sponsor.</dd>
+          </dl>
+          <a href="#inquire" class="btn btn--ghost" data-tier="Next Generation Partner">Become a partner</a>
+        </div>
+        <div class="acad__card acad__card--up">
+          <span class="eyebrow">Upgrade</span>
+          <h3 class="display">Program Partner</h3>
+          <p class="acad__price"><b class="display">$1,000+</b> /month</p>
+          <p class="acad__plus">Everything in Next Generation Partner, plus:</p>
+          <ul>
+            <li>Naming rights, e.g. "[Your Business] Future Stars Program"</li>
+            <li>Logo on training shirts and official academy materials</li>
+            <li>Featured in all academy-related content</li>
+            <li>Quarterly impact videos showing student progress and program growth</li>
+          </ul>
+          <p class="acad__note">Positions your business as a leading supporter of youth development and community growth in the region.</p>
+          <a href="#inquire" class="btn" data-tier="Program Partner">Become a Program Partner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works + at a glance ===== -->
+  <section class="section">
+    <div class="wrap glance">
+      <div class="reveal">
+        <span class="eyebrow">Step into the ring</span>
+        <h2 class="display section-title">How it <span class="steel-text">works</span></h2>
+        <ol class="how">
+          <li><b class="display">1</b><div><h3 class="display">Pick your level</h3><p>Choose the package that fits your goals and budget.</p></div></li>
+          <li><b class="display">2</b><div><h3 class="display">Make it yours</h3><p>We'll work with you on custom brand integration that fits your business.</p></div></li>
+          <li><b class="display">3</b><div><h3 class="display">Get in the show</h3><p>We film your content and put your brand in front of the DCW audience.</p></div></li>
+        </ol>
+      </div>
+      <div class="all reveal">
+        <span class="eyebrow">All options at a glance</span>
+        <ul>
+          <li><span>Diamond Select</span><b class="display">$500 /mo</b></li>
+          <li><span>Diamond Signature</span><b class="display">$750 /mo</b></li>
+          <li><span>Diamond Premier</span><b class="display">$1,000 /mo</b></li>
+          <li class="all__gold"><span>PPV Title Sponsor</span><b class="display">$1,500 /event</b></li>
+          <li><span>Next Generation</span><b class="display">$300–$1,000 /mo</b></li>
+          <li><span>Program Partner</span><b class="display">$1,000+ /mo</b></li>
+        </ul>
+        <a href={sponsor.packet} class="link-arrow" download>Download the full guide (PDF) →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Inquiry ===== -->
+  <section id="inquire" class="section section--ink">
     <div class="wrap two">
       <div class="reveal">
-        <span class="eyebrow">Let's talk</span>
-        <h2 class="display section-title">Sponsor <span class="steel-text">inquiry</span></h2>
-        <p class="lead">Tell us about your business and we'll send the full packet and put together a package that fits your budget.</p>
+        <span class="eyebrow">Let's build your partnership</span>
+        <h2 class="display section-title">Talk to <span class="steel-text">DCW</span></h2>
+        <p class="lead">Send a few details and we'll reach out to build a package around your business. Or contact {sponsor.contactName} directly.</p>
+        <div class="direct">
+          <b class="display">{sponsor.contactName}</b>
+          <span>{sponsor.contactTitle}</span>
+          <a href={`tel:${sponsor.phone.replace(/\D/g, '')}`}>{sponsor.phone}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <span>Social media: {site.handle}</span>
+        </div>
       </div>
       <div class="reveal">
         <Form id="sponsor" formName="Sponsor inquiry" submit="Send inquiry" fields={[
@@ -48,32 +224,139 @@ const tiers = [
           { name: 'business', label: 'Business', required: true },
           { name: 'email', label: 'Email', type: 'email', required: true },
           { name: 'phone', label: 'Phone', type: 'tel' },
-          { name: 'tier', label: 'Interested in', options: ['Ringside', 'Diamond', 'Presenting', 'Not sure yet'], full: true },
-          { name: 'message', label: 'Anything else?', type: 'textarea' },
+          { name: 'tier', label: 'Interested in', options: ['Diamond Select', 'Diamond Signature', 'Diamond Premier', 'PPV Title Sponsor', 'Next Generation Partner', 'Program Partner', 'Not sure yet'], full: true },
+          { name: 'message', label: 'Tell us about your business', type: 'textarea' },
         ]} />
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  // Clicking a "Choose" button pre-selects that package in the form
+  document.querySelectorAll<HTMLAnchorElement>('a[data-tier]').forEach((a) => a.addEventListener('click', () => {
+    const sel = document.querySelector<HTMLSelectElement>('#sponsor select[name="tier"]');
+    if (sel) sel.value = a.dataset.tier!;
+  }));
+</script>
+
 <style>
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  .stats > div { background: var(--black); padding: 2rem 1.5rem; text-align: center; }
-  .stats b { display: block; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; color: transparent; background: var(--steel); -webkit-background-clip: text; background-clip: text; font-weight: 400; }
-  .stats span { font: 700 0.75rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
-  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
-  .tier { position: relative; display: flex; flex-direction: column; padding: 2.2rem 2rem; background: var(--panel); border: 1px solid var(--line); transition: transform 0.35s var(--ease); }
-  .tier:hover { transform: translateY(-6px); }
-  .tier--hot { background: radial-gradient(90% 60% at 50% 0%, rgba(21,113,198,0.45), transparent 70%), var(--panel); border-color: rgba(43,140,240,0.6); box-shadow: 0 24px 60px -20px rgba(21,113,198,0.6); }
-  .tier__badge { position: absolute; top: -0.8rem; left: 2rem; font: 700 0.68rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; background: var(--blue-bright); color: #fff; padding: 0.35rem 0.7rem; }
-  .tier h3 { font-size: 2.2rem; }
-  .tier__price { color: var(--muted); margin: 0.6rem 0 1.2rem; }
-  .tier__price b { font-size: 2.6rem; color: #fff; font-weight: 400; }
-  .tier ul { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.6rem; color: var(--silver); flex: 1; }
-  .tier li { padding-left: 1.3rem; position: relative; }
-  .tier li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--blue-bright); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-  .tier .btn { align-self: flex-start; }
-  .tbd { font-size: 0.85rem; color: #c9a000; margin-top: 1rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .sub { color: var(--silver); max-width: 62ch; margin: 1rem 0 0; }
+  .who { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; }
+  .who__txt { color: var(--silver); font-size: 1.12rem; }
+  .who__txt p:first-child { margin-top: 0; }
+  .reach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3.5rem; }
+  .reach > div { padding: 1.8rem; background: var(--panel); border-top: 3px solid var(--blue); transition: transform 0.35s var(--ease), background 0.35s; }
+  .reach > div:hover { transform: translateY(-6px); background: #1a1f2c; }
+  .reach__ic { font-size: 2.6rem; color: transparent; -webkit-text-stroke: 1.5px var(--blue-bright); }
+  .reach h3 { font-size: 1.7rem; margin: 0.3rem 0 0.6rem; }
+  .reach p { margin: 0; color: var(--muted); }
+  .legends { margin-top: 3.5rem; padding: 1.8rem 2rem; text-align: center; border-block: 1px solid var(--line); }
+  .legends > span { font: 700 0.75rem var(--font-head); letter-spacing: 0.24em; text-transform: uppercase; color: var(--blue-bright); }
+  .legends p { margin: 0.8rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.2rem; align-items: center; }
+  .legends b { font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 400; color: transparent; background: var(--steel); -webkit-background-clip: text; background-clip: text; }
+  .legends i { font-style: normal; color: var(--blue); font-size: 0.8rem; }
+
+  /* comparison table */
+  .cmp { border: 1px solid var(--line); background: var(--black); }
+  .cmp__row { display: grid; grid-template-columns: 200px repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .cmp__row:last-child { border-bottom: 0; }
+  .cmp__row:not(.cmp__head):hover { background: rgba(255,255,255,0.02); }
+  .cmp__tier { position: relative; padding: 2rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.4rem; border-left: 1px solid var(--line); }
+  .cmp__tier--core { background: radial-gradient(100% 70% at 50% 0%, rgba(21,113,198,0.45), transparent 75%), #0e1420; box-shadow: inset 0 3px 0 var(--blue-bright); }
+  .cmp__badge { position: absolute; top: -0.75rem; left: 1.5rem; font: 700 0.66rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; background: var(--blue-bright); color: #fff; padding: 0.3rem 0.65rem; }
+  .cmp__tier h3 { font-size: 1.7rem; }
+  .cmp__price { margin: 0; color: var(--muted); }
+  .cmp__price b { font-size: 2.6rem; color: #fff; font-weight: 400; }
+  .cmp__best { margin: 0 0 0.8rem; color: var(--silver); font-size: 0.92rem; flex: 1; }
+  .cmp__tier .btn { align-self: flex-start; padding: 0.75rem 1.2rem; font-size: 0.82rem; }
+  .cmp__label { padding: 1.1rem 1.2rem; font: 700 0.78rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-bright); display: flex; align-items: center; }
+  .cmp__cell { padding: 1.1rem 1.5rem; color: var(--silver); font-size: 0.95rem; border-left: 1px solid var(--line); }
+  .cmp__cell--core { background: rgba(21,113,198,0.07); color: #fff; }
+  .cmp__cell--none { color: #3a404c; }
+  .cmp__m { display: none; }
+  .fine { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
+
+  /* ppv */
+  .ppv { background: radial-gradient(50% 50% at 50% 0%, rgba(217,165,32,0.14), transparent 70%), var(--black); }
+  .ppv__top { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .ppv__price { margin: 0; text-align: right; }
+  .ppv__price b { display: block; font-size: clamp(3.4rem, 7vw, 5.5rem); line-height: 1; font-weight: 400; }
+  .ppv__price span { font: 700 0.75rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .ppv__banner { padding: 2.4rem 2rem; text-align: center; background: linear-gradient(90deg, #120f07, #221a08 50%, #120f07); border: 1px solid rgba(217,165,32,0.4); margin-bottom: 1.4rem; }
+  .ppv__banner p { font-size: clamp(1.6rem, 3.6vw, 2.8rem); color: #fff; margin: 0 0 0.8rem; }
+  .ppv__banner span { color: var(--silver); }
+  .ppv__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .ppv__card { padding: 1.7rem; background: linear-gradient(180deg, #17150f, #0e0f13 70%); border: 1px solid rgba(217,165,32,0.22); transition: transform 0.35s var(--ease), border-color 0.35s; }
+  .ppv__card:hover { transform: translateY(-6px); border-color: rgba(217,165,32,0.6); }
+  .ppv__card h3 { font-size: 1.5rem; color: var(--gold); margin-bottom: 0.9rem; }
+  .ppv__card ul, .acad__card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; color: var(--silver); font-size: 0.95rem; }
+  .ppv__card li, .acad__card li { padding-left: 1.2rem; position: relative; }
+  .ppv__card li::before, .acad__card li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .acad__card li::before { background: var(--blue-bright); }
+  .ppv__cta { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.6rem; padding: 1.6rem 2rem; border-left: 4px solid var(--gold); background: var(--panel); }
+  .ppv__cta p { margin: 0; color: #fff; max-width: 60ch; }
+
+  /* academy */
+  .acad__top { display: grid; grid-template-columns: 260px 1fr; gap: 3rem; align-items: center; margin-bottom: 2.5rem; }
+  .acad__top img { width: 100%; filter: drop-shadow(0 0 30px rgba(43,140,240,0.4)); }
+  .acad__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .acad__card { display: flex; flex-direction: column; padding: 2.2rem; background: var(--panel); border: 1px solid var(--line); }
+  .acad__card--up { background: radial-gradient(90% 60% at 50% 0%, rgba(21,113,198,0.4), transparent 70%), var(--panel); border-color: rgba(43,140,240,0.5); }
+  .acad__card h3 { font-size: 2.1rem; margin-top: 0.4rem; }
+  .acad__price { color: var(--muted); margin: 0.4rem 0 1.4rem; }
+  .acad__price b { font-size: 2.2rem; color: #fff; font-weight: 400; }
+  .acad__card dl { margin: 0 0 1.6rem; display: grid; gap: 0.2rem; flex: 1; }
+  .acad__card dt { font: 700 0.72rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-bright); margin-top: 0.8rem; }
+  .acad__card dd { margin: 0; color: var(--silver); font-size: 0.95rem; }
+  .acad__plus { color: #fff; font-weight: 600; margin: 0 0 0.8rem; }
+  .acad__card ul { margin-bottom: 1.2rem; }
+  .acad__note { color: var(--muted); font-size: 0.92rem; flex: 1; }
+  .acad__card .btn { align-self: flex-start; }
+
+  /* glance */
+  .glance { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3.5rem; align-items: start; }
+  .how { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+  .how li { display: flex; gap: 1.4rem; align-items: flex-start; padding: 1.4rem; background: var(--panel); border-left: 3px solid var(--blue); }
+  .how b { font-size: 3rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--blue-bright); font-weight: 400; }
+  .how h3 { font-size: 1.5rem; }
+  .how p { margin: 0.3rem 0 0; color: var(--muted); }
+  .all { padding: 2rem; background: var(--panel); border: 1px solid var(--line); }
+  .all ul { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; }
+  .all li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px dashed rgba(255,255,255,0.12); }
+  .all li span { font: 500 1rem var(--font-head); letter-spacing: 0.08em; text-transform: uppercase; color: var(--silver); }
+  .all li b { font-size: 1.5rem; color: #fff; font-weight: 400; white-space: nowrap; }
+  .all__gold b { color: var(--gold) !important; }
+
+  /* inquiry */
   .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
   .lead { color: var(--silver); font-size: 1.1rem; }
-  @media (max-width: 1020px) { .stats { grid-template-columns: 1fr 1fr; } .tiers, .two { grid-template-columns: 1fr; } }
+  .direct { display: grid; gap: 0.35rem; margin-top: 1.8rem; padding: 1.6rem; background: var(--panel); border-left: 4px solid var(--blue-bright); }
+  .direct b { font-size: 1.8rem; color: #fff; font-weight: 400; }
+  .direct span { color: var(--muted); font-size: 0.92rem; }
+  .direct a { color: var(--white); font-weight: 600; }
+  .direct a:hover { color: var(--blue-bright); }
+
+  @media (max-width: 1020px) {
+    .who, .glance, .two { grid-template-columns: 1fr; gap: 2rem; }
+    .reach { grid-template-columns: 1fr 1fr; }
+    .ppv__grid { grid-template-columns: 1fr 1fr; }
+    .acad__grid { grid-template-columns: 1fr; }
+    .acad__top { grid-template-columns: 1fr; }
+    .acad__top img { width: 220px; }
+    /* comparison becomes stacked cards on small screens */
+    .cmp { border: 0; background: none; }
+    .cmp__row { display: none; }
+    .cmp__head { display: grid; grid-template-columns: 1fr; gap: 1.2rem; border: 0; }
+    .cmp__head > div:first-child { display: none; }
+    .cmp__tier { border: 1px solid var(--line); background: var(--panel); }
+    .cmp__tier--core { background: radial-gradient(100% 70% at 50% 0%, rgba(21,113,198,0.45), transparent 75%), #0e1420; }
+    .cmp__m { display: grid; gap: 0.15rem; margin: 0 0 1.2rem; order: 5; }
+    .cmp__m dt { font: 700 0.7rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-bright); margin-top: 0.6rem; }
+    .cmp__m dd { margin: 0; color: var(--silver); font-size: 0.93rem; }
+    .cmp__tier .btn { order: 6; }
+    .ppv__price { text-align: left; }
+  }
+  @media (max-width: 600px) { .reach, .ppv__grid { grid-template-columns: 1fr; } }
 </style>

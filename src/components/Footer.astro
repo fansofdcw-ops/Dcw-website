@@ -21,7 +21,8 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
   <div class="wrap ftr__grid">
     <div class="ftr__brand">
       <img src="/images/dcw-logo-160.webp" width="110" height="100" alt="DCW logo" />
-      <p>{site.name}. {site.tagline}</p>
+      <p>{site.name}. South Alabama's home for live pro wrestling since {site.founded}.</p>
+      <p class="ftr__addr">{site.arena}<br />{site.city}<br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
     <nav aria-label="Footer">
       <h3>Explore</h3>
@@ -59,6 +60,8 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
   .ftr__form input { flex: 1; min-width: 0; padding: 0.95rem 1rem; font: inherit; border: 0; background: rgba(0,0,0,0.35); color: #fff; border-bottom: 2px solid #fff; }
   .ftr__form input::placeholder { color: #c5d6ea; }
   .ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding: 4rem 0 3rem; }
+  .ftr__addr { font-size: 0.9rem; line-height: 1.7; }
+  .ftr__addr a { color: var(--silver); }
   .ftr__brand p { color: var(--muted); max-width: 26ch; }
   .ftr h3 { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
   .ftr__grid a:not(.ftr__academy) { display: block; color: var(--silver); padding: 0.25rem 0; transition: color 0.2s, transform 0.2s; }

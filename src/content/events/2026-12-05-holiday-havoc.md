@@ -2,8 +2,8 @@
 title: Holiday Havoc
 date: 2026-12-05T19:30:00-06:00
 doors: 6:30 PM
-venue: Sample Venue Arena
-city: Your City, ST
+venue: Bullet Bob Armstrong Memorial Arena
+city: Bayou La Batre, AL
 card:
   - { match: "The Pressure Point (c) vs. Two Other Teams", stipulation: "DCW Tag Team Championship · Three-way", title: true }
   - { match: "Marcus Vale vs. Rio Santana", stipulation: "Non-title" }

@@ -4,7 +4,11 @@ export const site = {
   short: 'DCW',
   tagline: 'Where legends are cut.',
   description:
-    'Diamond Championship Wrestling: live professional wrestling, the Diamond Mine Wrestling Academy, tickets, merch and more.',
+    "Diamond Championship Wrestling: South Alabama's home for live, family-friendly professional wrestling since 2017. Tickets, DCW Synergy, merch and the Diamond Mine Wrestling Academy.",
+  founded: 2017,
+  arena: 'Bullet Bob Armstrong Memorial Arena',
+  city: 'Bayou La Batre, Alabama',
+  handle: '@DCW2017',
   // Square links (paste real ones here once created in Square)
   shopLink: '#',
   // Social links: leave '' to hide an icon
@@ -15,7 +19,15 @@ export const site = {
     youtube: 'https://youtube.com/',
     x: '',
   },
-  email: 'info@example.com',
+  email: 'fansofdcw@gmail.com',
+};
+
+// Sponsorship contact and packet
+export const sponsor = {
+  contactName: 'Brent Ladnier',
+  contactTitle: 'Owner, Diamond Championship Wrestling',
+  phone: '(251) 709-1515',
+  packet: '/downloads/DCW-Sponsorship-Package-2027.pdf',
 };
 
 // DCW Synergy, the weekly show on YouTube
