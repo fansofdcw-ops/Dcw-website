@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { month, day, weekday, time } from '../lib/format';
 import { endsAt } from '../lib/events';
+import TicketButton from './TicketButton.astro';
 interface Props { e: CollectionEntry<'events'>; past?: boolean }
 const { e, past = false } = Astro.props;
 const d = e.data;
@@ -30,7 +31,7 @@ const ppv = d.kind === 'PPV';
       <>
         {d.priceFrom && <span class="ev__price">From <b class="display">${d.priceFrom}</b></span>}
         {d.admission && !d.priceFrom && <span class="ev__adm">{d.admission}</span>}
-        {d.ticketLink ? <a href={d.ticketLink} class="btn">Tickets</a> : <a href={`/events/${e.id}/`} class="btn">Details</a>}
+        {d.ticketLink ? <TicketButton e={e} label="Tickets" /> : <a href={`/events/${e.id}/`} class="btn">Details</a>}
         {ppv && d.streamLink && <a href={d.streamLink} class="btn btn--steel">Watch live</a>}
       </>
     )}

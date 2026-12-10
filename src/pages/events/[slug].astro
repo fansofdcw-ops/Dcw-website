@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Countdown from '../../components/Countdown.astro';
+import TicketButton from '../../components/TicketButton.astro';
 import { getCollection, render } from 'astro:content';
 import { longDate, time } from '../../lib/format';
 import { endsAt, getEvents } from '../../lib/events';
@@ -34,7 +35,7 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
         <div data-expires={endsAt(e).toISOString()}>
           <Countdown to={d.date} />
           <div class="eh__btns">
-            {d.ticketLink && <a href={d.ticketLink} class="btn">Get tickets{d.priceFrom ? ` · from $${d.priceFrom}` : ''}</a>}
+            <TicketButton e={e} label={`Get tickets${d.priceFrom ? ` · from $${d.priceFrom}` : ''}`} />
             {ppv && d.streamLink && <a href={d.streamLink} class="btn btn--steel">Watch live</a>}
             <a href={mapUrl} class={d.ticketLink ? 'btn btn--ghost' : 'btn'} target="_blank" rel="noopener">Directions</a>
           </div>

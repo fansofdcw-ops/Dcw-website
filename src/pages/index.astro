@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Countdown from '../components/Countdown.astro';
+import TicketButton from '../components/TicketButton.astro';
 import WrestlerCard from '../components/WrestlerCard.astro';
 import SynergyBand from '../components/SynergyBand.astro';
 import { getCollection } from 'astro:content';
@@ -60,7 +61,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
           </div>
           <Countdown to={n.data.date} />
           {n.data.ticketLink
-            ? <a href={n.data.ticketLink} class="btn btn--steel">Tickets{n.data.priceFrom ? ` from $${n.data.priceFrom}` : ''}</a>
+            ? <TicketButton e={n} cls="btn btn--steel" label={`Tickets${n.data.priceFrom ? ` from $${n.data.priceFrom}` : ''}`} />
             : <a href={`/events/${n.id}/`} class="btn btn--steel">{n.data.admission ? 'Free with a toy' : n.data.priceFrom ? `Tickets from $${n.data.priceFrom}` : 'Details'}</a>}
         </div>
       </div>
@@ -122,7 +123,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
               </dl>
               <p class="feat__where">{n.data.venue}<br />{n.data.address && <>{n.data.address}, </>}{n.data.city}</p>
               <div class="hero__btns" style="animation:none">
-                {n.data.ticketLink && <a href={n.data.ticketLink} class="btn">Get tickets</a>}
+                <TicketButton e={n} label="Get tickets" />
                 <a href={`/events/${n.id}/`} class={n.data.ticketLink ? 'btn btn--ghost' : 'btn'}>Event details</a>
               </div>
               <p class="feat__note">Card subject to change.</p>

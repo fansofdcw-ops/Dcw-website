@@ -1,0 +1,33 @@
+---
+// Ticket button. Regular Synergy shows share one Square link, so only the
+// NEXT Synergy show can be bought at a time (keeps presale counts per show).
+// Later Synergy shows show "On sale after <previous show>" instead.
+import type { CollectionEntry } from 'astro:content';
+import { endsAt, getEvents } from '../lib/events';
+import { fmt } from '../lib/format';
+interface Props { e: CollectionEntry<'events'>; label?: string; cls?: string }
+const { e, label = 'Buy tickets', cls = 'btn' } = Astro.props;
+const d = e.data;
+const gated = d.title === 'Synergy' && !!d.ticketLink;
+// Work out (at build time) which Synergy is on sale and which show comes before each one.
+const synergies = (await getEvents()).all.filter((x) => x.data.title === 'Synergy').sort((a, b) => +a.data.date - +b.data.date);
+const now = Date.now();
+const onSale = synergies.find((x) => +endsAt(x) > now);
+const isOn = gated && onSale?.id === e.id;
+const idx = synergies.findIndex((x) => x.id === e.id);
+const prev = idx > 0 ? synergies[idx - 1] : undefined;
+const offText = prev ? `On sale after ${fmt(prev.data.date, { month: 'short', day: 'numeric' })}` : 'On sale soon';
+---
+{d.ticketLink && !gated && <a href={d.ticketLink} class={cls} target="_blank" rel="noopener">{label}</a>}
+{gated && (
+  <span class="tb" data-sale="synergy" data-ends={endsAt(e).toISOString()}>
+    <a href={d.ticketLink} class={cls} target="_blank" rel="noopener" data-sale-on hidden={!isOn}>{label}</a>
+    <span class="btn tb__off" data-sale-off hidden={isOn}>{offText}</span>
+  </span>
+)}
+<style>
+  .tb { display: contents; }
+  .tb__off { background: rgba(255,255,255,0.06) !important; color: var(--muted) !important; cursor: default; box-shadow: none !important; transform: none !important; }
+  .tb__off::after { display: none; }
+  [hidden] { display: none !important; }
+</style>

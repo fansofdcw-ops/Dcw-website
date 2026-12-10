@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../site.config';
+import { getEvents, endsAt } from '../lib/events';
+const synergyEnds = (await getEvents()).all.filter((e) => e.data.title === 'Synergy').map((e) => endsAt(e).toISOString());
 
 interface Props { title?: string; description?: string; showSampleFlag?: boolean }
 const { title, description = site.description, showSampleFlag = true } = Astro.props;
@@ -28,6 +30,7 @@ const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.ta
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <script type="application/json" id="synergy-ends" set:html={JSON.stringify(synergyEnds)} />
     {showSampleFlag && <div class="sample-flag">Preview · sample content</div>}
     <script>
       // The site is pre-built, so shows that ended since the last update are removed here.
@@ -42,6 +45,16 @@ const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.ta
         groups.set(g, [...(groups.get(g) ?? []), el]);
       });
       groups.forEach((els) => els.forEach((el, i) => (el.hidden = i > 0)));
+
+      // Only the next Synergy show can be bought; it rolls over when a show ends.
+      const sale = [...document.querySelectorAll<HTMLElement>('[data-sale="synergy"]')];
+      const synergyEnds = (JSON.parse(document.getElementById('synergy-ends')?.textContent ?? '[]') as string[])
+        .map((d) => Date.parse(d)).filter((t) => t > now).sort((a, b) => a - b);
+      sale.forEach((el) => {
+        const on = Date.parse(el.dataset.ends!) === synergyEnds[0];
+        el.querySelector<HTMLElement>('[data-sale-on]')!.hidden = !on;
+        el.querySelector<HTMLElement>('[data-sale-off]')!.hidden = on;
+      });
     </script>
     <script>
       // Reveal sections as they scroll into view
