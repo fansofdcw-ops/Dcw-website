@@ -11,9 +11,14 @@ export const site = {
   handle: '@DCW2017',
   // Square links (paste real ones here once created in Square)
   shopLink: '#',
-  // One Square ticket link shared by every regular Synergy show.
-  // PPVs and special events use their own ticketLink in their event file.
-  synergyTicketLink: '',
+  // Square checkout links shared by EVERY regular Synergy show, one per seat type.
+  // Names must match the tiers in the event files. Only the next Synergy show
+  // shows these buttons (presale tracking). PPVs and special events use their own links.
+  synergyTickets: {
+    'General Admission': 'https://checkout.square.site/buy/YPH7PCSKTNAXM2YZJVP7JTBR',
+    'Ringside': 'https://checkout.square.site/buy/NDN2AJDSYI7N4KPXLW6H7NMR',
+    'VIP Table': 'https://checkout.square.site/buy/NXNFRQKEYIOH4QAOMWVC3GHT',
+  } as Record<string, string>,
   // Social links: leave '' to hide an icon
   socials: {
     facebook: 'https://facebook.com/',

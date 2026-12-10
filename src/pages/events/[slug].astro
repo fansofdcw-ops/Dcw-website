@@ -34,8 +34,8 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       {!past && (
         <div data-expires={endsAt(e).toISOString()}>
           <Countdown to={d.date} />
-          <div class="eh__btns">
-            <TicketButton e={e} label={d.priceFrom ? `Get tickets · from $${d.priceFrom}` : 'Get tickets'} />
+          <div class="eh__btns" id="tickets">
+            <TicketButton e={e} seats label={d.priceFrom ? `Get tickets · from $${d.priceFrom}` : 'Get tickets'} />
             {d.vipLink && <a href={d.vipLink} class="btn btn--steel" target="_blank" rel="noopener">{d.vipLabel ?? 'VIP experience'}</a>}
             {ppv && d.streamLink && <a href={d.streamLink} class="btn btn--steel">Watch live</a>}
             <a href={mapUrl} class={d.ticketLink ? 'btn btn--ghost' : 'btn'} target="_blank" rel="noopener">Directions</a>

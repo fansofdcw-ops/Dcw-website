@@ -10,9 +10,13 @@ export async function getEvents() {
   const all = (await getCollection('events'))
     .filter((e) => !e.data.sample)
     .map((e) => {
-      // Regular Synergy shows share one ticket link from site.config.ts
-      if (!e.data.ticketLink && e.data.title === 'Synergy' && site.synergyTicketLink) {
-        e.data.ticketLink = site.synergyTicketLink;
+      // Regular Synergy shows share per-seat Square links from site.config.ts
+      if (e.data.title === 'Synergy') {
+        e.data.prices = e.data.prices.map((t) => ({ ...t, link: t.link ?? site.synergyTickets[t.tier] }));
+      }
+      // Events with per-seat links: the main "Tickets" button goes to the event page to pick a seat
+      if (!e.data.ticketLink && e.data.prices.some((t) => t.link)) {
+        e.data.ticketLink = `/events/${e.id}/#tickets`;
       }
       return e;
     });

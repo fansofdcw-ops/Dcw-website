@@ -123,7 +123,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
               </dl>
               <p class="feat__where">{n.data.venue}<br />{n.data.address && <>{n.data.address}, </>}{n.data.city}</p>
               <div class="hero__btns" style="animation:none">
-                <TicketButton e={n} label="Get tickets" />
+                <TicketButton e={n} seats label="Get tickets" />
                 {n.data.vipLink && <a href={n.data.vipLink} class="btn btn--steel" target="_blank" rel="noopener">{n.data.vipLabel ?? 'VIP experience'}</a>}
                 <a href={`/events/${n.id}/`} class={n.data.ticketLink ? 'btn btn--ghost' : 'btn'}>Event details</a>
               </div>

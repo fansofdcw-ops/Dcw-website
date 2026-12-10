@@ -48,7 +48,7 @@ const events = defineCollection({
     vipLink: z.string().optional(), // optional VIP / guest-experience Square link (second button)
     vipLabel: z.string().optional(), // button text for vipLink
     priceFrom: z.number().optional(),
-    prices: z.array(z.object({ tier: z.string(), price: z.number() })).default([]),
+    prices: z.array(z.object({ tier: z.string(), price: z.number(), link: z.string().optional() })).default([]), // link = Square checkout for that seat type
     admission: z.string().optional(), // e.g. "Free with an unopened toy ($10+ value)"
     flyer: z.string().optional(), // path under /public, e.g. /images/events/name.webp
     partners: z.array(z.string()).default([]), // sponsors shown on the event page
