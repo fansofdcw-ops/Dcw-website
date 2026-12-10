@@ -1,0 +1,53 @@
+---
+import SynergyCountdown from './SynergyCountdown.astro';
+import YouTube from './YouTube.astro';
+import { synergy } from '../site.config';
+const latest = synergy.episodes[0];
+---
+<section class="syn">
+  <div class="syn__glow" aria-hidden="true"></div>
+  <div class="wrap syn__in">
+    <div class="syn__copy reveal">
+      <span class="eyebrow">Weekly on YouTube · Free</span>
+      <h2 class="sr-only">DCW Synergy</h2>
+      <img class="syn__logo" src="/images/synergy-logo-1200.webp" width="1200" height="247" alt="DCW Synergy" loading="lazy" />
+      <p class="syn__when display">{synergy.label}</p>
+      <p class="syn__blurb">DCW's weekly show. New matches, storylines and title fights every Tuesday night, free on YouTube.</p>
+      <SynergyCountdown />
+      <div class="syn__btns">
+        <a href={synergy.youtubeChannel} class="btn" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        <a href="/watch/" class="btn btn--ghost">All episodes</a>
+      </div>
+    </div>
+    <div class="syn__screen reveal">
+      <div class="syn__frame">
+        {latest ? (
+          <YouTube id={latest.id} title={latest.title} />
+        ) : (
+          <div class="syn__ph">
+            <img src="/images/synergy-logo-480.webp" width="480" height="99" alt="" loading="lazy" />
+            <span>Latest episode plays here</span>
+          </div>
+        )}
+      </div>
+      <span class="syn__cap">{latest ? latest.title : 'Newest episode'}</span>
+    </div>
+  </div>
+</section>
+<style>
+  .syn { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; overflow: hidden; background: linear-gradient(180deg, #05060a, #0a1220 50%, #05060a); border-block: 1px solid rgba(43,140,240,0.25); }
+  .syn__glow { position: absolute; inset: -40% -10%; background: conic-gradient(from 200deg at 70% 50%, transparent, rgba(43,140,240,0.25), transparent 25%, rgba(255,255,255,0.06), transparent 50%); animation: spin 18s linear infinite; filter: blur(40px); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .syn__in { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 3.5rem; align-items: center; }
+  .syn__logo { width: min(100%, 520px); height: auto; margin: 1rem 0 0.4rem; filter: drop-shadow(0 0 30px rgba(43,140,240,0.45)); }
+  .syn__when { font-size: clamp(1.6rem, 3vw, 2.3rem); color: var(--white); margin: 0; }
+  .syn__blurb { color: var(--silver); max-width: 46ch; margin: 0.6rem 0 1.4rem; }
+  .syn__btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  .syn__frame { position: relative; padding: 10px; background: linear-gradient(135deg, #2b8cf0, #0b2c52 40%, #c3c9d1 70%, #1571c6); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); box-shadow: 0 30px 80px -20px rgba(43,140,240,0.5); transform: perspective(1200px) rotateY(-8deg); transition: transform 0.6s var(--ease); }
+  .syn__screen:hover .syn__frame { transform: none; }
+  .syn__ph { aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 1rem; background: radial-gradient(60% 60% at 50% 50%, #0f2747, #04060a); }
+  .syn__ph img { width: 60%; height: auto; opacity: 0.9; }
+  .syn__ph span { font: 700 0.75rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .syn__cap { display: block; margin-top: 0.9rem; font: 700 0.8rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver); }
+  @media (max-width: 1020px) { .syn__in { grid-template-columns: 1fr; } .syn__frame { transform: none; } }
+</style>

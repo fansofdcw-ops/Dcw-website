@@ -36,7 +36,10 @@ const events = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
   schema: z.object({
     title: z.string(),
+    kind: z.enum(['Live Event', 'PPV']).default('Live Event'),
     date: z.coerce.date(), // bell time, local
+    streamLink: z.string().optional(), // PPV livestream link
+    tapings: z.number().default(2), // Synergy episodes taped at this show
     doors: z.string().optional(),
     venue: z.string(),
     city: z.string(),

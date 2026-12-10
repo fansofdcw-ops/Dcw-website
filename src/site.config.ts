@@ -18,8 +18,23 @@ export const site = {
   email: 'info@example.com',
 };
 
+// DCW Synergy, the weekly show on YouTube
+export const synergy = {
+  day: 2, // 0 = Sunday, 1 = Monday, 2 = Tuesday ...
+  hour: 19, // 7 PM
+  minute: 0,
+  timeZone: 'America/Chicago',
+  label: 'Tuesdays · 7 PM Central',
+  youtubeChannel: 'https://youtube.com/', // paste the DCW channel link
+  // Newest episodes first. The id is the part after "v=" in a YouTube link.
+  episodes: [
+    // { id: 'dQw4w9WgXcQ', title: 'Synergy Ep. 48', date: '2026-12-08' },
+  ] as { id: string; title: string; date: string }[],
+};
+
 export const nav = [
   { label: 'Events', href: '/events/' },
+  { label: 'Watch', href: '/watch/' },
   { label: 'Roster', href: '/roster/' },
   { label: 'Champions', href: '/champions/' },
   { label: 'Shop', href: '/shop/' },

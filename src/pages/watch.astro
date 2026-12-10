@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import SynergyCountdown from '../components/SynergyCountdown.astro';
+import YouTube from '../components/YouTube.astro';
+import { getCollection } from 'astro:content';
+import { synergy } from '../site.config';
+import { month, day, time, weekday } from '../lib/format';
+
+const [latest, ...older] = synergy.episodes;
+const ppvs = (await getCollection('events'))
+  .filter((e) => e.data.kind === 'PPV' && e.data.date >= new Date())
+  .sort((a, b) => +a.data.date - +b.data.date);
+const placeholders = Array.from({ length: 6 }, (_, i) => i);
+---
+<Base title="Watch DCW Synergy" description="Watch DCW Synergy every Tuesday at 7 PM Central, free on YouTube, plus DCW pay-per-view live streams.">
+  <section class="wh">
+    <div class="wh__beams" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap wh__in">
+      <span class="eyebrow">Weekly on YouTube · Free</span>
+      <h1 class="sr-only">DCW Synergy</h1>
+      <img class="wh__logo" src="/images/synergy-logo-1200.webp" width="1200" height="247" alt="DCW Synergy" />
+      <p class="wh__when display">{synergy.label}</p>
+      <div class="wh__cd"><SynergyCountdown /></div>
+      <div class="wh__btns">
+        <a href={synergy.youtubeChannel} class="btn" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        {ppvs[0] && <a href="#ppv" class="btn btn--ghost">Pay-per-views</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:3rem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Latest episode</span><h2 class="display section-title">{latest ? latest.title : 'This week on Synergy'}</h2></div>
+      </div>
+      <div class="wl reveal">
+        {latest ? <YouTube id={latest.id} title={latest.title} /> : (
+          <div class="ph ph--big"><img src="/images/synergy-logo-480.webp" width="480" height="99" alt="" /><span>Newest episode plays here</span></div>
+        )}
+      </div>
+
+      <div class="section-head reveal" style="margin-top:4.5rem">
+        <div><span class="eyebrow">Catch up</span><h2 class="display section-title">Past <span class="steel-text">episodes</span></h2></div>
+        <a href={synergy.youtubeChannel} class="link-arrow" target="_blank" rel="noopener">Full archive on YouTube →</a>
+      </div>
+      <div class="eps reveal-stagger">
+        {older.length > 0
+          ? older.map((ep) => (
+              <figure class="ep"><YouTube id={ep.id} title={ep.title} /><figcaption><b class="display">{ep.title}</b><span>{ep.date}</span></figcaption></figure>
+            ))
+          : placeholders.map((i) => (
+              <figure class="ep"><div class="ph"><span class="display">EP</span></div><figcaption><b class="display">Synergy episode</b><span>Sample slot {i + 1}</span></figcaption></figure>
+            ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="ppv" class="section section--ink ppv">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow" style="color:var(--gold)">Quarterly live streams</span>
+          <h2 class="display section-title"><span class="gold-text">Pay-per-view</span></h2>
+        </div>
+      </div>
+      <p class="ppv__intro reveal">Four times a year DCW goes big. Watch every pay-per-view live from home, or get a ticket and be in the building.</p>
+      <div class="ppv__list reveal-stagger">
+        {ppvs.map((e) => (
+          <article class="pv">
+            <span class="pv__date"><b class="display">{day(e.data.date)}</b>{month(e.data.date)}</span>
+            <div class="pv__info">
+              <b class="display">{e.data.title}</b>
+              <span>{weekday(e.data.date)} · Live at {time(e.data.date)} CT · {e.data.venue}, {e.data.city}</span>
+            </div>
+            <div class="pv__btns">
+              {e.data.streamLink && <a href={e.data.streamLink} class="btn btn--steel">Watch live</a>}
+              {e.data.ticketLink && <a href={e.data.ticketLink} class="btn btn--ghost">Tickets</a>}
+            </div>
+          </article>
+        ))}
+        {ppvs.length === 0 && <p class="ppv__intro">The next pay-per-view will be announced soon.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap how reveal-stagger">
+      <div><b class="display">01</b><h3 class="display">Live events</h3><p>DCW runs live shows about twice a month. Every show is open to fans, with tickets on the Events page.</p></div>
+      <div><b class="display">02</b><h3 class="display">Synergy tapings</h3><p>Each live event tapes two episodes of Synergy. Be in the crowd and you might be on TV.</p></div>
+      <div><b class="display">03</b><h3 class="display">Tuesdays on YouTube</h3><p>Synergy premieres every Tuesday at 7 PM Central, free. Subscribe and turn on notifications.</p></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .wh { position: relative; padding: 150px 0 4rem; text-align: center; overflow: hidden; background: radial-gradient(50% 70% at 50% 30%, rgba(21,113,198,0.4), transparent 70%), var(--black); }
+  .wh__beams span { position: absolute; top: -10%; width: 30vw; height: 130%; background: linear-gradient(180deg, rgba(160,200,255,0.18), transparent 70%); filter: blur(16px); transform-origin: top; mix-blend-mode: screen; clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
+  .wh__beams span:nth-child(1) { left: 10%; animation: sw 8s ease-in-out infinite alternate; }
+  .wh__beams span:nth-child(2) { right: 10%; animation: sw 9s ease-in-out -4s infinite alternate-reverse; }
+  @keyframes sw { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+  .wh__in { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .wh__logo { width: min(92%, 820px); height: auto; margin: 1.4rem 0 0.6rem; filter: drop-shadow(0 0 40px rgba(43,140,240,0.5)); animation: zoomin 1s var(--ease) both; }
+  @keyframes zoomin { from { opacity: 0; transform: scale(1.3); filter: blur(10px); } to { opacity: 1; transform: none; } }
+  .wh__when { font-size: clamp(1.8rem, 4vw, 3rem); color: var(--white); margin: 0 0 1.4rem; }
+  .wh__cd :global(.cd) { justify-content: center; }
+  .wh__btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
+  .wl { max-width: 1000px; box-shadow: 0 30px 80px -20px rgba(43,140,240,0.45); border: 1px solid rgba(43,140,240,0.35); }
+  .ph { aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 0.8rem; background: radial-gradient(60% 60% at 50% 50%, #0f2747, #04060a); }
+  .ph span { font: 700 0.75rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .ph span.display { font: 400 3rem var(--font-display); color: rgba(255,255,255,0.12); letter-spacing: 0; }
+  .ph--big img { width: 50%; height: auto; }
+  .eps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .ep { margin: 0; background: var(--panel); border: 1px solid var(--line); transition: transform 0.35s var(--ease), border-color 0.35s; }
+  .ep:hover { transform: translateY(-6px); border-color: rgba(43,140,240,0.5); }
+  .ep figcaption { padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .ep b { font-size: 1.3rem; color: var(--white); font-weight: 400; }
+  .ep figcaption span { font-size: 0.8rem; color: var(--muted); }
+  .ppv { background: radial-gradient(50% 60% at 50% 0%, rgba(217,165,32,0.12), transparent 70%), var(--ink); }
+  .ppv__intro { color: var(--silver); max-width: 60ch; margin: -1rem 0 2rem; }
+  .ppv__list { display: grid; gap: 1rem; }
+  .pv { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; padding: 1.5rem 1.8rem; background: linear-gradient(90deg, #1a1710, #0e0f13 50%); border: 1px solid rgba(217,165,32,0.3); border-left: 4px solid var(--gold); transition: transform 0.3s var(--ease); }
+  .pv:hover { transform: translateX(6px); }
+  .pv__date { text-align: center; font: 700 0.75rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  .pv__date b { display: block; font-size: 2.8rem; color: var(--white); font-weight: 400; line-height: 1; }
+  .pv__info b { display: block; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--white); font-weight: 400; }
+  .pv__info span { color: var(--muted); font-size: 0.95rem; }
+  .pv__btns { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .how > div { padding: 2rem; background: var(--panel); border-top: 3px solid var(--blue); }
+  .how b { color: var(--blue-bright); font-size: 2.4rem; font-weight: 400; }
+  .how h3 { font-size: 1.8rem; margin: 0.4rem 0 0.6rem; }
+  .how p { color: var(--muted); margin: 0; }
+  @media (max-width: 1020px) {
+    .eps, .how { grid-template-columns: 1fr; }
+    .pv { grid-template-columns: auto 1fr; }
+    .pv__btns { grid-column: 1 / -1; }
+  }
+</style>

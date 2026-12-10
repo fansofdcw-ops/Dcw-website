@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Countdown from '../components/Countdown.astro';
 import WrestlerCard from '../components/WrestlerCard.astro';
+import SynergyBand from '../components/SynergyBand.astro';
 import { getCollection } from 'astro:content';
 import { month, day, weekday, time, longDate, initials, shortDate, monthYear } from '../lib/format';
 
@@ -52,9 +53,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
             <span class="nextbar__d display">{day(next.data.date)}</span>
           </div>
           <div class="nextbar__info">
-            <span class="eyebrow">Next show</span>
+            <span class="eyebrow">{next.data.kind === 'PPV' ? 'Next pay-per-view' : 'Next live event'}</span>
             <h2 class="display">{next.data.title}</h2>
-            <p>{next.data.venue} · {next.data.city} · Bell {time(next.data.date)}</p>
+            <p>{next.data.venue} · {next.data.city} · Bell {time(next.data.date)}{next.data.tapings > 0 && ` · Synergy taping`}</p>
           </div>
           <Countdown to={next.data.date} />
           <a href={next.data.ticketLink ?? '/events/'} class="btn btn--steel">Tickets{next.data.priceFrom ? ` from $${next.data.priceFrom}` : ''}</a>
@@ -69,7 +70,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       {[0, 1].map(() => (
         <span>
           {next && <>Next show · {next.data.title} · {month(next.data.date)} {day(next.data.date)} <i>◆</i></>}
-          Tickets on sale now <i>◆</i> Diamond Mine Academy tryouts open <i>◆</i> New merch drop <i>◆</i> Follow @DCW <i>◆</i>
+          Tickets on sale now <i>◆</i> Diamond Mine Academy tryouts open <i>◆</i> New merch drop <i>◆</i> Synergy · Tuesdays 7 PM CT on YouTube <i>◆</i>
         </span>
       ))}
     </div>
@@ -104,9 +105,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         {later.length > 0 && (
           <div class="upcoming reveal-stagger">
             {later.map((e) => (
-              <a href="/events/" class="up">
+              <a href="/events/" class:list={['up', { 'up--ppv': e.data.kind === 'PPV' }]}>
                 <span class="up__date"><b class="display">{day(e.data.date)}</b>{month(e.data.date)}</span>
-                <span class="up__info"><b class="display">{e.data.title}</b><span>{weekday(e.data.date)} · {e.data.venue}, {e.data.city}</span></span>
+                <span class="up__info">{e.data.kind === 'PPV' && <em class="up__ppv">PPV · Live stream</em>}<b class="display">{e.data.title}</b><span>{weekday(e.data.date)} · {e.data.venue}, {e.data.city}</span></span>
                 <span class="up__go">Tickets →</span>
               </a>
             ))}
@@ -116,8 +117,11 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     </section>
   )}
 
+  <!-- ============ SYNERGY ============ -->
+  <SynergyBand />
+
   <!-- ============ CHAMPIONS ============ -->
-  <section class="section section--ink slant-top champs">
+  <section class="section section--ink champs">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
@@ -286,6 +290,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   .up__date b { display: block; font-size: 2.3rem; color: var(--white); font-weight: 400; line-height: 1; }
   .up__info b { display: block; font-size: 1.35rem; color: var(--white); font-weight: 400; }
   .up__info span { font-size: 0.85rem; color: var(--muted); }
+  .up__ppv { display: inline-block; font: 700 0.65rem var(--font-head); font-style: normal; letter-spacing: 0.18em; text-transform: uppercase; color: #1a1205; background: var(--gold-metal); padding: 0.2rem 0.45rem; margin-bottom: 0.3rem; }
+  .up--ppv { border-top-color: var(--gold); }
   .up__go { grid-column: 1 / -1; font: 700 0.78rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); }
 
   /* ---------- champions ---------- */

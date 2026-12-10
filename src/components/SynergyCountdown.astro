@@ -1,0 +1,41 @@
+---
+import { synergy } from '../site.config';
+---
+<div class="cd" data-weekly={JSON.stringify({ d: synergy.day, h: synergy.hour, m: synergy.minute, tz: synergy.timeZone })} role="timer" aria-label="Countdown to the next Synergy">
+  {['Days', 'Hrs', 'Min', 'Sec'].map((l) => (
+    <div class="cd__unit"><span class="cd__num display" data-unit={l}>00</span><span class="cd__lbl">{l}</span></div>
+  ))}
+  <span class="cd__live" hidden>● Live now</span>
+</div>
+<script>
+  // Finds the next weekly air time in the show's time zone, whatever the viewer's time zone is.
+  const zoneNow = (tz: string) => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+    return { dow, secs: +parts.hour * 3600 + +parts.minute * 60 + +parts.second };
+  };
+  document.querySelectorAll<HTMLElement>('[data-weekly]').forEach((el) => {
+    const cfg = JSON.parse(el.dataset.weekly!);
+    const units = ['Days', 'Hrs', 'Min', 'Sec'].map((u) => el.querySelector<HTMLElement>(`[data-unit="${u}"]`)!);
+    const live = el.querySelector<HTMLElement>('.cd__live')!;
+    const tick = () => {
+      const { dow, secs } = zoneNow(cfg.tz);
+      const showSecs = cfg.h * 3600 + cfg.m * 60;
+      let diff = ((cfg.d - dow + 7) % 7) * 86400 + showSecs - secs;
+      const isLive = diff <= 0 && diff > -7200; // 2-hour window after air time
+      if (diff <= 0) diff += 7 * 86400;
+      live.hidden = !isLive;
+      const vals = [Math.floor(diff / 86400), Math.floor((diff % 86400) / 3600), Math.floor((diff % 3600) / 60), diff % 60];
+      vals.forEach((v, i) => (units[i].textContent = String(v).padStart(2, '0')));
+    };
+    tick(); setInterval(tick, 1000);
+  });
+</script>
+<style>
+  .cd { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+  .cd__unit { background: rgba(0,0,0,0.55); border: 1px solid var(--line); min-width: 74px; padding: 0.7rem 0.5rem 0.55rem; text-align: center; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+  .cd__num { display: block; font-size: 2.3rem; line-height: 1; color: var(--white); }
+  .cd__lbl { font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
+  .cd__live { font: 700 0.85rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: #ff3b3b; animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: 0.35; } }
+</style>
