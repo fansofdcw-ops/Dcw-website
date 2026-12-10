@@ -9,8 +9,8 @@ const champs = (await getCollection('champions')).sort((a, b) => a.data.order - 
 const now = new Date();
 const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 86400000)) : null);
 ---
-<Base title="Champions" description="Current DCW champions and the full history of every DCW title.">
-  <PageHero eyebrow="Holding the gold" title="DCW" accent="Champions" gold sub="Every title, every reign. These are the men and women who stand at the top of Diamond Championship Wrestling." />
+<Base title="Champions" description="The current champions of Diamond Championship Wrestling.">
+  <PageHero eyebrow="Holding the gold" title="DCW" accent="Champions" gold sub="The men and women who stand at the top of Diamond Championship Wrestling." />
   {champs.map((c, i) => {
     const w = byId[c.data.holder];
     const name = w ? w.data.name : c.data.holder;
