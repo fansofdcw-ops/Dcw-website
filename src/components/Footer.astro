@@ -1,5 +1,5 @@
 ---
-import { site, nav } from '../site.config';
+import { site, nav, socialLabels } from '../site.config';
 const year = new Date().getFullYear();
 const socials = Object.entries(site.socials).filter(([, url]) => url);
 ---
@@ -42,7 +42,7 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
   <div class="wrap ftr__base">
     <span>© {year} {site.name}. All rights reserved.</span>
     <span class="ftr__social">
-      {socials.map(([name, url]) => <a href={url} rel="noopener" target="_blank">{name}</a>)}
+      {socials.map(([name, url]) => <a href={url} rel="noopener" target="_blank">{socialLabels[name] ?? name}</a>)}
     </span>
   </div>
 </footer>

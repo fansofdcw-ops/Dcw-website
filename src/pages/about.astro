@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
-import { site } from '../site.config';
+import { site, socialLabels } from '../site.config';
 const socials = Object.entries(site.socials).filter(([, u]) => u);
 ---
 <Base title="About & Contact" description="The story of Diamond Championship Wrestling, how to book DCW for your event, and how to reach us.">
@@ -47,7 +47,7 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
         <h2 class="display section-title">Contact</h2>
         <p class="lead">Questions about tickets, shows or anything else? Send a message and we'll get back to you.</p>
         <p class="direct"><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.arena}<br />{site.city}</p>
-        <div class="socials">{socials.map(([k, u]) => <a href={u} target="_blank" rel="noopener">{k}</a>)}</div>
+        <div class="socials">{socials.map(([k, u]) => <a href={u} target="_blank" rel="noopener">{socialLabels[k] ?? k}</a>)}</div>
       </div>
       <div class="reveal">
         <Form id="contact-form" formName="Contact" submit="Send message" fields={[

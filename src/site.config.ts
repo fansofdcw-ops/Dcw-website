@@ -21,14 +21,17 @@ export const site = {
   } as Record<string, string>,
   // Social links: leave '' to hide an icon
   socials: {
-    facebook: 'https://facebook.com/',
-    instagram: 'https://instagram.com/',
-    tiktok: 'https://tiktok.com/',
-    youtube: 'https://youtube.com/',
-    x: '',
+    facebook: 'https://www.facebook.com/DCW2017/',
+    instagram: 'https://www.instagram.com/diamond_championship_wrestling',
+    tiktok: 'https://www.tiktok.com/@dcw_tiktok',
+    x: 'https://x.com/dcw2017',
+    youtube: 'https://www.youtube.com/@dcw-tv',
   },
   email: 'fansofdcw@gmail.com',
 };
+
+// How each social network's name is shown on the site
+export const socialLabels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', x: 'X', youtube: 'YouTube', twitch: 'Twitch', patreon: 'Patreon', snapchat: 'Snapchat' };
 
 // Sponsorship contact and packet
 export const sponsor = {
@@ -59,7 +62,7 @@ export const synergy = {
   minute: 0,
   timeZone: 'America/Chicago',
   label: 'Tuesdays · 7 PM Central',
-  youtubeChannel: 'https://youtube.com/', // paste the DCW channel link
+  youtubeChannel: 'https://www.youtube.com/@dcw-tv',
   // Newest episodes first. The id is the part after "v=" in a YouTube link.
   episodes: [
     // { id: 'dQw4w9WgXcQ', title: 'Synergy Ep. 48', date: '2026-12-08' },
