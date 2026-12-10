@@ -1,0 +1,75 @@
+---
+import { site, nav } from '../site.config';
+const year = new Date().getFullYear();
+const socials = Object.entries(site.socials).filter(([, url]) => url);
+---
+<footer class="ftr">
+  <div class="ftr__signup">
+    <div class="wrap ftr__signup-in">
+      <div>
+        <span class="eyebrow">Join the Diamond Club</span>
+        <h2 class="display">First to know. First in line.</h2>
+        <p>Show announcements, presale codes and card reveals, straight to your inbox.</p>
+      </div>
+      <form class="ftr__form" onsubmit="return false">
+        <label class="sr-only" for="email">Email address</label>
+        <input id="email" type="email" placeholder="Your email" autocomplete="email" required />
+        <button class="btn btn--steel" type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+  <div class="wrap ftr__grid">
+    <div class="ftr__brand">
+      <img src="/images/dcw-logo-160.webp" width="110" height="100" alt="DCW logo" />
+      <p>{site.name}. {site.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <h3>Explore</h3>
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <div>
+      <h3>Work with us</h3>
+      <a href="/sponsors/">Become a sponsor</a>
+      <a href="/about/#book">Book DCW for your event</a>
+      <a href="/academy/">Train at the Diamond Mine</a>
+      <a href="/about/#contact">Contact</a>
+    </div>
+    <a href="/academy/" class="ftr__academy" aria-label="Diamond Mine Wrestling Academy">
+      <img src="/images/academy-logo.webp" width="229" height="173" alt="Diamond Mine Wrestling Academy logo" loading="lazy" />
+    </a>
+  </div>
+  <div class="wrap ftr__base">
+    <span>© {year} {site.name}. All rights reserved.</span>
+    <span class="ftr__social">
+      {socials.map(([name, url]) => <a href={url} rel="noopener" target="_blank">{name}</a>)}
+    </span>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: #040507; border-top: 1px solid var(--line); }
+  .ftr__signup { background: linear-gradient(100deg, #0d3f73 0%, var(--blue) 55%, #0d3f73 100%); position: relative; overflow: hidden; }
+  .ftr__signup::before { content: ''; position: absolute; right: -80px; top: -120px; width: 420px; height: 420px; background: rgba(255,255,255,0.07); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .ftr__signup-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 3.5rem 0; position: relative; }
+  .ftr__signup .eyebrow { color: #fff; }
+  .ftr__signup .eyebrow::before { background: #fff; }
+  .ftr__signup h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.5rem 0; }
+  .ftr__signup p { margin: 0; color: #e3eefa; }
+  .ftr__form { display: flex; gap: 0.6rem; }
+  .ftr__form input { flex: 1; min-width: 0; padding: 0.95rem 1rem; font: inherit; border: 0; background: rgba(0,0,0,0.35); color: #fff; border-bottom: 2px solid #fff; }
+  .ftr__form input::placeholder { color: #c5d6ea; }
+  .ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding: 4rem 0 3rem; }
+  .ftr__brand p { color: var(--muted); max-width: 26ch; }
+  .ftr h3 { font-family: var(--font-head); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+  .ftr__grid a:not(.ftr__academy) { display: block; color: var(--silver); padding: 0.25rem 0; transition: color 0.2s, transform 0.2s; }
+  .ftr__grid a:not(.ftr__academy):hover { color: var(--white); transform: translateX(4px); }
+  .ftr__academy img { width: 180px; opacity: 0.85; transition: opacity 0.3s, transform 0.3s; }
+  .ftr__academy:hover img { opacity: 1; transform: scale(1.04); }
+  .ftr__base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+  .ftr__social { display: flex; gap: 1.25rem; text-transform: capitalize; }
+  .ftr__social a:hover { color: var(--white); }
+  @media (max-width: 860px) {
+    .ftr__signup-in, .ftr__grid { grid-template-columns: 1fr; }
+    .ftr__form { flex-direction: column; }
+  }
+</style>

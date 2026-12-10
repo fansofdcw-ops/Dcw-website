@@ -1,0 +1,67 @@
+---
+import { nav } from '../site.config';
+const path = Astro.url.pathname;
+---
+<header class="hdr" data-hdr>
+  <div class="hdr__in wrap">
+    <a href="/" class="hdr__logo" aria-label="DCW home">
+      <img src="/images/dcw-logo-160.webp" width="80" height="73" alt="DCW logo" />
+    </a>
+    <nav class="hdr__nav" aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} class:list={['hdr__link', { 'is-active': path.startsWith(n.href) }]}>{n.label}</a>
+      ))}
+    </nav>
+    <a href="/events/" class="btn hdr__cta">Tickets</a>
+    <button class="hdr__burger" aria-label="Open menu" aria-expanded="false" data-burger><span></span><span></span><span></span></button>
+  </div>
+  <div class="mnav" data-mnav hidden>
+    {nav.map((n) => <a href={n.href} class="display">{n.label}</a>)}
+    <a href="/events/" class="btn">Get tickets</a>
+  </div>
+</header>
+
+<script>
+  const hdr = document.querySelector('[data-hdr]')!;
+  const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mnav = document.querySelector<HTMLElement>('[data-mnav]')!;
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    mnav.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+</script>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 50; transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s; }
+  .hdr.is-solid { background: rgba(7, 8, 11, 0.82); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+  .hdr__in { display: flex; align-items: center; gap: 2rem; height: 84px; }
+  .hdr__logo img { width: 64px; height: auto; transition: transform 0.4s var(--ease); filter: drop-shadow(0 4px 14px rgba(0,0,0,0.6)); }
+  .hdr__logo:hover img { transform: rotate(-6deg) scale(1.08); }
+  .hdr__nav { display: flex; gap: 1.9rem; margin-left: auto; }
+  .hdr__link {
+    font-family: var(--font-head); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.88rem;
+    color: var(--silver); position: relative; padding: 0.4rem 0;
+  }
+  .hdr__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--blue-bright); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+  .hdr__link:hover, .hdr__link.is-active { color: var(--white); }
+  .hdr__link:hover::after, .hdr__link.is-active::after { transform: scaleX(1); }
+  .hdr__cta { padding: 0.75rem 1.3rem; font-size: 0.85rem; }
+  .hdr__burger { display: none; margin-left: auto; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; padding: 10px; }
+  .hdr__burger span { display: block; height: 2px; background: var(--white); margin: 6px 0; transition: transform 0.3s, opacity 0.3s; }
+  .hdr__burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hdr__burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .hdr__burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .mnav { position: fixed; inset: 84px 0 0; background: var(--black); display: flex; flex-direction: column; gap: 1.1rem; padding: 2rem 1.5rem; }
+  .mnav[hidden] { display: none; }
+  .mnav a.display { font-size: 2.6rem; color: var(--white); }
+  .mnav .btn { align-self: flex-start; margin-top: 1rem; }
+  @media (max-width: 1020px) {
+    .hdr__nav, .hdr__cta { display: none; }
+    .hdr__burger { display: block; }
+  }
+</style>

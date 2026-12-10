@@ -1,0 +1,29 @@
+---
+interface Props { to: Date }
+const { to } = Astro.props;
+---
+<div class="cd" data-countdown={to.toISOString()} role="timer" aria-label="Countdown to bell time">
+  {['Days', 'Hrs', 'Min', 'Sec'].map((l) => (
+    <div class="cd__unit"><span class="cd__num display" data-unit={l}>00</span><span class="cd__lbl">{l}</span></div>
+  ))}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const target = new Date(el.dataset.countdown!).getTime();
+    const units = ['Days', 'Hrs', 'Min', 'Sec'].map((u) => el.querySelector<HTMLElement>(`[data-unit="${u}"]`)!);
+    const tick = () => {
+      let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const vals = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
+      vals.forEach((v, i) => { const t = String(v).padStart(2, '0'); if (units[i].textContent !== t) { units[i].textContent = t; units[i].classList.remove('flip'); void units[i].offsetWidth; units[i].classList.add('flip'); } });
+    };
+    tick(); setInterval(tick, 1000);
+  });
+</script>
+<style>
+  .cd { display: flex; gap: 0.6rem; }
+  .cd__unit { background: rgba(0,0,0,0.55); border: 1px solid var(--line); min-width: 74px; padding: 0.7rem 0.5rem 0.55rem; text-align: center; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+  .cd__num { display: block; font-size: 2.3rem; line-height: 1; color: var(--white); }
+  .cd__num.flip { animation: flip 0.35s var(--ease); }
+  .cd__lbl { font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
+  @keyframes flip { from { transform: translateY(-6px); opacity: 0.3; } to { transform: none; opacity: 1; } }
+</style>

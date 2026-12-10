@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import WrestlerCard from '../../components/WrestlerCard.astro';
+import { getCollection } from 'astro:content';
+const roster = (await getCollection('roster')).sort((a, b) => a.data.order - b.data.order);
+const divisions = ['Men', 'Women', 'Tag Team'] as const;
+---
+<Base title="Roster">
+  <section class="rh">
+    <div class="wrap">
+      <span class="eyebrow">Meet the roster</span>
+      <h1 class="display rh__title"><span class="steel-text">The</span> <span class="rh__blue">Roster</span></h1>
+      <div class="rh__filters" role="tablist">
+        <button class="is-on" data-f="all">All</button>
+        {divisions.map((d) => <button data-f={d}>{d === 'Men' ? "Men's" : d === 'Women' ? "Women's" : 'Tag teams'}</button>)}
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:2rem">
+    <div class="wrap rgrid reveal-stagger">
+      {roster.map((w) => <div data-div={w.data.division}><WrestlerCard w={w} /></div>)}
+    </div>
+  </section>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-f]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('is-on', x === b));
+    document.querySelectorAll<HTMLElement>('[data-div]').forEach((c) => { c.hidden = b.dataset.f !== 'all' && c.dataset.div !== b.dataset.f; });
+  }));
+</script>
+<style>
+  .rh { padding: 150px 0 1rem; background: radial-gradient(50% 80% at 80% 0%, rgba(21,113,198,0.35), transparent 70%); }
+  .rh__title { font-size: clamp(4rem, 12vw, 10rem); line-height: 0.85; margin: 1rem 0 2rem; }
+  .rh__blue { color: var(--blue-bright); text-shadow: 0 0 40px var(--blue-glow); }
+  .rh__filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .rh__filters button { font: 700 0.85rem var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); background: var(--panel); border: 1px solid var(--line); padding: 0.7rem 1.2rem; cursor: pointer; transition: 0.2s; }
+  .rh__filters button:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+  .rh__filters button.is-on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .rgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  @media (max-width: 1020px) { .rgrid { grid-template-columns: repeat(2, 1fr); } }
+</style>

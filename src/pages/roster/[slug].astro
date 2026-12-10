@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import WrestlerCard from '../../components/WrestlerCard.astro';
+import { getCollection, render } from 'astro:content';
+import { initials, month, day } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const roster = await getCollection('roster');
+  return roster.map((w) => ({ params: { slug: w.id }, props: { w } }));
+}
+
+const { w } = Astro.props;
+const d = w.data;
+const { Content } = await render(w);
+
+const all = await getCollection('roster');
+const more = all.filter((r) => r.id !== w.id && r.data.division === d.division).concat(all.filter((r) => r.id !== w.id && r.data.division !== d.division)).slice(0, 4);
+
+const nextShow = (await getCollection('events'))
+  .filter((e) => e.data.date >= new Date() && e.data.card.some((m) => m.match.toLowerCase().includes(d.name.toLowerCase())))
+  .sort((a, b) => +a.data.date - +b.data.date)[0];
+const nextMatch = nextShow?.data.card.find((m) => m.match.toLowerCase().includes(d.name.toLowerCase()));
+
+const stats = [
+  ['Hometown', d.hometown],
+  ['Height', d.height],
+  ['Weight', d.weight],
+  ['Finisher', d.finisher],
+].filter(([, v]) => v) as [string, string][];
+const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, string][];
+---
+<Base title={d.name} description={`${d.name}${d.nickname ? ` "${d.nickname}"` : ''}: DCW ${d.division} roster profile.`}>
+  <section class="pf" style={`--accent:${d.accent}`}>
+    <div class="pf__name-bg display" aria-hidden="true">{d.name}</div>
+    <div class="wrap pf__in">
+      <div class="pf__media">
+        {d.photo ? (
+          <img src={d.photo} alt={d.name} />
+        ) : (
+          <div class="pf__ph" aria-hidden="true">
+            <span class="display">{initials(d.name)}</span>
+            <svg viewBox="0 0 200 260"><path d="M100 18c20 0 34 15 34 36s-14 38-34 38-34-17-34-38 14-36 34-36zm-62 92c14-9 36-14 62-14s48 5 62 14c16 10 24 30 26 60l4 90H8l4-90c2-30 10-50 26-60z"/></svg>
+            <em>Action photo goes here</em>
+          </div>
+        )}
+      </div>
+      <div class="pf__copy">
+        <a href="/roster/" class="pf__back">← Roster</a>
+        <span class="eyebrow">{d.division} division</span>
+        <h1 class="display pf__title"><span class="steel-text">{d.name}</span></h1>
+        {d.nickname && <p class="pf__nick">"{d.nickname}"</p>}
+        {d.titles.map((t) => <span class="pf__belt">★ {t}</span>)}
+        <dl class="pf__stats">
+          {stats.map(([k, v]) => (
+            <div><dt>{k}</dt><dd class="display">{v}</dd></div>
+          ))}
+        </dl>
+        <div class="pf__btns">
+          {d.merchLink && <a href={d.merchLink} class="btn">Shop {d.name.split(' ')[0]} merch</a>}
+          {nextShow && <a href={nextShow.data.ticketLink ?? '/events/'} class="btn btn--ghost">See them live</a>}
+        </div>
+        {socials.length > 0 && (
+          <div class="pf__social">
+            {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener">{k}</a>)}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {nextShow && nextMatch && (
+    <div class="wrap">
+      <a href="/events/" class="pf__next reveal">
+        <span class="pf__next-date"><b class="display">{day(nextShow.data.date)}</b>{month(nextShow.data.date)}</span>
+        <span><span class="eyebrow">Next match · {nextShow.data.title}</span><b class="display">{nextMatch.match}</b>{nextMatch.stipulation && <em>{nextMatch.stipulation}</em>}</span>
+        <span class="btn">Tickets</span>
+      </a>
+    </div>
+  )}
+
+  <section class="section">
+    <div class="wrap pf__body">
+      <div class="reveal">
+        <span class="eyebrow">The story</span>
+        <h2 class="display section-title">Bio</h2>
+      </div>
+      <div class="pf__bio reveal"><Content /></div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Keep exploring</span><h2 class="display section-title">More from the roster</h2></div>
+        <a href="/roster/" class="link-arrow">Full roster →</a>
+      </div>
+      <div class="pf__more reveal-stagger">{more.map((m) => <WrestlerCard w={m} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pf { position: relative; padding: 130px 0 4rem; overflow: hidden; background: radial-gradient(50% 70% at 25% 60%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%), var(--black); }
+  .pf__name-bg { position: absolute; left: 0; right: 0; bottom: -2vw; font-size: 17vw; line-height: 0.8; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.06); animation: drift 30s linear infinite alternate; }
+  @keyframes drift { to { transform: translateX(-30%); } }
+  .pf__in { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; }
+  .pf__media { aspect-ratio: 4 / 5; position: relative; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%); background: radial-gradient(90% 70% at 50% 100%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 70%), #0b0d12; animation: in-left 1s var(--ease) both; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8); }
+  .pf__media img { width: 100%; height: 100%; object-fit: cover; }
+  .pf__ph { position: absolute; inset: 0; display: grid; place-items: center; }
+  .pf__ph span { position: absolute; top: 4%; font-size: 15rem; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.16); }
+  .pf__ph svg { position: absolute; bottom: 0; width: 80%; fill: #04050a; }
+  .pf__ph em { position: absolute; top: 1rem; left: 1rem; font: 700 0.7rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-style: normal; }
+  @keyframes in-left { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+  .pf__copy > * { animation: rise 0.8s var(--ease) both; }
+  .pf__copy > *:nth-child(2) { animation-delay: 0.1s; }
+  .pf__copy > *:nth-child(3) { animation-delay: 0.2s; }
+  .pf__copy > *:nth-child(4) { animation-delay: 0.3s; }
+  .pf__copy > *:nth-child(n+5) { animation-delay: 0.4s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .pf__back { display: table; font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.6rem; }
+  .pf__back:hover { color: var(--white); }
+  .pf__title { font-size: clamp(3.4rem, 8vw, 7rem); line-height: 0.88; margin: 0.8rem 0 0.4rem; }
+  .pf__nick { font: 500 1.5rem var(--font-head); text-transform: uppercase; letter-spacing: 0.12em; color: var(--blue-bright); margin: 0 0 1.2rem; }
+  .pf__belt { display: inline-block; margin: 0 0.5rem 0.5rem 0; padding: 0.5rem 0.9rem; font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: #231802; background: var(--gold-metal); box-shadow: 0 8px 30px -8px rgba(217,165,32,0.6); }
+  .pf__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.6rem 0 2rem; }
+  .pf__stats div { background: rgba(14,16,22,0.85); padding: 1rem 1.2rem; }
+  .pf__stats dt { font: 700 0.7rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .pf__stats dd { margin: 0.25rem 0 0; font-size: 1.7rem; color: var(--white); }
+  .pf__btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .pf__social { display: flex; gap: 1.4rem; margin-top: 1.6rem; }
+  .pf__social a { font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
+  .pf__social a:hover { color: var(--white); }
+  .pf__next { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; margin-top: -1.5rem; position: relative; z-index: 2; padding: 1.4rem 1.6rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gold); transition: transform 0.3s var(--ease); }
+  .pf__next:hover { transform: translateY(-4px); }
+  .pf__next-date { text-align: center; font: 700 0.75rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-bright); }
+  .pf__next-date b { display: block; font-size: 2.6rem; color: var(--white); font-weight: 400; line-height: 1; }
+  .pf__next b.display { display: block; font-size: clamp(1.3rem, 2.6vw, 2rem); color: var(--white); font-weight: 400; margin: 0.3rem 0; }
+  .pf__next em { font-style: normal; color: var(--gold); font: 700 0.78rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; }
+  .pf__body { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .pf__bio { font-size: 1.15rem; color: var(--silver); max-width: 65ch; }
+  .pf__bio :global(p:first-child) { margin-top: 0; }
+  .pf__more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  @media (max-width: 1020px) {
+    .pf__in, .pf__body { grid-template-columns: 1fr; gap: 2rem; }
+    .pf__media { max-width: 460px; }
+    .pf__more { grid-template-columns: repeat(2, 1fr); }
+    .pf__next { grid-template-columns: auto 1fr; }
+    .pf__next .btn { grid-column: 1 / -1; justify-self: start; }
+  }
+</style>

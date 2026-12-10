@@ -1,0 +1,75 @@
+// Defines the kinds of content the site has. Each folder in src/content
+// holds one file per item (one wrestler, one show, one title, one post).
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const roster = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/roster' }),
+  schema: z.object({
+    name: z.string(),
+    nickname: z.string().optional(),
+    division: z.enum(['Men', 'Women', 'Tag Team']),
+    hometown: z.string().optional(),
+    height: z.string().optional(),
+    weight: z.string().optional(),
+    finisher: z.string().optional(),
+    photo: z.string().optional(), // path under /public, e.g. /images/roster/name.webp
+    accent: z.string().default('#1571C6'),
+    titles: z.array(z.string()).default([]),
+    socials: z
+      .object({
+        instagram: z.string().optional(),
+        x: z.string().optional(),
+        tiktok: z.string().optional(),
+        youtube: z.string().optional(),
+      })
+      .default({}),
+    merchLink: z.string().optional(),
+    featured: z.boolean().default(false),
+    order: z.number().default(100),
+    sample: z.boolean().default(false),
+  }),
+});
+
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(), // bell time, local
+    doors: z.string().optional(),
+    venue: z.string(),
+    city: z.string(),
+    address: z.string().optional(),
+    ticketLink: z.string().optional(), // Square payment link
+    priceFrom: z.number().optional(),
+    card: z
+      .array(z.object({ match: z.string(), stipulation: z.string().optional(), title: z.boolean().default(false) }))
+      .default([]),
+    sample: z.boolean().default(false),
+  }),
+});
+
+const champions = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/champions' }),
+  schema: z.object({
+    title: z.string(),
+    holder: z.string(), // roster file name (slug) or plain name
+    since: z.coerce.date().optional(),
+    order: z.number().default(100),
+    sample: z.boolean().default(false),
+  }),
+});
+
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    kind: z.enum(['News', 'Results', 'Podcast']).default('News'),
+    sample: z.boolean().default(false),
+  }),
+});
+
+export const collections = { roster, events, champions, news };
