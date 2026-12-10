@@ -1,0 +1,25 @@
+---
+interface Props { eyebrow: string; title: string; accent?: string; sub?: string; gold?: boolean }
+const { eyebrow, title, accent, sub, gold = false } = Astro.props;
+---
+<section class:list={['ph', { 'ph--gold': gold }]}>
+  <div class="ph__word display" aria-hidden="true">{accent ?? title}</div>
+  <div class="wrap ph__in">
+    <span class="eyebrow" style={gold ? 'color:var(--gold)' : undefined}>{eyebrow}</span>
+    <h1 class="display ph__title">
+      <span class="steel-text">{title}</span>{accent && <> <span class={gold ? 'gold-text' : 'ph__blue'}>{accent}</span></>}
+    </h1>
+    {sub && <p class="ph__sub">{sub}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { position: relative; padding: 150px 0 3.5rem; overflow: hidden; background: radial-gradient(50% 80% at 80% 0%, rgba(21,113,198,0.38), transparent 70%), var(--black); border-bottom: 1px solid var(--line); }
+  .ph--gold { background: radial-gradient(50% 80% at 80% 0%, rgba(217,165,32,0.22), transparent 70%), var(--black); }
+  .ph__word { position: absolute; right: -2vw; bottom: -3vw; font-size: 18vw; line-height: 0.8; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.05); pointer-events: none; }
+  .ph__in { position: relative; }
+  .ph__title { font-size: clamp(3.6rem, 10vw, 8.5rem); line-height: 0.86; margin: 1rem 0 1.2rem; animation: slam 0.9s var(--ease) both; }
+  @keyframes slam { from { opacity: 0; transform: translateX(-50px) skewX(-10deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+  .ph__blue { color: var(--blue-bright); text-shadow: 0 0 40px var(--blue-glow); }
+  .ph__sub { font-size: 1.15rem; color: var(--silver); max-width: 58ch; margin: 0; }
+</style>

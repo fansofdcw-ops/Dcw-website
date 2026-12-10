@@ -105,7 +105,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         {later.length > 0 && (
           <div class="upcoming reveal-stagger">
             {later.map((e) => (
-              <a href="/events/" class:list={['up', { 'up--ppv': e.data.kind === 'PPV' }]}>
+              <a href={`/events/${e.id}/`} class:list={["up", { "up--ppv": e.data.kind === "PPV" }]}>
                 <span class="up__date"><b class="display">{day(e.data.date)}</b>{month(e.data.date)}</span>
                 <span class="up__info">{e.data.kind === 'PPV' && <em class="up__ppv">PPV · Live stream</em>}<b class="display">{e.data.title}</b><span>{weekday(e.data.date)} · {e.data.venue}, {e.data.city}</span></span>
                 <span class="up__go">Tickets →</span>

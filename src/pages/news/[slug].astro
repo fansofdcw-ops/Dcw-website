@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { shortDate } from '../../lib/format';
+export async function getStaticPaths() {
+  return (await getCollection('news')).map((n) => ({ params: { slug: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+---
+<Base title={n.data.title} description={n.data.summary}>
+  <article class="art">
+    <header class="art__h">
+      <div class="wrap art__w">
+        <a href="/news/" class="art__back">← All news</a>
+        <span class="eyebrow">{n.data.kind} · {shortDate(n.data.date)}</span>
+        <h1 class="display">{n.data.title}</h1>
+        <p class="art__sum">{n.data.summary}</p>
+      </div>
+    </header>
+    <div class="wrap art__w art__body"><Content /></div>
+  </article>
+</Base>
+<style>
+  .art__h { padding: 150px 0 3rem; background: radial-gradient(50% 80% at 80% 0%, rgba(21,113,198,0.35), transparent 70%); border-bottom: 1px solid var(--line); }
+  .art__w { max-width: 820px; }
+  .art__back { display: table; font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4rem; }
+  .art h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: 1rem 0; }
+  .art__sum { color: var(--silver); font-size: 1.2rem; margin: 0; }
+  .art__body { padding: 3rem 0 6rem; font-size: 1.12rem; color: var(--silver); }
+  .art__body :global(h2) { font: 400 2rem var(--font-display); text-transform: uppercase; margin: 2rem 0 1rem; }
+  .art__body :global(a) { color: var(--blue-bright); text-decoration: underline; }
+  .art__body :global(img) { margin: 2rem 0; }
+  .art__body :global(strong) { color: #fff; }
+</style>

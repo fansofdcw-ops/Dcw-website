@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventRow from '../../components/EventRow.astro';
+import { getCollection } from 'astro:content';
+const now = new Date();
+const all = await getCollection('events');
+const upcoming = all.filter((e) => e.data.date >= now).sort((a, b) => +a.data.date - +b.data.date);
+const past = all.filter((e) => e.data.date < now).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Events & Tickets" description="Upcoming DCW live events and pay-per-views. Get tickets and see past results.">
+  <PageHero eyebrow="Live events & pay-per-views" title="Events" accent="& Tickets" sub="DCW is live about twice a month, and every live event tapes two episodes of Synergy. Grab a seat and be part of the show." />
+  <section class="section" style="padding-top:3.5rem">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">On sale now</span><h2 class="display section-title">Upcoming</h2></div></div>
+      <div class="list reveal-stagger">
+        {upcoming.map((e) => <EventRow e={e} />)}
+        {upcoming.length === 0 && <p class="empty">New dates coming soon. Join the email list to hear first.</p>}
+      </div>
+    </div>
+  </section>
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Look back</span><h2 class="display section-title">Past events &amp; <span class="steel-text">results</span></h2></div></div>
+      <div class="list reveal-stagger">{past.map((e) => <EventRow e={e} past />)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap faq reveal-stagger">
+      <div><h3 class="display">Doors &amp; bell</h3><p>Doors open one hour before bell time. Seats are first come, first served unless your ticket says reserved.</p></div>
+      <div><h3 class="display">All ages</h3><p>DCW shows are family-friendly. Kids under a set age may get in free with a paid adult; check each show's ticket page.</p></div>
+      <div><h3 class="display">Be on TV</h3><p>Live events are taped for Synergy. By attending you may appear on camera in the crowd.</p></div>
+      <div><h3 class="display">Questions?</h3><p>Reach out on the <a href="/about/#contact">contact page</a> and we'll get back to you before the show.</p></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .list { display: grid; gap: 1rem; }
+  .empty { color: var(--muted); }
+  .faq { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .faq > div { padding: 1.6rem; background: var(--panel); border-top: 3px solid var(--blue); }
+  .faq h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .faq p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .faq a { color: var(--blue-bright); text-decoration: underline; }
+  @media (max-width: 1020px) { .faq { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .faq { grid-template-columns: 1fr; } }
+</style>

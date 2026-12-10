@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+---
+<Base title="Diamond Mine Wrestling Academy" description="Train to become a professional wrestler at the Diamond Mine Wrestling Academy, home of DCW. Beginners welcome.">
+  <section class="ah">
+    <div class="ah__grid" aria-hidden="true"></div>
+    <div class="wrap ah__in">
+      <img class="ah__logo" src="/images/academy-logo.webp" width="457" height="346" alt="Diamond Mine Wrestling Academy" />
+      <div>
+        <span class="eyebrow">The official school of DCW</span>
+        <h1 class="display ah__title"><span class="steel-text">Pressure makes</span> <span class="ah__blue">diamonds</span></h1>
+        <p class="ah__sub">Real ring time, real coaching, and a real path to the DCW roster. No experience needed, just the will to show up and work.</p>
+        <div class="ah__btns"><a href="#tryouts" class="btn">Apply for tryouts</a><a href="#program" class="btn btn--ghost">The program</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">How it works</span><h2 class="display section-title">The <span class="steel-text">program</span></h2></div></div>
+      <div class="steps reveal-stagger">
+        <div><b class="display">01</b><h3 class="display">Fundamentals</h3><p>Bumps, rolls, lock-ups, ring safety and conditioning. Everyone starts here.</p></div>
+        <div><b class="display">02</b><h3 class="display">In-ring</h3><p>Chain wrestling, selling, timing and building a match that tells a story.</p></div>
+        <div><b class="display">03</b><h3 class="display">Character</h3><p>Promo work, camera presence and finding the persona that gets you over.</p></div>
+        <div><b class="display">04</b><h3 class="display">Showcase</h3><p>Earn matches on live DCW events and on Synergy in front of a real crowd.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="wrap info reveal-stagger">
+      <div class="box"><span class="eyebrow">Schedule</span><ul><li><b>Tuesday</b> 6 PM to 9 PM</li><li><b>Thursday</b> 6 PM to 9 PM</li><li><b>Saturday</b> 10 AM to 1 PM</li></ul><p class="tbd">Sample times. Replace with the real schedule.</p></div>
+      <div class="box"><span class="eyebrow">Tuition</span><p class="price"><b class="display">$000</b> / month</p><p>Includes all classes and open ring time. Ask about payment plans.</p><p class="tbd">Sample price.</p></div>
+      <div class="box"><span class="eyebrow">What to bring</span><ul><li>Athletic clothes and wrestling or court shoes</li><li>Water and a towel</li><li>Signed waiver (provided at tryout)</li><li>Must be 18+, or 16+ with a parent's signature</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap coach reveal">
+      <div class="coach__ph" aria-hidden="true"><span class="display">HC</span></div>
+      <div>
+        <span class="eyebrow">Head coach</span>
+        <h2 class="display section-title">Coach <span class="steel-text">Name</span></h2>
+        <p>Sample bio. Years in the ring, where they trained, notable matches, and who they've trained. Swap in the real head coach and add more coaches as needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tryouts" class="section section--ink">
+    <div class="wrap tw">
+      <div class="reveal">
+        <span class="eyebrow">Join the Diamond Mine</span>
+        <h2 class="display section-title">Apply for <span class="steel-text">tryouts</span></h2>
+        <p class="lead">Tell us about yourself and we'll reach out with the next tryout date. Tryouts test conditioning, coachability and attitude, not experience.</p>
+      </div>
+      <div class="reveal">
+        <Form id="tryout" formName="Academy tryout" submit="Send application" fields={[
+          { name: 'name', label: 'Full name', required: true },
+          { name: 'email', label: 'Email', type: 'email', required: true },
+          { name: 'phone', label: 'Phone', type: 'tel' },
+          { name: 'age', label: 'Age', type: 'number', required: true },
+          { name: 'experience', label: 'Wrestling experience', options: ['None, brand new', 'Some training', 'Trained, have had matches'], required: true },
+          { name: 'sports', label: 'Athletic background', placeholder: 'Football, MMA, gymnastics...' },
+          { name: 'why', label: 'Why do you want to train at the Diamond Mine?', type: 'textarea' },
+        ]} />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .ah { position: relative; padding: 150px 0 5rem; overflow: hidden; background: radial-gradient(55% 80% at 20% 40%, rgba(21,113,198,0.4), transparent 70%), var(--black); }
+  .ah__grid { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 22px); }
+  .ah__in { position: relative; display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center; }
+  .ah__logo { width: min(100%, 440px); justify-self: center; filter: drop-shadow(0 0 50px rgba(43,140,240,0.45)); animation: drop 1s var(--ease) both; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-50px) scale(1.1); } to { opacity: 1; transform: none; } }
+  .ah__title { font-size: clamp(3rem, 7vw, 6rem); line-height: 0.9; margin: 1rem 0 1.2rem; }
+  .ah__title span { display: block; }
+  .ah__blue { color: var(--blue-bright); text-shadow: 0 0 40px var(--blue-glow); }
+  .ah__sub { color: var(--silver); font-size: 1.15rem; max-width: 50ch; }
+  .ah__btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; counter-reset: s; }
+  .steps > div { position: relative; padding: 2rem 1.6rem; background: var(--panel); border-top: 3px solid var(--blue); transition: transform 0.35s var(--ease), background 0.35s; }
+  .steps > div:hover { transform: translateY(-6px); background: #1a1f2c; }
+  .steps b { font-size: 3rem; font-weight: 400; color: transparent; -webkit-text-stroke: 1.5px var(--blue-bright); }
+  .steps h3 { font-size: 1.8rem; margin: 0.4rem 0 0.6rem; }
+  .steps p { margin: 0; color: var(--muted); }
+  .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .box { padding: 2rem; background: var(--panel); border: 1px solid var(--line); }
+  .box ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.6rem; color: var(--silver); }
+  .box li { padding-left: 1.2rem; position: relative; }
+  .box li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; background: var(--blue-bright); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .box b { color: #fff; }
+  .box p { color: var(--muted); }
+  .price b { font-size: 3.4rem; color: #fff; font-weight: 400; }
+  .tbd { font-size: 0.8rem; color: #c9a000 !important; }
+  .coach { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: center; }
+  .coach__ph { aspect-ratio: 4/5; display: grid; place-items: center; background: radial-gradient(80% 60% at 50% 100%, rgba(21,113,198,0.5), transparent), #0b0d12; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
+  .coach__ph span { font-size: 8rem; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.15); }
+  .coach p { color: var(--silver); font-size: 1.1rem; max-width: 60ch; }
+  .tw { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
+  .lead { color: var(--silver); font-size: 1.1rem; }
+  @media (max-width: 1020px) {
+    .ah__in, .tw, .coach { grid-template-columns: 1fr; }
+    .ah__logo { width: min(70%, 320px); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .info { grid-template-columns: 1fr; }
+    .coach__ph { max-width: 280px; }
+  }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+</style>

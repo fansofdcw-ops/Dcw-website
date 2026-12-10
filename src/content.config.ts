@@ -59,6 +59,10 @@ const champions = defineCollection({
     title: z.string(),
     holder: z.string(), // roster file name (slug) or plain name
     since: z.coerce.date().optional(),
+    // Past holders, newest first
+    history: z
+      .array(z.object({ holder: z.string(), won: z.coerce.date(), lost: z.coerce.date().optional(), note: z.string().optional() }))
+      .default([]),
     order: z.number().default(100),
     sample: z.boolean().default(false),
   }),
@@ -75,4 +79,18 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { roster, events, champions, news };
+const merch = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/merch' }),
+  schema: z.object({
+    name: z.string(),
+    price: z.number(),
+    image: z.string().optional(), // path under /public
+    squareLink: z.string(), // Square payment link or Buy Button link
+    tag: z.string().optional(), // e.g. "New", "Limited"
+    wrestler: z.string().optional(), // roster file name, links the item to a profile
+    order: z.number().default(100),
+    sample: z.boolean().default(false),
+  }),
+});
+
+export const collections = { roster, events, champions, news, merch };

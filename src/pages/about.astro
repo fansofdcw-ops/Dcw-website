@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+import { site } from '../site.config';
+const socials = Object.entries(site.socials).filter(([, u]) => u);
+---
+<Base title="About & Contact" description="The story of Diamond Championship Wrestling, how to book DCW for your event, and how to reach us.">
+  <PageHero eyebrow="Who we are" title="About" accent="DCW" />
+  <section class="section" style="padding-top:3.5rem">
+    <div class="wrap story">
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2 class="display section-title">Built under <span class="steel-text">pressure</span></h2>
+      </div>
+      <div class="story__txt reveal">
+        <p>Sample text. Tell DCW's story here: when it started, who started it, where it runs, and what makes a DCW show different from anything else in the region.</p>
+        <p>Today DCW runs live events about twice a month, airs Synergy every Tuesday on YouTube, streams four pay-per-views a year, and trains the next generation at the Diamond Mine Wrestling Academy.</p>
+      </div>
+    </div>
+  </section>
+  <section id="book" class="section section--ink">
+    <div class="wrap two">
+      <div class="reveal">
+        <span class="eyebrow">Bring the show to you</span>
+        <h2 class="display section-title">Book <span class="steel-text">DCW</span></h2>
+        <p class="lead">Fairs, festivals, fundraisers, schools, car shows and private events. DCW brings the ring, the roster and a full production.</p>
+      </div>
+      <div class="reveal">
+        <Form id="booking" formName="Book DCW" submit="Request a date" fields={[
+          { name: 'name', label: 'Your name', required: true },
+          { name: 'org', label: 'Organization' },
+          { name: 'email', label: 'Email', type: 'email', required: true },
+          { name: 'phone', label: 'Phone', type: 'tel' },
+          { name: 'date', label: 'Event date', type: 'date' },
+          { name: 'type', label: 'Type of event', options: ['Fair or festival', 'Fundraiser', 'School', 'Private event', 'Other'] },
+          { name: 'location', label: 'Location (city, venue)', full: true },
+          { name: 'details', label: 'Tell us about the event', type: 'textarea' },
+        ]} />
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="section">
+    <div class="wrap two">
+      <div class="reveal">
+        <span class="eyebrow">Get in touch</span>
+        <h2 class="display section-title">Contact</h2>
+        <p class="lead">Questions about tickets, shows or anything else? Send a message and we'll get back to you.</p>
+        <div class="socials">{socials.map(([k, u]) => <a href={u} target="_blank" rel="noopener">{k}</a>)}</div>
+      </div>
+      <div class="reveal">
+        <Form id="contact-form" formName="Contact" submit="Send message" fields={[
+          { name: 'name', label: 'Name', required: true },
+          { name: 'email', label: 'Email', type: 'email', required: true },
+          { name: 'topic', label: 'Topic', options: ['Tickets', 'Merch order', 'Media', 'Wrestler inquiry', 'Other'], full: true },
+          { name: 'message', label: 'Message', type: 'textarea', required: true },
+        ]} />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .story { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3.5rem; }
+  .story__txt { color: var(--silver); font-size: 1.15rem; }
+  .story__txt p:first-child { margin-top: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
+  .lead { color: var(--silver); font-size: 1.1rem; }
+  .socials { display: flex; gap: 1.4rem; flex-wrap: wrap; margin-top: 1.4rem; }
+  .socials a { font: 700 0.85rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
+  .socials a:hover { color: #fff; }
+  @media (max-width: 1020px) { .story, .two { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

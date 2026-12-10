@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+import { shortDate } from '../../lib/format';
+const posts = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const [lead, ...rest] = posts;
+---
+<Base title="News, Results & Podcast" description="The latest DCW news, show results and podcast episodes.">
+  <PageHero eyebrow="Latest from DCW" title="News" accent="& Results" />
+  <section class="section" style="padding-top:3.5rem">
+    <div class="wrap">
+      <div class="filters reveal" role="tablist">
+        {['All', 'News', 'Results', 'Podcast'].map((k, i) => <button class:list={{ 'is-on': i === 0 }} data-k={k}>{k}</button>)}
+      </div>
+      {lead && (
+        <a href={`/news/${lead.id}/`} class="lead reveal" data-kind={lead.data.kind}>
+          <span class={`kind kind--${lead.data.kind.toLowerCase()}`}>{lead.data.kind}</span>
+          <h2 class="display">{lead.data.title}</h2>
+          <p>{lead.data.summary}</p>
+          <span class="date">{shortDate(lead.data.date)} · Read more →</span>
+        </a>
+      )}
+      <div class="grid reveal-stagger">
+        {rest.map((n) => (
+          <a href={`/news/${n.id}/`} class="post" data-kind={n.data.kind}>
+            <span class={`kind kind--${n.data.kind.toLowerCase()}`}>{n.data.kind}</span>
+            <h3 class="display">{n.data.title}</h3>
+            <p>{n.data.summary}</p>
+            <span class="date">{shortDate(n.data.date)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-k]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.classList.toggle('is-on', x === b));
+    document.querySelectorAll<HTMLElement>('[data-kind]').forEach((p) => { p.hidden = b.dataset.k !== 'All' && p.dataset.kind !== b.dataset.k; });
+  }));
+</script>
+<style>
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filters button { font: 700 0.85rem var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); background: var(--panel); border: 1px solid var(--line); padding: 0.7rem 1.2rem; cursor: pointer; }
+  .filters button.is-on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .lead { display: block; padding: 3rem; margin-bottom: 1.4rem; background: radial-gradient(70% 120% at 100% 0%, rgba(21,113,198,0.4), transparent 70%), var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--blue-bright); transition: transform 0.35s var(--ease); }
+  .lead:hover { transform: translateY(-4px); }
+  .lead h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); margin: 1rem 0; max-width: 20ch; }
+  .lead p { color: var(--silver); font-size: 1.1rem; max-width: 60ch; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .post { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.8rem; background: var(--panel); border: 1px solid var(--line); transition: transform 0.35s var(--ease), border-color 0.35s; }
+  .post:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.2); }
+  .post h3 { font-size: 1.6rem; line-height: 1.05; font-weight: 400; }
+  .post p { margin: 0; color: var(--muted); flex: 1; }
+  .kind { align-self: flex-start; display: inline-block; font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; padding: 0.3rem 0.6rem; background: var(--blue); color: #fff; }
+  .kind--results { background: #2c313c; }
+  .kind--podcast { background: var(--steel); color: var(--black); }
+  .date { font: 500 0.8rem var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); }
+  [hidden] { display: none !important; }
+  @media (max-width: 1020px) { .grid { grid-template-columns: 1fr; } .lead { padding: 2rem; } }
+</style>

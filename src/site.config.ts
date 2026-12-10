@@ -41,4 +41,5 @@ export const nav = [
   { label: 'Academy', href: '/academy/' },
   { label: 'News', href: '/news/' },
   { label: 'Sponsors', href: '/sponsors/' },
+  { label: 'About', href: '/about/' },
 ];

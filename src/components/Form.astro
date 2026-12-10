@@ -1,0 +1,56 @@
+---
+// A secure form. In step 3 the "action" is pointed at the form service so
+// submissions land in DCW's inbox. Until then, submitting shows a preview notice.
+interface Field { name: string; label: string; type?: string; required?: boolean; options?: string[]; full?: boolean; placeholder?: string }
+interface Props { id: string; fields: Field[]; submit: string; formName: string }
+const { id, fields, submit, formName } = Astro.props;
+---
+<form class="fm" id={id} data-form={formName} method="post" action="#">
+  <input type="hidden" name="form" value={formName} />
+  <!-- spam trap: real people never see or fill this -->
+  <div class="fm__hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+  {fields.map((f) => (
+    <label class:list={['fm__f', { 'fm__f--full': f.full || f.type === 'textarea' }]}>
+      <span>{f.label}{f.required && <em aria-hidden="true"> *</em>}</span>
+      {f.type === 'textarea' ? (
+        <textarea name={f.name} rows="5" required={f.required} placeholder={f.placeholder} maxlength="4000"></textarea>
+      ) : f.options ? (
+        <select name={f.name} required={f.required}>
+          <option value="">Choose one</option>
+          {f.options.map((o) => <option>{o}</option>)}
+        </select>
+      ) : (
+        <input name={f.name} type={f.type ?? 'text'} required={f.required} placeholder={f.placeholder} maxlength="200" />
+      )}
+    </label>
+  ))}
+  <div class="fm__f--full fm__foot">
+    <button class="btn" type="submit">{submit}</button>
+    <p class="fm__msg" role="status" hidden></p>
+  </div>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((f) => {
+    if (f.getAttribute('action') !== '#') return;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = f.querySelector<HTMLElement>('.fm__msg')!;
+      msg.hidden = false;
+      msg.textContent = 'Preview only: this form gets connected to DCW\'s inbox before launch.';
+    });
+  });
+</script>
+<style>
+  .fm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem; }
+  .fm__hp { position: absolute; left: -9999px; }
+  .fm__f { display: grid; gap: 0.45rem; }
+  .fm__f--full { grid-column: 1 / -1; }
+  .fm__f span { font: 700 0.75rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--silver); }
+  .fm__f em { color: var(--blue-bright); font-style: normal; }
+  .fm input, .fm select, .fm textarea { font: inherit; color: #fff; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-bottom: 2px solid rgba(255,255,255,0.25); padding: 0.85rem 0.95rem; border-radius: 0; transition: border-color 0.2s, background 0.2s; }
+  .fm select option { background: var(--panel); }
+  .fm input:focus, .fm select:focus, .fm textarea:focus { outline: none; border-bottom-color: var(--blue-bright); background: rgba(43,140,240,0.08); }
+  .fm__foot { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; margin-top: 0.4rem; }
+  .fm__msg { margin: 0; color: var(--blue-bright); font-size: 0.95rem; }
+  @media (max-width: 640px) { .fm { grid-template-columns: 1fr; } }
+</style>

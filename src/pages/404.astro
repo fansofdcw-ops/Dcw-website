@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="nf">
+    <div class="wrap">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="display"><span class="steel-text">Down for</span> <span class="nf__b">the count</span></h1>
+      <p>That page got pinned. Let's get you back in the action.</p>
+      <div class="nf__btns"><a href="/" class="btn">Home</a><a href="/events/" class="btn btn--ghost">Events</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80vh; display: grid; align-items: center; padding: 140px 0 4rem; background: radial-gradient(50% 60% at 50% 40%, rgba(21,113,198,0.35), transparent 70%); text-align: center; }
+  .nf h1 { font-size: clamp(3.4rem, 10vw, 8rem); line-height: 0.9; margin: 1rem 0; }
+  .nf h1 span { display: block; }
+  .nf__b { color: var(--blue-bright); }
+  .nf p { color: var(--silver); }
+  .nf__btns { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; }
+</style>

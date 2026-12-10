@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+import { initials, monthYear, shortDate } from '../lib/format';
+const roster = await getCollection('roster');
+const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
+const champs = (await getCollection('champions')).sort((a, b) => a.data.order - b.data.order);
+const now = new Date();
+const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 86400000)) : null);
+---
+<Base title="Champions" description="Current DCW champions and the full history of every DCW title.">
+  <PageHero eyebrow="Holding the gold" title="DCW" accent="Champions" gold sub="Every title, every reign. These are the men and women who stand at the top of Diamond Championship Wrestling." />
+  {champs.map((c, i) => {
+    const w = byId[c.data.holder];
+    const name = w ? w.data.name : c.data.holder;
+    const days = daysSince(c.data.since);
+    return (
+      <section class:list={['section', { 'section--ink': i % 2 === 1 }]}>
+        <div class="wrap belt reveal">
+          <div class="belt__plate" aria-hidden="true"><span class="display">{initials(name)}</span></div>
+          <div class="belt__info">
+            <span class="eyebrow" style="color:var(--gold)">{c.data.title}</span>
+            <h2 class="display belt__name">{w ? <a href={`/roster/${w.id}/`}>{name}</a> : name}</h2>
+            <div class="belt__stats">
+              {c.data.since && <div><span>Won</span><b class="display">{monthYear(c.data.since)}</b></div>}
+              {days !== null && c.data.since && <div><span>Days as champion</span><b class="display" data-since={c.data.since.toISOString()}>{days}</b></div>}
+              <div><span>Reign</span><b class="display">#{c.data.history.length + 1}</b></div>
+            </div>
+          </div>
+        </div>
+        {c.data.history.length > 0 && (
+          <div class="wrap reveal">
+            <h3 class="hist__h">Title history</h3>
+            <ol class="hist">
+              <li class="hist__now"><b class="display">{name}</b><span>{c.data.since ? shortDate(c.data.since) : ''} to present</span><em>Current champion</em></li>
+              {c.data.history.map((h) => (
+                <li><b class="display">{h.holder}</b><span>{shortDate(h.won)} to {h.lost ? shortDate(h.lost) : '?'}</span>{h.note && <em>{h.note}</em>}</li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </section>
+    );
+  })}
+</Base>
+<script>
+  // Keep the day count current without rebuilding the site
+  document.querySelectorAll<HTMLElement>('[data-since]').forEach((el) => {
+    el.textContent = String(Math.max(0, Math.floor((Date.now() - Date.parse(el.dataset.since!)) / 86400000)));
+  });
+</script>
+<style>
+  .belt { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; }
+  .belt__plate { width: 200px; height: 200px; display: grid; place-items: center; background: var(--gold-metal); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); filter: drop-shadow(0 0 40px rgba(217,165,32,0.5)); animation: shine 4s ease-in-out infinite; }
+  @keyframes shine { 50% { filter: drop-shadow(0 0 70px rgba(217,165,32,0.75)) brightness(1.08); } }
+  .belt__plate span { font-size: 4.4rem; color: #2a1d02; margin-top: 1rem; }
+  .belt__name { font-size: clamp(2.8rem, 7vw, 5.6rem); margin: 0.6rem 0 1.4rem; }
+  .belt__name a:hover { color: var(--gold); }
+  .belt__stats { display: flex; gap: 1px; background: rgba(217,165,32,0.25); border: 1px solid rgba(217,165,32,0.25); width: fit-content; flex-wrap: wrap; }
+  .belt__stats div { background: #0f0f12; padding: 0.9rem 1.4rem; }
+  .belt__stats span { display: block; font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .belt__stats b { font-size: 1.9rem; color: #fff; font-weight: 400; }
+  .hist__h { font: 700 0.8rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 3rem 0 1rem; }
+  .hist { list-style: none; margin: 0; padding: 0; border-left: 2px solid rgba(217,165,32,0.4); }
+  .hist li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 0.9rem 0 0.9rem 1.6rem; border-bottom: 1px solid var(--line); }
+  .hist li::before { content: ''; position: absolute; left: -7px; top: 1.25rem; width: 12px; height: 12px; background: #3a3320; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .hist__now::before { background: var(--gold) !important; }
+  .hist b { font-size: 1.4rem; color: #fff; font-weight: 400; }
+  .hist span { color: var(--muted); font-size: 0.9rem; text-align: right; }
+  .hist em { grid-column: 1 / -1; font-style: normal; color: var(--gold); font: 700 0.7rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; }
+  @media (max-width: 700px) { .belt { grid-template-columns: 1fr; gap: 1.5rem; } .belt__plate { width: 140px; height: 140px; } .belt__plate span { font-size: 3rem; } .hist li { grid-template-columns: 1fr; } .hist span { text-align: left; } }
+</style>

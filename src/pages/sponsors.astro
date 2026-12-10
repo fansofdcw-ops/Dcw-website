@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Form from '../components/Form.astro';
+const tiers = [
+  { name: 'Ringside', price: '$000', per: 'per show', perks: ['Logo on the event page and flyer', 'Social media shout-out', '2 ringside tickets'] },
+  { name: 'Diamond', price: '$000', per: 'per quarter', perks: ['Everything in Ringside', 'Banner at every live event', 'Logo in every Synergy episode', '30-second read on the pay-per-view'], hot: true },
+  { name: 'Presenting', price: '$000', per: 'per year', perks: ['Everything in Diamond', '"Presented by" naming on a show or title', 'Logo on the ring apron', 'Home page placement on this site'] },
+];
+---
+<Base title="Sponsors" description="Sponsor Diamond Championship Wrestling. Reach local fans in the building, on YouTube and on pay-per-view.">
+  <PageHero eyebrow="Partner with DCW" title="Put your brand" accent="in the ring" sub="Every DCW show reaches fans three ways: in the building, on Synergy every week on YouTube, and live on pay-per-view." />
+  <section class="section" style="padding-top:3.5rem">
+    <div class="wrap stats reveal-stagger">
+      <div><b class="display">24</b><span>Live events a year</span></div>
+      <div><b class="display">52</b><span>Synergy episodes a year</span></div>
+      <div><b class="display">4</b><span>Pay-per-views a year</span></div>
+      <div><b class="display">000</b><span>Fans per show (sample)</span></div>
+    </div>
+  </section>
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Packages</span><h2 class="display section-title">Sponsor <span class="steel-text">tiers</span></h2></div><a href="#" class="link-arrow">Download sponsor packet (PDF) →</a></div>
+      <div class="tiers reveal-stagger">
+        {tiers.map((t) => (
+          <div class:list={['tier', { 'tier--hot': t.hot }]}>
+            {t.hot && <span class="tier__badge">Most popular</span>}
+            <h3 class="display">{t.name}</h3>
+            <p class="tier__price"><b class="display">{t.price}</b> {t.per}</p>
+            <ul>{t.perks.map((p) => <li>{p}</li>)}</ul>
+            <a href="#inquire" class={t.hot ? 'btn' : 'btn btn--ghost'}>Get started</a>
+          </div>
+        ))}
+      </div>
+      <p class="tbd">Sample tiers and prices. Replace with DCW's real packages.</p>
+    </div>
+  </section>
+  <section id="inquire" class="section">
+    <div class="wrap two">
+      <div class="reveal">
+        <span class="eyebrow">Let's talk</span>
+        <h2 class="display section-title">Sponsor <span class="steel-text">inquiry</span></h2>
+        <p class="lead">Tell us about your business and we'll send the full packet and put together a package that fits your budget.</p>
+      </div>
+      <div class="reveal">
+        <Form id="sponsor" formName="Sponsor inquiry" submit="Send inquiry" fields={[
+          { name: 'name', label: 'Your name', required: true },
+          { name: 'business', label: 'Business', required: true },
+          { name: 'email', label: 'Email', type: 'email', required: true },
+          { name: 'phone', label: 'Phone', type: 'tel' },
+          { name: 'tier', label: 'Interested in', options: ['Ringside', 'Diamond', 'Presenting', 'Not sure yet'], full: true },
+          { name: 'message', label: 'Anything else?', type: 'textarea' },
+        ]} />
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .stats > div { background: var(--black); padding: 2rem 1.5rem; text-align: center; }
+  .stats b { display: block; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; color: transparent; background: var(--steel); -webkit-background-clip: text; background-clip: text; font-weight: 400; }
+  .stats span { font: 700 0.75rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-bright); }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
+  .tier { position: relative; display: flex; flex-direction: column; padding: 2.2rem 2rem; background: var(--panel); border: 1px solid var(--line); transition: transform 0.35s var(--ease); }
+  .tier:hover { transform: translateY(-6px); }
+  .tier--hot { background: radial-gradient(90% 60% at 50% 0%, rgba(21,113,198,0.45), transparent 70%), var(--panel); border-color: rgba(43,140,240,0.6); box-shadow: 0 24px 60px -20px rgba(21,113,198,0.6); }
+  .tier__badge { position: absolute; top: -0.8rem; left: 2rem; font: 700 0.68rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; background: var(--blue-bright); color: #fff; padding: 0.35rem 0.7rem; }
+  .tier h3 { font-size: 2.2rem; }
+  .tier__price { color: var(--muted); margin: 0.6rem 0 1.2rem; }
+  .tier__price b { font-size: 2.6rem; color: #fff; font-weight: 400; }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: 0.6rem; color: var(--silver); flex: 1; }
+  .tier li { padding-left: 1.3rem; position: relative; }
+  .tier li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--blue-bright); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .tier .btn { align-self: flex-start; }
+  .tbd { font-size: 0.85rem; color: #c9a000; margin-top: 1rem; }
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
+  .lead { color: var(--silver); font-size: 1.1rem; }
+  @media (max-width: 1020px) { .stats { grid-template-columns: 1fr 1fr; } .tiers, .two { grid-template-columns: 1fr; } }
+</style>
