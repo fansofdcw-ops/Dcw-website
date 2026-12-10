@@ -57,6 +57,7 @@ const champions = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/champions' }),
   schema: z.object({
     title: z.string(),
+    subtitle: z.string().optional(),
     holder: z.string(), // roster file name (slug) or plain name
     since: z.coerce.date().optional(),
     // Past holders, newest first

@@ -5,7 +5,7 @@ doors: 6:30 PM
 venue: Bullet Bob Armstrong Memorial Arena
 city: Bayou La Batre, AL
 card:
-  - { match: "The Pressure Point (c) vs. Two Other Teams", stipulation: "DCW Tag Team Championship · Three-way", title: true }
+  - { match: "The Pressure Point vs. Two Other Teams", stipulation: "DCW Tag Team Championship · Three-way", title: true }
   - { match: "Marcus Vale vs. Rio Santana", stipulation: "Non-title" }
   - { match: "Jade Ryker vs. Kat Monroe", stipulation: "Number one contender" }
 sample: true

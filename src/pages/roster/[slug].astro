@@ -48,7 +48,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
         <a href="/roster/" class="pf__back">← Roster</a>
         <span class="eyebrow">{d.division} division</span>
         <h1 class="display pf__title"><span class="steel-text">{d.name}</span></h1>
-        {d.nickname && <p class="pf__nick">"{d.nickname}"</p>}
+        {d.nickname && <p class="pf__nick">{d.division === 'Tag Team' ? d.nickname : `"${d.nickname}"`}</p>}
         {d.titles.map((t) => <span class="pf__belt">★ {t}</span>)}
         <dl class="pf__stats">
           {stats.map(([k, v]) => (

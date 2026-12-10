@@ -4,7 +4,7 @@ nickname: Showtime
 division: Men
 hometown: Houston, TX
 finisher: Sunset Strip
-order: 5
+order: 105
 sample: true
 ---
 SAMPLE PROFILE.

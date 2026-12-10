@@ -139,6 +139,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
               <span class="champ__plate" aria-hidden="true"><span class="display">{initials(name)}</span></span>
               <span class="champ__title">{c.data.title}</span>
               <b class="display champ__name">{name}</b>
+              {w?.data.division === 'Tag Team' && w.data.nickname && <span class="champ__since">{w.data.nickname}</span>}
               {c.data.since && <span class="champ__since">Champion since {monthYear(c.data.since)}</span>}
             </a>
           );
@@ -296,14 +297,14 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 
   /* ---------- champions ---------- */
   .champs { background: radial-gradient(50% 60% at 50% 0%, rgba(217,165,32,0.12), transparent 70%), var(--ink); }
-  .champs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .champs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
   .champ { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2.4rem 1.5rem 2rem; background: linear-gradient(180deg, #1a1710, #0e0f13 60%); border: 1px solid rgba(217,165,32,0.25); transition: transform 0.4s var(--ease), box-shadow 0.4s, border-color 0.4s; }
   .champ:hover { transform: translateY(-8px); border-color: rgba(217,165,32,0.7); box-shadow: 0 20px 50px -12px rgba(217,165,32,0.35); }
   .champ__plate { width: 120px; height: 120px; display: grid; place-items: center; background: var(--gold-metal); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); margin-bottom: 1.4rem; transition: transform 0.6s var(--ease); }
   .champ:hover .champ__plate { transform: rotateY(360deg); }
   .champ__plate span { font-size: 2.6rem; color: #2a1d02; margin-top: 0.6rem; }
   .champ__title { font: 700 0.75rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
-  .champ__name { font-size: 2.2rem; color: var(--white); font-weight: 400; margin: 0.4rem 0; }
+  .champ__name { font-size: 1.9rem; color: var(--white); font-weight: 400; margin: 0.4rem 0; }
   .champ__since { font-size: 0.85rem; color: var(--muted); }
 
   /* ---------- roster ---------- */

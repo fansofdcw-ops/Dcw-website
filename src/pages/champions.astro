@@ -21,11 +21,13 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
           <div class="belt__plate" aria-hidden="true"><span class="display">{initials(name)}</span></div>
           <div class="belt__info">
             <span class="eyebrow" style="color:var(--gold)">{c.data.title}</span>
+            {c.data.subtitle && <p class="belt__sub">{c.data.subtitle}</p>}
             <h2 class="display belt__name">{w ? <a href={`/roster/${w.id}/`}>{name}</a> : name}</h2>
             <div class="belt__stats">
               {c.data.since && <div><span>Won</span><b class="display">{monthYear(c.data.since)}</b></div>}
               {days !== null && c.data.since && <div><span>Days as champion</span><b class="display" data-since={c.data.since.toISOString()}>{days}</b></div>}
-              <div><span>Reign</span><b class="display">#{c.data.history.length + 1}</b></div>
+              {c.data.history.length > 0 && <div><span>Reign</span><b class="display">#{c.data.history.length + 1}</b></div>}
+              {w?.data.nickname && w.data.division === 'Tag Team' && <div><span>Members</span><b class="display">{w.data.nickname}</b></div>}
             </div>
           </div>
         </div>
@@ -55,9 +57,11 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
   .belt__plate { width: 200px; height: 200px; display: grid; place-items: center; background: var(--gold-metal); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); filter: drop-shadow(0 0 40px rgba(217,165,32,0.5)); animation: shine 4s ease-in-out infinite; }
   @keyframes shine { 50% { filter: drop-shadow(0 0 70px rgba(217,165,32,0.75)) brightness(1.08); } }
   .belt__plate span { font-size: 4.4rem; color: #2a1d02; margin-top: 1rem; }
+  .belt__sub { margin: 0.4rem 0 0; color: var(--silver); font-size: 0.95rem; }
   .belt__name { font-size: clamp(2.8rem, 7vw, 5.6rem); margin: 0.6rem 0 1.4rem; }
   .belt__name a:hover { color: var(--gold); }
   .belt__stats { display: flex; gap: 1px; background: rgba(217,165,32,0.25); border: 1px solid rgba(217,165,32,0.25); width: fit-content; flex-wrap: wrap; }
+  .belt__stats:not(:has(div)) { display: none; }
   .belt__stats div { background: #0f0f12; padding: 0.9rem 1.4rem; }
   .belt__stats span { display: block; font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
   .belt__stats b { font-size: 1.9rem; color: #fff; font-weight: 400; }

@@ -21,7 +21,7 @@ const d = w.data;
   <div class="wc__info">
     <span class="wc__div">{d.division}</span>
     <h3 class="display">{d.name}</h3>
-    {d.nickname && <span class="wc__nick">"{d.nickname}"</span>}
+    {d.nickname && <span class="wc__nick">{d.division === 'Tag Team' ? d.nickname : `"${d.nickname}"`}</span>}
   </div>
   <span class="wc__go" aria-hidden="true">→</span>
 </a>

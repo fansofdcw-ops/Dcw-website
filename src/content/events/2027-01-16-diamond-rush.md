@@ -7,8 +7,8 @@ city: Bayou La Batre, AL
 ticketLink: "#"
 priceFrom: 15
 card:
-  - { match: "Marcus Vale (c) vs. Tank Delacroix", stipulation: "DCW Heavyweight Championship", title: true }
-  - { match: "Jade Ryker (c) vs. Kat Monroe", stipulation: "DCW Women's Championship", title: true }
+  - { match: "Marcus Vale vs. Tank Delacroix", stipulation: "DCW Heavyweight Championship", title: true }
+  - { match: "Jade Ryker vs. Kat Monroe", stipulation: "DCW Women's Championship", title: true }
   - { match: "The Pressure Point vs. TBA", stipulation: "Open Challenge" }
   - { match: "Rio Santana vs. Diamond Mine Graduate", stipulation: "Academy Showcase" }
 sample: true

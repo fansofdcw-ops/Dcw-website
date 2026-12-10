@@ -6,10 +6,8 @@ hometown: Baton Rouge, LA
 height: 6'2"
 weight: 231 lbs
 finisher: Facet Driver
-titles: [DCW Heavyweight Champion]
 socials: { instagram: "https://instagram.com/", x: "https://x.com/" }
-featured: true
-order: 1
+order: 101
 accent: "#1571C6"
 sample: true
 ---
