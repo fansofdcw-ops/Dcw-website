@@ -11,7 +11,7 @@ import { academy } from '../site.config';
       <div>
         <span class="eyebrow">The official school of DCW</span>
         <h1 class="display ah__title"><span class="steel-text">Pressure makes</span> <span class="ah__blue">diamonds</span></h1>
-        <p class="ah__sub">Real ring time, real coaching, and a real path to the DCW roster. No experience needed, just the will to show up and work.</p>
+        <p class="ah__sub">Want to be a professional wrestler, referee or manager? Learn from a staff of professional trainers with 90 years of combined experience, get real TV experience on DCW Synergy, and earn your path to the DCW roster. Now accepting new applicants.</p>
         <div class="ah__btns"><a href="#tryouts" class="btn">Apply for tryouts</a><a href="#program" class="btn btn--ghost">The program</a>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn btn--ghost" target="_blank" rel="noopener">Current students: pay dues</a>}</div>
       </div>
     </div>
@@ -39,12 +39,28 @@ import { academy } from '../site.config';
 
   <section class="section">
     <div class="wrap coach reveal">
-      <div class="coach__ph" aria-hidden="true"><span class="display">HC</span></div>
+      <div class="coach__photo"><img src="/images/academy-scott-armstrong.webp" width="440" height="550" alt="Scott Armstrong, head trainer" loading="lazy" /></div>
       <div>
-        <span class="eyebrow">Head coach</span>
-        <h2 class="display section-title">Coach <span class="steel-text">Name</span></h2>
-        <p>Sample bio. Years in the ring, where they trained, notable matches, and who they've trained. Swap in the real head coach and add more coaches as needed.</p>
+        <span class="eyebrow">Head trainer</span>
+        <h2 class="display section-title">Scott <span class="steel-text">Armstrong</span></h2>
+        <ul class="coach__creds">
+          <li>40+ years of experience</li>
+          <li>World travelled, with experience in the NWA, WWE and WCW</li>
+          <li>Alabama Pro Wrestling Hall of Famer</li>
+          <li>Wrestler, referee and agent</li>
+        </ul>
       </div>
+    </div>
+    <div class="wrap staff reveal-stagger">
+      <div class="staff__card"><span class="eyebrow">Head trainer</span><b class="display">Scott Armstrong</b></div>
+      <div class="staff__card"><span class="eyebrow">Trainer</span><b class="display">Marcel Pringle</b></div>
+      <div class="staff__card staff__card--open"><span class="eyebrow">Producer</span><b class="display">To be announced</b></div>
+    </div>
+    <div class="wrap perks reveal-stagger">
+      <div><b class="display">90</b><span>Years of combined training experience</span></div>
+      <div><b class="display">TV</b><span>Real television experience on DCW Synergy</span></div>
+      <div><b class="display">3</b><span>Paths: wrestler, referee or manager</span></div>
+      <div><b class="display">AL</b><span>Mobile, Alabama</span></div>
     </div>
   </section>
 
@@ -61,6 +77,7 @@ import { academy } from '../site.config';
           { name: 'email', label: 'Email', type: 'email', required: true },
           { name: 'phone', label: 'Phone', type: 'tel' },
           { name: 'age', label: 'Age', type: 'number', required: true },
+          { name: 'role', label: 'I want to train as a', options: ['Wrestler', 'Referee', 'Manager'], required: true },
           { name: 'experience', label: 'Wrestling experience', options: ['None, brand new', 'Some training', 'Trained, have had matches'], required: true },
           { name: 'sports', label: 'Athletic background', placeholder: 'Football, MMA, gymnastics...' },
           { name: 'why', label: 'Why do you want to train at the Diamond Mine?', type: 'textarea' },
@@ -100,6 +117,19 @@ import { academy } from '../site.config';
   .coach__ph { aspect-ratio: 4/5; display: grid; place-items: center; background: radial-gradient(80% 60% at 50% 100%, rgba(21,113,198,0.5), transparent), #0b0d12; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
   .coach__ph span { font-size: 8rem; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.15); }
   .coach p { color: var(--silver); font-size: 1.1rem; max-width: 60ch; }
+  .coach__photo { aspect-ratio: 4/5; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8); }
+  .coach__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .coach__creds { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.7rem; }
+  .coach__creds li { position: relative; padding-left: 1.6rem; font: 600 1.1rem var(--font-head); letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+  .coach__creds li::before { content: '◆'; position: absolute; left: 0; color: var(--blue-bright); font-size: 0.8rem; top: 0.25rem; }
+  .staff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3.5rem; }
+  .staff__card { padding: 1.6rem; background: var(--panel); border-left: 3px solid var(--blue); display: grid; gap: 0.4rem; }
+  .staff__card b { font-size: 1.8rem; }
+  .staff__card--open { border-left-color: var(--line); } .staff__card--open b { color: var(--muted); }
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
+  .perks > div { padding: 1.6rem; background: linear-gradient(160deg, rgba(21,113,198,0.18), var(--panel) 60%); display: grid; gap: 0.3rem; }
+  .perks b { font-size: 3rem; line-height: 1; color: var(--blue-bright); }
+  .perks span { color: var(--silver); }
   .tw { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: start; }
   .lead { color: var(--silver); font-size: 1.1rem; }
   @media (max-width: 1020px) {
@@ -107,7 +137,8 @@ import { academy } from '../site.config';
     .ah__logo { width: min(70%, 320px); }
     .steps { grid-template-columns: 1fr 1fr; }
     .info { grid-template-columns: 1fr; }
-    .coach__ph { max-width: 280px; }
+    .coach__ph, .coach__photo { max-width: 320px; }
+    .staff { grid-template-columns: 1fr; } .perks { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 </style>
