@@ -12,7 +12,7 @@ import { academy } from '../site.config';
         <span class="eyebrow">The official school of DCW</span>
         <h1 class="display ah__title"><span class="steel-text">Pressure makes</span> <span class="ah__blue">diamonds</span></h1>
         <p class="ah__sub">Want to be a professional wrestler, referee or manager? Learn from a staff of professional trainers with 90 years of combined experience, get real TV experience on DCW Synergy, and earn your path to the DCW roster. Now accepting new applicants.</p>
-        <div class="ah__btns"><a href="#tryouts" class="btn">Apply for tryouts</a><a href="#program" class="btn btn--ghost">The program</a>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn btn--ghost" target="_blank" rel="noopener">Current students: pay dues</a>}</div>
+        <div class="ah__btns"><a href="#tryouts" class="btn">Apply for tryouts</a><a href="#program" class="btn btn--ghost">The program</a>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn btn--ghost" target="_blank" rel="noopener">Monthly membership</a>}</div>
       </div>
     </div>
   </section>
@@ -31,8 +31,8 @@ import { academy } from '../site.config';
 
   <section class="section section--ink">
     <div class="wrap info reveal-stagger">
-      <div class="box"><span class="eyebrow">Schedule</span><ul><li><b>Tuesday</b> 6 PM to 9 PM</li><li><b>Thursday</b> 6 PM to 9 PM</li><li><b>Saturday</b> 10 AM to 1 PM</li></ul><p class="tbd">Sample times. Replace with the real schedule.</p></div>
-      <div class="box"><span class="eyebrow">Tuition</span><p class="price"><b class="display">$000</b> / month</p><p>Includes all classes and open ring time. Ask about payment plans.</p><p class="tbd">Sample price.</p>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn" target="_blank" rel="noopener">Pay monthly dues</a>}</div>
+      <div class="box"><span class="eyebrow">Schedule</span><p class="days display">Every Tuesday &amp; Sunday</p><ul><li><b>4 PM to 6 PM</b> Open ring time and group cardio</li><li><b>6 PM to 8 PM</b> Structured training</li></ul></div>
+      <div class="box"><span class="eyebrow">Tuition</span><p class="price"><b class="display">$100</b> / month</p><p>Monthly dues cover all training sessions. Sign up once and your dues renew automatically each month, so there's nothing to remember.</p>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn" target="_blank" rel="noopener">Start monthly membership</a>}</div>
       <div class="box"><span class="eyebrow">What to bring</span><ul><li>Athletic clothes and wrestling or court shoes</li><li>Water and a towel</li><li>Signed waiver (provided at tryout)</li><li>Must be 18+, or 16+ with a parent's signature</li></ul></div>
     </div>
   </section>
@@ -179,4 +179,5 @@ import { academy } from '../site.config';
   .coach--flip .coach__photo { order: 2; }
   .perks { margin-top: 4rem !important; }
   @media (max-width: 1020px) { .coach--flip { grid-template-columns: 1fr; } .coach--flip .coach__photo { order: 0; } }
+  .box .days { font-size: 1.6rem; margin: 0.8rem 0 0; color: #fff; }
 </style>
