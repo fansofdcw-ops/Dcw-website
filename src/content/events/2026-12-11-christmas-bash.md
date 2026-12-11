@@ -2,6 +2,7 @@
 title: Christmas Bash
 date: 2026-12-11T19:00:00-06:00
 doors: 6:00 PM
+tapings: 0
 venue: Bullet Bob Armstrong Memorial Arena
 address: 13115 N Wintzell Ave
 city: Bayou La Batre, AL 36509
