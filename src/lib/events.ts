@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { site } from '../site.config';
+import { site, synergy } from '../site.config';
 
 // A show counts as "over" 4 hours after bell time.
 export const SHOW_LENGTH_MS = 4 * 60 * 60 * 1000;
@@ -27,7 +27,8 @@ export async function getEvents() {
 }
 
 // ---- Synergy air dates ----
-// Each live event tapes `tapings` episodes, which air on the following Tuesdays at 7 PM Central.
+// Each live event tapes `tapings` episodes. They air on consecutive Tuesdays at 7 PM Central,
+// starting after `synergy.skipTuesdays` Tuesdays (editing time) from site.config.ts.
 // Weeks with no taped episode left (e.g. between a PPV and the next taping) are a hiatus.
 const chicagoYMD = (d: Date) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d).map((x) => [x.type, x.value]));
@@ -46,10 +47,11 @@ export async function synergyAirDates() {
   for (const e of all.filter((x) => x.data.tapings > 0)) {
     const { y, m, d } = chicagoYMD(e.data.date);
     const base = new Date(Date.UTC(y, m - 1, d));
-    let found = 0;
+    let found = 0, skipped = 0;
     for (let i = 1; found < e.data.tapings && i < 60; i++) {
       const day = new Date(+base + i * 86400000);
       if (day.getUTCDay() !== 2) continue; // Tuesday
+      if (skipped < synergy.skipTuesdays) { skipped++; continue; }
       out.push(chicagoAt(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), 19));
       found++;
     }

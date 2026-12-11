@@ -62,6 +62,9 @@ export const synergy = {
   minute: 0,
   timeZone: 'America/Chicago',
   label: 'Tuesdays · 7 PM Central',
+  // Episodes taped at a show start airing this many Tuesdays later (1 = skip the first Tuesday).
+  // e.g. taped Fri Jan 8 -> airs Tue Jan 19 and Tue Jan 26.
+  skipTuesdays: 1,
   youtubeChannel: 'https://www.youtube.com/@dcw-tv',
   // Newest episodes first. The id is the part after "v=" in a YouTube link.
   episodes: [
