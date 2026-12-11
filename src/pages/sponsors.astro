@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
 import SponsorCta from '../components/SponsorCta.astro';
-import { site, sponsor } from '../site.config';
+import { site, sponsor, notable } from '../site.config';
 
 // Diamond Partner packages. Each level includes everything in the one before it.
 const tiers = [
@@ -29,7 +29,7 @@ const ppv = [
   ['Local activation', ['Wrestler appearance at your business', 'On-location filming of promo content', 'Cross-promotion: in-store signage, ticket giveaways and more']],
   ['VIP experience', ['10 VIP tickets to the event', 'Meet & greets with DCW talent', 'Premium seating and event experience']],
 ] as const;
-const legends = ['Scott Armstrong', 'Brian Armstrong', 'Dr. Tom Prichard', 'Al Snow', 'Mick Foley', 'Marcel Pringle'];
+const legends = notable.filter((n) => n.core).map((n) => (n.note ? `${n.name} (${n.note})` : n.name));
 ---
 <Base title="Sponsorship & Media Partnerships" description="Sponsor Diamond Championship Wrestling. Put your business in front of South Alabama's most loyal wrestling audience: live, on TV, and online.">
   <PageHero eyebrow="2027 Partnership guide" title="Put your brand" accent="in the ring" sub="Put your business in front of South Alabama's most loyal wrestling audience: live, on TV, and online.">

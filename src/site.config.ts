@@ -30,6 +30,29 @@ export const site = {
   email: 'fansofdcw@gmail.com',
 };
 
+// Notable names who have worked with DCW. `core` = the names in the sponsorship packet
+// (shown on the Sponsors page); the About page shows everyone. `note` shows smaller under the name.
+export const notable: { name: string; note?: string; core?: boolean }[] = [
+  { name: 'Scott Armstrong', core: true },
+  { name: 'Brian Armstrong', note: 'Road Dogg', core: true },
+  { name: 'Dr. Tom Prichard', core: true },
+  { name: 'Al Snow', core: true },
+  { name: 'Mick Foley', core: true },
+  { name: 'Marcel Pringle', core: true },
+  { name: 'Tommy Dreamer' },
+  { name: 'Rock n Roll Express', note: 'Ricky Morton & Robert Gibson' },
+  { name: 'Honky Tonk Man' },
+  { name: 'Low Ki' },
+  { name: 'Brian Cage' },
+  { name: 'Chris Masters' },
+  { name: 'Alisha Edwards' },
+  { name: 'Ace Austin' },
+  { name: 'KJ Orso', note: 'fka Fuego Del Sol' },
+  { name: 'Mason Rook', note: 'fka Will Kroos' },
+  { name: 'Kamille Brickhouse' },
+  { name: '"Action" Mike Jackson' },
+];
+
 // How each social network's name is shown on the site
 export const socialLabels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', x: 'X', youtube: 'YouTube', twitch: 'Twitch', patreon: 'Patreon', snapchat: 'Snapchat' };
 

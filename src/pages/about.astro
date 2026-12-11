@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Form from '../components/Form.astro';
-import { site, socialLabels } from '../site.config';
+import { site, socialLabels, notable } from '../site.config';
 const socials = Object.entries(site.socials).filter(([, u]) => u);
 ---
 <Base title="About & Contact" description="The story of Diamond Championship Wrestling, how to book DCW for your event, and how to reach us.">
@@ -19,7 +19,15 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
       </div>
     </div>
   </section>
-  <section id="book" class="section section--ink">
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Legends &amp; national names</span><h2 class="display section-title">Who we've <span class="steel-text">worked with</span></h2></div></div>
+      <ul class="names reveal-stagger">
+        {notable.map((n) => <li><b class="display">{n.name}</b>{n.note && <span>{n.note}</span>}</li>)}
+      </ul>
+    </div>
+  </section>
+  <section id="book" class="section">
     <div class="wrap two">
       <div class="reveal">
         <span class="eyebrow">Bring the show to you</span>
@@ -40,7 +48,7 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
       </div>
     </div>
   </section>
-  <section id="contact" class="section">
+  <section id="contact" class="section section--ink">
     <div class="wrap two">
       <div class="reveal">
         <span class="eyebrow">Get in touch</span>
@@ -72,4 +80,8 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
   .socials a { font: 700 0.85rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
   .socials a:hover { color: #fff; }
   @media (max-width: 1020px) { .story, .two { grid-template-columns: 1fr; gap: 2rem; } }
+  .names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; }
+  .names li { padding: 1.1rem 1.3rem; background: var(--panel); border-left: 3px solid var(--blue); display: grid; gap: 0.2rem; }
+  .names b { font-size: 1.35rem; line-height: 1.1; }
+  .names span { font-size: 0.85rem; color: var(--muted); }
 </style>
