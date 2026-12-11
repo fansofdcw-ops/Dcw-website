@@ -103,6 +103,20 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
       <div><b class="display">03</b><h3 class="display">Tuesdays on YouTube</h3><p>Synergy premieres every Tuesday at 7 PM Central, free. Subscribe and turn on notifications.</p></div>
     </div>
   </section>
+
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Synergy & pay-per-views</span><h2 class="display section-title">Production <span class="steel-text">team</span></h2></div></div>
+      <div class="crew reveal-stagger">
+        {[
+          ['Executive producer', 'Scott Armstrong'],
+          ['Executive producer', 'Marcel Pringle'],
+          ['Executive producer', 'Brent Ladnier'],
+          ['Executive director', 'Haley Ladnier'],
+        ].map(([role, name]) => <div class="crew__card"><span class="eyebrow">{role}</span><b class="display">{name}</b></div>)}
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -156,4 +170,9 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
     .pv { grid-template-columns: auto 1fr; }
     .pv__btns { grid-column: 1 / -1; }
   }
+  .crew { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .crew__card { padding: 1.8rem 1.6rem; background: var(--panel); border-top: 3px solid var(--blue); display: grid; gap: 0.5rem; }
+  .crew__card b { font-size: 1.9rem; line-height: 1.05; }
+  @media (max-width: 900px) { .crew { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .crew { grid-template-columns: 1fr; } }
 </style>
