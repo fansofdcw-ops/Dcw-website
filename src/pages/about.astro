@@ -19,7 +19,20 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
       </div>
     </div>
   </section>
-  <section id="book" class="section section--ink">
+  <section class="section section--ink">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="eyebrow">Leadership</span><h2 class="display section-title">The <span class="steel-text">team</span></h2></div></div>
+      <div class="lead-grid reveal-stagger">
+        {[
+          ['Executive producer', 'Scott Armstrong'],
+          ['Executive producer', 'Marcel Pringle'],
+          ['Executive producer', 'Brent Ladnier'],
+          ['Executive director', 'Haley Ladnier'],
+        ].map(([role, name]) => <div class="lead-card"><span class="eyebrow">{role}</span><b class="display">{name}</b></div>)}
+      </div>
+    </div>
+  </section>
+  <section id="book" class="section">
     <div class="wrap two">
       <div class="reveal">
         <span class="eyebrow">Bring the show to you</span>
@@ -40,7 +53,7 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
       </div>
     </div>
   </section>
-  <section id="contact" class="section">
+  <section id="contact" class="section section--ink">
     <div class="wrap two">
       <div class="reveal">
         <span class="eyebrow">Get in touch</span>
@@ -72,4 +85,9 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
   .socials a { font: 700 0.85rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
   .socials a:hover { color: #fff; }
   @media (max-width: 1020px) { .story, .two { grid-template-columns: 1fr; gap: 2rem; } }
+  .lead-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .lead-card { padding: 1.8rem 1.6rem; background: var(--panel); border-top: 3px solid var(--blue); display: grid; gap: 0.5rem; }
+  .lead-card b { font-size: 1.9rem; line-height: 1.05; }
+  @media (max-width: 900px) { .lead-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .lead-grid { grid-template-columns: 1fr; } }
 </style>
