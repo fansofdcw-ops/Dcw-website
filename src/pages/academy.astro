@@ -33,7 +33,7 @@ import { academy } from '../site.config';
     <div class="wrap info reveal-stagger">
       <div class="box"><span class="eyebrow">Schedule</span><p class="days display">Every Tuesday &amp; Sunday</p><ul><li><b>4 PM to 6 PM</b> Open ring time and group cardio</li><li><b>6 PM to 8 PM</b> Structured training</li></ul></div>
       <div class="box"><span class="eyebrow">Tuition</span><p class="price"><b class="display">$100</b> / month</p><p>Monthly dues cover all training sessions. Sign up once and your dues renew automatically each month, so there's nothing to remember.</p>{academy.monthlyLink && <a href={academy.monthlyLink} class="btn" target="_blank" rel="noopener">Start monthly membership</a>}</div>
-      <div class="box"><span class="eyebrow">What to bring</span><ul><li>Athletic clothes and wrestling or court shoes</li><li>Water and a towel</li><li>Signed waiver (provided at tryout)</li><li>Must be 18+, or 16+ with a parent's signature</li></ul></div>
+      <div class="box"><span class="eyebrow">What to bring</span><ul><li>Athletic clothes and wrestling or court shoes</li><li>Water and a towel</li><li>Signed waiver (provided at tryout)</li><li>Must be 18 or older</li></ul></div>
     </div>
   </section>
 
@@ -103,7 +103,7 @@ import { academy } from '../site.config';
           { name: 'name', label: 'Full name', required: true },
           { name: 'email', label: 'Email', type: 'email', required: true },
           { name: 'phone', label: 'Phone', type: 'tel' },
-          { name: 'age', label: 'Age', type: 'number', required: true },
+          { name: 'age', label: 'Age (must be 18+)', type: 'number', required: true },
           { name: 'role', label: 'I want to train as a', options: ['Wrestler', 'Referee', 'Manager'], required: true },
           { name: 'experience', label: 'Wrestling experience', options: ['None, brand new', 'Some training', 'Trained, have had matches'], required: true },
           { name: 'sports', label: 'Athletic background', placeholder: 'Football, MMA, gymnastics...' },
