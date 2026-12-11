@@ -46,6 +46,7 @@ export const notable: { name: string; note?: string; core?: boolean }[] = [
   { name: 'Brian Cage' },
   { name: 'Chris Masters' },
   { name: 'Alisha Edwards' },
+  { name: 'Malia Hosaka' },
   { name: 'Ace Austin' },
   { name: 'KJ Orso', note: 'fka Fuego Del Sol' },
   { name: 'Mason Rook', note: 'fka Will Kroos' },
