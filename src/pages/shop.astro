@@ -16,7 +16,7 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
           const w = m.data.wrestler ? byId[m.data.wrestler] : undefined;
           return (
             <article class="item">
-              <a href={m.data.squareLink || undefined} class="item__media" target="_blank" rel="noopener">
+              <a href={m.data.squareLink || (m.data.sizeLinks.length ? `#buy-${m.id}` : undefined)} class="item__media" target="_blank" rel="noopener">
                 {m.data.image ? <img src={m.data.image} alt={m.data.name} loading="lazy" /> : (
                   <div class="item__ph" aria-hidden="true"><img src="/images/dcw-logo-512.webp" width="512" height="467" alt="" loading="lazy" /><span>Product photo</span></div>
                 )}
@@ -26,12 +26,21 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
                 <h2 class="display">{m.data.name}</h2>
                 {w && <a href={`/roster/${w.id}/`} class="item__w">{w.data.name}</a>}
                 {m.data.sizes.length > 0 && <p class="item__sizes">{m.data.sizes.join(' · ')}</p>}
+                {m.data.sizeLinks.length > 0 ? (
+                  <div id={`buy-${m.id}`}>
+                    <p class="item__pick"><b class="display">From ${Math.min(...m.data.sizeLinks.map((s) => s.price))}</b><span>Pick your size to buy</span></p>
+                    <div class="sizes">
+                      {m.data.sizeLinks.map((s) => <a href={s.link} target="_blank" rel="noopener" class="sizes__btn"><b>{s.size}</b><span>${s.price}</span></a>)}
+                    </div>
+                  </div>
+                ) : (
                 <div class="item__row">
                   <b class="display">{m.data.sizes.length > 0 ? 'From ' : ''}${m.data.price}</b>
                   {m.data.squareLink
                     ? <a href={m.data.squareLink} class="btn" target="_blank" rel="noopener">Buy now</a>
                     : <span class="btn item__soon">Online soon</span>}
                 </div>
+                )}
                 {m.data.priceNote && <p class="item__note">{m.data.priceNote}</p>}
                 {m.data.note && <p class="item__note">{m.data.note}</p>}
               </div>
@@ -75,4 +84,13 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
   .item__row b { white-space: nowrap; }
   .item__row { flex-wrap: wrap; gap: 0.8rem; }
   .item__soon { background: rgba(255,255,255,0.06) !important; color: var(--muted) !important; cursor: default; box-shadow: none !important; }
+  .item__pick { display: flex; align-items: baseline; gap: 0.8rem; margin: 0.9rem 0 0.7rem; }
+  .item__pick b { font-size: 1.8rem; }
+  .item__pick span { font-size: 0.85rem; color: var(--muted); }
+  .sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+  .sizes__btn { display: grid; place-items: center; padding: 0.55rem 0.2rem; background: rgba(255,255,255,0.05); border: 1px solid var(--line); transition: 0.2s; }
+  .sizes__btn b { font: 700 1rem var(--font-head); color: #fff; }
+  .sizes__btn span { font-size: 0.72rem; color: var(--muted); }
+  .sizes__btn:hover { background: var(--blue); border-color: var(--blue); }
+  .sizes__btn:hover span { color: #fff; }
 </style>
