@@ -25,11 +25,12 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
               <div class="item__info">
                 <h2 class="display">{m.data.name}</h2>
                 {w && <a href={`/roster/${w.id}/`} class="item__w">{w.data.name}</a>}
+                {m.data.description && <p class="item__desc">{m.data.description}</p>}
                 {m.data.sizes.length > 0 && <p class="item__sizes">{m.data.sizes.join(' · ')}</p>}
                 {m.data.sizeLinks.length > 0 ? (
                   <div id={`buy-${m.id}`}>
-                    <p class="item__pick"><b class="display">From ${Math.min(...m.data.sizeLinks.map((s) => s.price))}</b><span>Pick your size to buy</span></p>
-                    <div class="sizes">
+                    <p class="item__pick"><b class="display">From ${Math.min(...m.data.sizeLinks.map((s) => s.price))}</b><span>Pick your {m.data.optionLabel} to buy</span></p>
+                    <div class:list={["sizes", { "sizes--wide": m.data.sizeLinks.some((s) => s.size.length > 4) }]}>
                       {m.data.sizeLinks.map((s) => <a href={s.link} target="_blank" rel="noopener" class="sizes__btn"><b>{s.size}</b><span>${s.price}</span></a>)}
                     </div>
                   </div>
@@ -93,4 +94,7 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
   .sizes__btn span { font-size: 0.72rem; color: var(--muted); }
   .sizes__btn:hover { background: var(--blue); border-color: var(--blue); }
   .sizes__btn:hover span { color: #fff; }
+  .item__desc { margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--silver); }
+  .sizes--wide { grid-template-columns: 1fr 1fr; }
+  .sizes--wide .sizes__btn b { font-size: 0.9rem; text-align: center; }
 </style>

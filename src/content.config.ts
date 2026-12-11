@@ -97,6 +97,8 @@ const merch = defineCollection({
     sizes: z.array(z.string()).default([]),
     sizeLinks: z.array(z.object({ size: z.string(), price: z.number(), link: z.string() })).default([]), // one Square link per size
     note: z.string().optional(), // small print under the price
+    description: z.string().optional(),
+    optionLabel: z.string().default('size'), // "Pick your ___ to buy"
     tag: z.string().optional(), // e.g. "New", "Limited"
     wrestler: z.string().optional(), // roster file name, links the item to a profile
     order: z.number().default(100),
