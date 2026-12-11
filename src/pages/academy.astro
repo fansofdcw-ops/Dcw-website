@@ -49,7 +49,25 @@ import { academy } from '../site.config';
           <li>Alabama Pro Wrestling Hall of Famer</li>
           <li>Wrestler, referee and agent</li>
         </ul>
+        <dl class="coach__career">
+          <div><dt>Wrestler</dt><dd class="display">1983–2000</dd></div>
+          <div><dt>Referee</dt><dd class="display">2000–2016</dd></div>
+          <div><dt>Producer</dt><dd class="display">2012–present</dd></div>
+        </dl>
+        <p>Scott Armstrong has been with Diamond Championship Wrestling since 2022. He is the executive producer of DCW's flagship television program, Synergy, and the head trainer of the Diamond Mine Wrestling Academy in Mobile, AL.</p>
+        <p>Scott was trained by his father, WWE Hall of Famer "Bullet" Bob Armstrong. He is the definition of multi-talented, with success in organizations around the world as a wrestler, a referee and a backstage producer. DCW is very grateful to have Mr. Armstrong on our team!</p>
       </div>
+    </div>
+    <div class="wrap words reveal-stagger">
+      <blockquote class="words__card">
+        <span class="eyebrow">Training philosophy</span>
+        <p>"I start with the basics and let the students learn at their own pace. Our students learn how to navigate not only the ring, but also the ins and outs of sports entertainment."</p>
+      </blockquote>
+      <blockquote class="words__card words__card--rule">
+        <span class="eyebrow">Rule #1</span>
+        <p class="display">Respect the business. Respect your colleagues. Respect yourself.</p>
+        <p>"This business has put food on the table my entire life, and it can for you too if you work hard enough for it."</p>
+      </blockquote>
     </div>
     <div class="wrap staff reveal-stagger">
       <div class="staff__card"><span class="eyebrow">Head trainer</span><b class="display">Scott Armstrong</b></div>
@@ -139,4 +157,15 @@ import { academy } from '../site.config';
     .staff { grid-template-columns: 1fr; } .perks { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .coach { align-items: start; }
+  .coach__career { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.6rem 0 1.4rem; }
+  .coach__career div { padding: 0.8rem 1.1rem; background: var(--panel); border-left: 3px solid var(--blue); }
+  .coach__career dt { font: 700 0.7rem var(--font-head); letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-bright); }
+  .coach__career dd { margin: 0.2rem 0 0; font-size: 1.4rem; }
+  .words { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3rem; }
+  .words__card { margin: 0; padding: 2rem; background: var(--panel); border-top: 3px solid var(--blue); }
+  .words__card p { color: var(--silver); font-size: 1.1rem; margin: 0.8rem 0 0; }
+  .words__card--rule { background: linear-gradient(160deg, rgba(21,113,198,0.25), var(--panel) 65%); }
+  .words__card--rule p.display { color: #fff; font-size: 1.9rem; line-height: 1.1; }
+  @media (max-width: 760px) { .words { grid-template-columns: 1fr; } }
 </style>
