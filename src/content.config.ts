@@ -92,7 +92,10 @@ const merch = defineCollection({
     name: z.string(),
     price: z.number(),
     image: z.string().optional(), // path under /public
-    squareLink: z.string(), // Square payment link or Buy Button link
+    squareLink: z.string().default(''), // Square payment link or Buy Button link ('' = not on sale online yet)
+    priceNote: z.string().optional(), // e.g. "S–XL $20 · 2XL–4XL $25"
+    sizes: z.array(z.string()).default([]),
+    note: z.string().optional(), // small print under the price
     tag: z.string().optional(), // e.g. "New", "Limited"
     wrestler: z.string().optional(), // roster file name, links the item to a profile
     order: z.number().default(100),

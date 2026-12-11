@@ -74,7 +74,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       {[0, 1].map(() => (
         <span>
           {next && <>Next show · {next.data.title} · {month(next.data.date)} {day(next.data.date)} <i>◆</i></>}
-          Live events twice a month <i>◆</i> Diamond Mine Academy tryouts open <i>◆</i> New merch drop <i>◆</i> Synergy · Tuesdays 7 PM CT on YouTube <i>◆</i>
+          Live events twice a month <i>◆</i> Diamond Mine Academy tryouts open <i>◆</i> New merch: The Diamond Standard tee <i>◆</i> Synergy · Tuesdays 7 PM CT on YouTube <i>◆</i>
         </span>
       ))}
     </div>

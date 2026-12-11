@@ -16,7 +16,7 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
           const w = m.data.wrestler ? byId[m.data.wrestler] : undefined;
           return (
             <article class="item">
-              <a href={m.data.squareLink} class="item__media" target="_blank" rel="noopener">
+              <a href={m.data.squareLink || undefined} class="item__media" target="_blank" rel="noopener">
                 {m.data.image ? <img src={m.data.image} alt={m.data.name} loading="lazy" /> : (
                   <div class="item__ph" aria-hidden="true"><img src="/images/dcw-logo-512.webp" width="512" height="467" alt="" loading="lazy" /><span>Product photo</span></div>
                 )}
@@ -25,19 +25,24 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
               <div class="item__info">
                 <h2 class="display">{m.data.name}</h2>
                 {w && <a href={`/roster/${w.id}/`} class="item__w">{w.data.name}</a>}
+                {m.data.sizes.length > 0 && <p class="item__sizes">{m.data.sizes.join(' · ')}</p>}
                 <div class="item__row">
-                  <b class="display">${m.data.price}</b>
-                  <a href={m.data.squareLink} class="btn" target="_blank" rel="noopener">Buy now</a>
+                  <b class="display">{m.data.sizes.length > 0 ? 'From ' : ''}${m.data.price}</b>
+                  {m.data.squareLink
+                    ? <a href={m.data.squareLink} class="btn" target="_blank" rel="noopener">Buy now</a>
+                    : <span class="btn item__soon">Online soon</span>}
                 </div>
+                {m.data.priceNote && <p class="item__note">{m.data.priceNote}</p>}
+                {m.data.note && <p class="item__note">{m.data.note}</p>}
               </div>
             </article>
           );
         })}
       </div>
-      <div class="more reveal">
+      {site.shopLink && site.shopLink !== '#' && <div class="more reveal">
         <div><h2 class="display">Looking for more?</h2><p>The full catalog, sizes and stock live in the DCW store.</p></div>
         <a href={site.shopLink} class="btn btn--steel" target="_blank" rel="noopener">Visit the full store</a>
-      </div>
+      </div>}
       <p class="secure">🔒 Checkout is handled by Square. DCW never sees or stores your card details.</p>
     </div>
   </section>
@@ -65,4 +70,9 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
   .secure { color: var(--muted); font-size: 0.9rem; margin-top: 1.4rem; }
   @media (max-width: 1020px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .item__sizes { margin: 0.3rem 0 0; font: 600 0.8rem var(--font-head); letter-spacing: 0.12em; color: var(--silver); }
+  .item__note { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  .item__row b { white-space: nowrap; }
+  .item__row { flex-wrap: wrap; gap: 0.8rem; }
+  .item__soon { background: rgba(255,255,255,0.06) !important; color: var(--muted) !important; cursor: default; box-shadow: none !important; }
 </style>
