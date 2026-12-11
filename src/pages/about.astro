@@ -21,7 +21,7 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
   </section>
   <section class="section section--ink">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Legends &amp; national names</span><h2 class="display section-title">Who we've <span class="steel-text">worked with</span></h2></div></div>
+      <div class="section-head reveal"><div><span class="eyebrow">Legends &amp; national stars</span><h2 class="display section-title">Star <span class="steel-text">power</span></h2><p class="names__sub">Wrestling legends and national names who have graced the DCW ring.</p></div></div>
       <ul class="names reveal-stagger">
         {notable.map((n) => <li><b class="display">{n.name}</b>{n.note && <span>{n.note}</span>}</li>)}
       </ul>
@@ -84,4 +84,5 @@ const socials = Object.entries(site.socials).filter(([, u]) => u);
   .names li { padding: 1.1rem 1.3rem; background: var(--panel); border-left: 3px solid var(--blue); display: grid; gap: 0.2rem; }
   .names b { font-size: 1.35rem; line-height: 1.1; }
   .names span { font-size: 0.85rem; color: var(--muted); }
+  .names__sub { color: var(--silver); font-size: 1.1rem; margin: 0.6rem 0 0; }
 </style>
