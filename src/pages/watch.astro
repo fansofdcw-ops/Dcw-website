@@ -45,7 +45,7 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
       <div class="eps reveal-stagger">
         {older.length > 0
           ? older.map((ep) => (
-              <figure class="ep"><YouTube id={ep.id} title={ep.title} /><figcaption><b class="display">{ep.title}</b><span>{ep.date}</span></figcaption></figure>
+              <figure class="ep"><YouTube id={ep.id} title={ep.title} /><figcaption><b class="display">{ep.title}</b><span>{shortDate(new Date(ep.date))}</span></figcaption></figure>
             ))
           : placeholders.map((i) => (
               <figure class="ep"><div class="ph"><span class="display">EP</span></div><figcaption><b class="display">Synergy episode</b><span>Sample slot {i + 1}</span></figcaption></figure>
@@ -130,6 +130,7 @@ const placeholders = Array.from({ length: 6 }, (_, i) => i);
   @keyframes zoomin { from { opacity: 0; transform: scale(1.3); filter: blur(10px); } to { opacity: 1; transform: none; } }
   .wh__when { font-size: clamp(1.8rem, 4vw, 3rem); color: var(--white); margin: 0 0 1.4rem; }
   .wh__cd :global(.cd) { justify-content: center; }
+  .wh__cd :global(.scd__hiatus) { text-align: center; }
   .wh__btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
   .wl { max-width: 1000px; box-shadow: 0 30px 80px -20px rgba(43,140,240,0.45); border: 1px solid rgba(43,140,240,0.35); }
   .ph { aspect-ratio: 16 / 9; display: grid; place-content: center; justify-items: center; gap: 0.8rem; background: radial-gradient(60% 60% at 50% 50%, #0f2747, #04060a); }

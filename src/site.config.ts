@@ -65,7 +65,19 @@ export const synergy = {
   youtubeChannel: 'https://www.youtube.com/@dcw-tv',
   // Newest episodes first. The id is the part after "v=" in a YouTube link.
   episodes: [
-    // { id: 'dQw4w9WgXcQ', title: 'Synergy Ep. 48', date: '2026-12-08' },
+    { id: 'sKHiFhvz7JM', title: 'Synergy Ep. 24', date: '2026-11-24' },
+    { id: 'I5lO1TATFII', title: 'Synergy Ep. 23', date: '2026-11-17' },
+    { id: 'ZAUYo4YimFU', title: 'Synergy Ep. 22', date: '2026-11-10' },
+    { id: 'bg1MkWDhur4', title: 'Synergy Ep. 21', date: '2026-11-03' },
+    { id: 'EfVACk7_tek', title: 'Synergy Ep. 20', date: '2026-09-03' },
+    { id: 'fgn0UR-CmZA', title: 'Synergy Ep. 19', date: '2026-09-01' },
+    { id: 'DISLYjjN2bQ', title: 'Synergy Ep. 18', date: '2026-08-27' },
+    { id: 'gyBUCXolSMg', title: 'Synergy Ep. 17', date: '2026-08-25' },
+    { id: '9yj-jrsdG8s', title: 'Synergy Ep. 16', date: '2026-08-20' },
+    { id: '41SyX-m7lac', title: 'Synergy Ep. 15', date: '2026-08-19' },
+    { id: 'y5vW54mPm_w', title: 'Synergy Ep. 14', date: '2026-05-26' },
+    { id: '2ZGJK5tlP8I', title: 'Synergy Ep. 13', date: '2026-05-19' },
+    { id: '99-kTPU4Hm8', title: 'Synergy Ep. 12', date: '2026-04-28' },
   ] as { id: string; title: string; date: string }[],
 };
 
