@@ -38,6 +38,7 @@ import { academy } from '../site.config';
   </section>
 
   <section class="section">
+    <div class="wrap section-head reveal"><div><span class="eyebrow">Diamond Mine staff</span><h2 class="display section-title">Meet the <span class="steel-text">trainers</span></h2></div></div>
     <div class="wrap coach reveal">
       <div class="coach__photo"><img src="/images/academy-scott-armstrong.webp" width="440" height="550" alt="Scott Armstrong, head trainer" loading="lazy" /></div>
       <div>
@@ -69,9 +70,18 @@ import { academy } from '../site.config';
         <p>"This business has put food on the table my entire life, and it can for you too if you work hard enough for it."</p>
       </blockquote>
     </div>
-    <div class="wrap staff reveal-stagger">
-      <div class="staff__card"><span class="eyebrow">Head trainer</span><b class="display">Scott Armstrong</b></div>
-      <div class="staff__card"><span class="eyebrow">Trainer</span><b class="display">Marcel Pringle</b></div>
+    <div class="wrap coach coach--flip reveal">
+      <div class="coach__photo"><img src="/images/academy-marcel-pringle.webp" width="480" height="600" alt="Marcel Pringle, trainer" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow">Trainer</span>
+        <h2 class="display section-title">"Marvelous" Marcel <span class="steel-text">Pringle</span></h2>
+        <dl class="coach__career">
+          <div><dt>Wrestler</dt><dd class="display">1986–2008</dd></div>
+          <div><dt>Manager</dt><dd class="display">2008–2011</dd></div>
+          <div><dt>Producer</dt><dd class="display">2024–present</dd></div>
+        </dl>
+        <p>The cousin of the one and only Percy Pringle, Marcel is a Gulf Coast wrestling legend. With matches against the likes of Bruiser Brody, Adrian Street and Robert Gibson, his wealth of knowledge and experience is an invaluable asset to the students of the Diamond Mine Academy!</p>
+      </div>
     </div>
     <div class="wrap perks reveal-stagger">
       <div><b class="display">90</b><span>Years of combined training experience</span></div>
@@ -139,9 +149,6 @@ import { academy } from '../site.config';
   .coach__creds { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: 0.7rem; }
   .coach__creds li { position: relative; padding-left: 1.6rem; font: 600 1.1rem var(--font-head); letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
   .coach__creds li::before { content: '◆'; position: absolute; left: 0; color: var(--blue-bright); font-size: 0.8rem; top: 0.25rem; }
-  .staff { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 3.5rem; }
-  .staff__card { padding: 1.6rem; background: var(--panel); border-left: 3px solid var(--blue); display: grid; gap: 0.4rem; }
-  .staff__card b { font-size: 1.8rem; }
     .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
   .perks > div { padding: 1.6rem; background: linear-gradient(160deg, rgba(21,113,198,0.18), var(--panel) 60%); display: grid; gap: 0.3rem; }
   .perks b { font-size: 3rem; line-height: 1; color: var(--blue-bright); }
@@ -154,7 +161,7 @@ import { academy } from '../site.config';
     .steps { grid-template-columns: 1fr 1fr; }
     .info { grid-template-columns: 1fr; }
     .coach__ph, .coach__photo { max-width: 320px; }
-    .staff { grid-template-columns: 1fr; } .perks { grid-template-columns: 1fr 1fr; }
+    .perks { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
   .coach { align-items: start; }
@@ -168,4 +175,8 @@ import { academy } from '../site.config';
   .words__card--rule { background: linear-gradient(160deg, rgba(21,113,198,0.25), var(--panel) 65%); }
   .words__card--rule p.display { color: #fff; font-size: 1.9rem; line-height: 1.1; }
   @media (max-width: 760px) { .words { grid-template-columns: 1fr; } }
+  .coach--flip { margin-top: 5rem; grid-template-columns: 1fr 320px; }
+  .coach--flip .coach__photo { order: 2; }
+  .perks { margin-top: 4rem !important; }
+  @media (max-width: 1020px) { .coach--flip { grid-template-columns: 1fr; } .coach--flip .coach__photo { order: 0; } }
 </style>
