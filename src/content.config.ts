@@ -9,7 +9,8 @@ const roster = defineCollection({
   schema: z.object({
     name: z.string(),
     nickname: z.string().optional(),
-    division: z.enum(['Men', 'Women', 'Tag Team']),
+    division: z.enum(['Men', 'Women', 'Tag Team', 'Officials']),
+    role: z.string().optional(),
     hometown: z.string().optional(),
     height: z.string().optional(),
     weight: z.string().optional(),

@@ -30,7 +30,7 @@ const stats = [
 ].filter(([, v]) => v) as [string, string][];
 const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, string][];
 ---
-<Base title={d.name} description={`${d.name}${d.nickname ? ` "${d.nickname}"` : ''}: DCW ${d.division} roster profile.`}>
+<Base title={d.name} description={d.role ? `${d.name}, ${d.role} of Diamond Championship Wrestling.` : `${d.name}${d.nickname ? ` "${d.nickname}"` : ''}: DCW ${d.division} roster profile.`}>
   <section class="pf" style={`--accent:${d.accent}`}>
     <div class="pf__name-bg display" aria-hidden="true">{d.name}</div>
     <div class="wrap pf__in">
@@ -47,8 +47,9 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
       </div>
       <div class="pf__copy">
         <a href="/roster/" class="pf__back">← Roster</a>
-        <span class="eyebrow">{d.division} division</span>
+        <span class="eyebrow">{d.division === 'Officials' ? 'DCW officials' : `${d.division} division`}</span>
         <h1 class="display pf__title"><span class="steel-text">{d.name}</span></h1>
+        {d.role && <p class="pf__nick">{d.role}</p>}
         {d.nickname && <p class="pf__nick">{d.division === 'Tag Team' ? d.nickname : `"${d.nickname}"`}</p>}
         {d.titles.map((t) => <span class="pf__belt">★ {t}</span>)}
         <dl class="pf__stats">

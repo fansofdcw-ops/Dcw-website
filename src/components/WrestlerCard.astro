@@ -25,6 +25,7 @@ const d = w.data;
     <span class="wc__div">{d.division}</span>
     <h3 class="display">{d.name}</h3>
     {d.titles.length > 0 && <span class="wc__title">★ {d.titles.join(' · ')}</span>}
+    {d.role && <span class="wc__nick">{d.role}</span>}
     {d.nickname && <span class="wc__nick">{d.division === 'Tag Team' ? d.nickname : `"${d.nickname}"`}</span>}
   </div>
   <span class="wc__go" aria-hidden="true">→</span>

@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import WrestlerCard from '../../components/WrestlerCard.astro';
 import { getCollection } from 'astro:content';
 const roster = (await getCollection('roster')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
-const divisions = ['Men', 'Women', 'Tag Team'] as const;
+const divisions = ['Men', 'Women', 'Tag Team', 'Officials'] as const;
 ---
 <Base title="Roster">
   <section class="rh">
@@ -12,7 +12,7 @@ const divisions = ['Men', 'Women', 'Tag Team'] as const;
       <h1 class="display rh__title"><span class="steel-text">The</span> <span class="rh__blue">Roster</span></h1>
       <div class="rh__filters" role="tablist">
         <button class="is-on" data-f="all">All</button>
-        {divisions.map((d) => <button data-f={d}>{d === 'Men' ? "Men's" : d === 'Women' ? "Women's" : 'Tag teams'}</button>)}
+        {divisions.map((d) => <button data-f={d}>{d === 'Men' ? "Men's" : d === 'Women' ? "Women's" : d === 'Tag Team' ? 'Tag teams' : 'Officials'}</button>)}
       </div>
     </div>
   </section>
