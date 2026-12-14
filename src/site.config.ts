@@ -28,6 +28,12 @@ export const site = {
     youtube: 'https://www.youtube.com/@dcw-tv',
   },
   email: 'fansofdcw@gmail.com',
+  // Every website form (Diamond Club signup, academy tryouts, sponsor
+  // inquiries, booking, contact) is emailed to fansofdcw@gmail.com through
+  // Web3Forms. Paste the Access Key that Web3Forms emailed to that inbox
+  // between the quotes. Leave it '' and the forms only show a preview notice.
+  // (This key is safe to be public: it can only send mail TO that inbox.)
+  formKey: '89b88040-7485-478d-aad1-ca876ee4ad2e',
 };
 
 // Notable names who have worked with DCW. `core` = the names in the sponsorship packet
