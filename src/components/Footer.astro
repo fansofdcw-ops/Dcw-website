@@ -15,6 +15,8 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
         <div class="ftr__hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
         <label class="sr-only" for="email">Email address</label>
         <input id="email" name="email" type="email" placeholder="Your email" autocomplete="email" required maxlength="200" />
+        <input type="hidden" name="name" value="Diamond Club signup" />
+        <input type="hidden" name="message" value="New Diamond Club member. Add this email to the DCW mailing list." />
         <button class="btn btn--steel" type="submit">Sign up</button>
         <p class="ftr__msg" role="status" hidden></p>
       </form>
@@ -69,7 +71,7 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
       msg.textContent = 'Welcome to the Diamond Club.';
     } else {
       btn.textContent = 'Sign up';
-      msg.textContent = 'Sorry, that didn\'t go through. Please try again.';
+      msg.textContent = 'Sorry, that didn\'t go through. Please try again.' + (res.message && res.message !== 'network' ? ` (${res.message})` : '');
     }
   });
 </script>

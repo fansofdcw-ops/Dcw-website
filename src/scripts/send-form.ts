@@ -7,7 +7,7 @@ export async function sendForm(form: HTMLFormElement, key: string, formName: str
   // Spam trap: bots fill the hidden field. Pretend it worked and send nothing.
   if (data.company_website) return { ok: true, message: 'sent' };
   delete data.company_website;
-  const who = data.name || data.business || data.email || 'website visitor';
+  const who = (data.name && data.name !== 'Diamond Club signup' ? data.name : '') || data.business || data.email || 'website visitor';
   const body = {
     ...data,
     access_key: key,
