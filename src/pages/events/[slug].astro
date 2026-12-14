@@ -14,6 +14,7 @@ const d = e.data;
 const past = +endsAt(e) <= Date.now();
 const ppv = d.kind === 'PPV';
 const { Content } = await render(e);
+const byName = Object.fromEntries((await getCollection('roster')).map((r) => [r.data.name.toLowerCase(), r]));
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.venue} ${d.address ?? ''} ${d.city}`)}`;
 ---
 <Base title={d.title} description={`${d.title}: ${longDate(d.date)} at ${d.venue}, ${d.city}. DCW ${ppv ? 'pay-per-view' : 'live event'}.`}>
@@ -48,14 +49,32 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
   {d.card.length > 0 && (
     <section class="section">
       <div class="wrap">
-        <div class="section-head reveal"><div><span class="eyebrow">{past ? 'What went down' : 'Announced matches'}</span><h2 class="display section-title">The card</h2></div></div>
+        <div class="section-head reveal"><div><span class="eyebrow">{past ? 'What went down' : 'Announced matches'}</span><h2 class="display section-title">{past && d.card.some((m) => m.winner || m.result) ? 'Results' : 'The card'}</h2></div></div>
         <div class="card reveal-stagger">
           {d.card.map((m, i) => {
-            const [a, b] = m.match.split(/\s+vs\.?\s+/i);
+            const sides = m.match.split(/\s+vs\.?\s+/i);
+            if (sides.length < 2) sides.push('TBA');
+            const won = (n: string) => !!m.winner && n.toLowerCase() === m.winner.toLowerCase();
+            const decided = !!m.winner;
+            const tag = [i === 0 && m.stipulation ? 'Main event' : '', m.stipulation].filter(Boolean).join(' · ');
             return (
-              <article class:list={['bout', { 'bout--main': i === 0, 'bout--title': m.title }]}>
-                {m.stipulation && <span class="bout__stip">{i === 0 ? 'Main event · ' : ''}{m.stipulation}</span>}
-                <div class="bout__row"><span class="bout__name display">{a}</span><span class="bout__vs display">VS</span><span class="bout__name bout__name--r display">{b ?? 'TBA'}</span></div>
+              <article class:list={['bout', { 'bout--main': i === 0, 'bout--title': m.title || /champion/i.test(m.result ?? ''), 'bout--multi': sides.length > 2 }]}>
+                {tag && <span class="bout__stip">{tag}</span>}
+                <div class="bout__row">
+                  {sides.map((n, j) => {
+                    const w = byName[n.toLowerCase()];
+                    const label = w ? <a href={`/roster/${w.id}/`}>{n}</a> : n;
+                    return (
+                      <>
+                        {j > 0 && <span class="bout__vs display">VS</span>}
+                        <span class:list={['bout__name display', { 'bout__name--r': j > 0 && j === sides.length - 1 && sides.length === 2, 'is-win': won(n), 'is-loss': decided && !won(n) }]}>
+                          {label}{won(n) && <em class="bout__w">Winner</em>}
+                        </span>
+                      </>
+                    );
+                  })}
+                </div>
+                {m.result && <span class="bout__res">{m.result}</span>}
               </article>
             );
           })}
@@ -110,6 +129,17 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
   .bout--main .bout__name { font-size: clamp(2rem, 5vw, 3.6rem); }
   .bout__vs { font-size: 1.3rem; color: #fff; background: var(--blue); width: 3.2rem; height: 3.2rem; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
   .bout--main .bout__vs { width: 4.6rem; height: 4.6rem; font-size: 1.8rem; box-shadow: 0 0 40px var(--blue-glow); }
+  .bout--multi .bout__row { grid-template-columns: none; display: flex; flex-wrap: wrap; justify-content: center; }
+  .bout--multi .bout__name { text-align: center; }
+  .bout__name a { color: inherit; }
+  .bout__name a:hover { color: var(--blue-bright); }
+  .bout__name.is-loss { color: var(--muted); }
+  .bout__name.is-win { color: #fff; }
+  .bout__name { position: relative; }
+  .bout__w { position: absolute; left: 0; right: 0; top: 100%; display: block; font: 700 0.7rem var(--font-head); font-style: normal; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-top: 0.25rem; }
+  .bout__res { display: block; text-align: center; margin-top: 1.4rem; font: 700 0.75rem var(--font-head); letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver); }
+  .bout--title .bout__res { color: var(--gold); }
+  @media (max-width: 640px) { .bout__row { grid-template-columns: none; display: flex; flex-direction: column; } .bout__w { position: static; } .bout__name, .bout__name--r { text-align: center; } }
   .note { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
   .twocol { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
   .prose { color: var(--silver); font-size: 1.08rem; }
