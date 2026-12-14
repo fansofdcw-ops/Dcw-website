@@ -152,14 +152,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 0.95; color: var(--white); }
 .section--ink { background: var(--ink); }
 .slant-top { clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%); margin-top: -4vw; padding-top: calc(clamp(4.5rem, 9vw, 8rem) + 4vw); }
 
-/* sample-content badge so nobody mistakes placeholders for real info */
-.sample-flag {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 90;
-  background: #ffcc00; color: #111; font: 700 0.72rem/1 var(--font-head);
-  letter-spacing: 0.12em; text-transform: uppercase; padding: 0.55rem 0.8rem; border-radius: 2px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
-}
-
 /* ---------- scroll reveal ---------- */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }

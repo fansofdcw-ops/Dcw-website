@@ -6,8 +6,8 @@ import { site } from '../site.config';
 import { getEvents, endsAt } from '../lib/events';
 const synergyEnds = (await getEvents()).all.filter((e) => e.data.title === 'Synergy').map((e) => endsAt(e).toISOString());
 
-interface Props { title?: string; description?: string; showSampleFlag?: boolean }
-const { title, description = site.description, showSampleFlag = true } = Astro.props;
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.tagline}`;
 ---
 <!doctype html>
@@ -31,7 +31,6 @@ const fullTitle = title ? `${title} | ${site.short}` : `${site.name} | ${site.ta
     <main id="main"><slot /></main>
     <Footer />
     <script type="application/json" id="synergy-ends" set:html={JSON.stringify(synergyEnds)} />
-    {showSampleFlag && <div class="sample-flag">Preview · sample content</div>}
     <script>
       // The site is pre-built, so shows that ended since the last update are removed here.
       const now = Date.now();
