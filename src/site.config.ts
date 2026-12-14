@@ -125,3 +125,14 @@ export const nav = [
   { label: 'Sponsors', href: '/sponsors/' },
   { label: 'About', href: '/about/' },
 ];
+
+// Sponsor logos shown under "Proudly supported by" on the home page, in this order.
+// To add one: put the logo in public/images/sponsors/, then add a line below.
+// `bg` = the logo's own background color, so the tile around it blends in.
+// `link` (optional) = the sponsor's website; leave it out for no link.
+export const sponsorLogos: { name: string; logo: string; bg: string; link?: string }[] = [
+  { name: 'Big Bad Breakfast', logo: '/images/sponsors/big-bad-breakfast.webp', bg: '#75253e' },
+  { name: 'The Stables Bar, Mobile AL', logo: '/images/sponsors/the-stables-bar.webp', bg: '#a7a5a6' },
+  { name: 'AOTCS', logo: '/images/sponsors/aotcs.webp', bg: '#ffffff' },
+  { name: '97.5 WABD', logo: '/images/sponsors/wabd-975.webp', bg: '#2b282a' },
+];
