@@ -4,6 +4,9 @@ kind: PPV
 date: 2027-03-19T19:00:00-05:00
 doors: 6:00 PM
 tapings: 0
+ppv:
+  price: 11.99
+  onSale: false # flip to true once the payment setup is finished
 venue: Bullet Bob Armstrong Memorial Arena
 address: 13115 N Wintzell Ave
 city: Bayou La Batre, AL 36509

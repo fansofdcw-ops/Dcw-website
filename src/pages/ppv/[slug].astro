@@ -1,0 +1,80 @@
+---
+// Buy and watch page for an in-house pay-per-view: /ppv/<event>/
+// Buying sends people to Square's checkout. After payment, the backend (worker/index.ts)
+// emails them a private link back to this page with ?t=<code>, which unlocks the player.
+import Base from '../../layouts/Base.astro';
+import Countdown from '../../components/Countdown.astro';
+import { getEvents, endsAt } from '../../lib/events';
+import { longDate, time } from '../../lib/format';
+
+export async function getStaticPaths() {
+  return (await getEvents()).all
+    .filter((e) => e.data.kind === 'PPV' && e.data.ppv)
+    .map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const d = e.data;
+const p = d.ppv!;
+const price = `$${p.price.toFixed(2)}`;
+---
+<Base title={`Watch ${d.title} live`} description={`Stream ${d.title} live from ${d.venue}, ${longDate(d.date)}. ${price} includes the live show and the replay.`}>
+  <section class="pv" data-ppv={e.id} data-starts={d.date.toISOString()} data-ends={endsAt(e).toISOString()}>
+    <div class="wrap pv__in">
+      <a href={`/events/${e.id}/`} class="pv__back">← Event details</a>
+      <span class="eyebrow" style="color:var(--gold)">Pay-per-view · Live stream</span>
+      <h1 class="display pv__title"><span class="gold-text">{d.title}</span></h1>
+      <p class="pv__meta display">{longDate(d.date)} · Bell {time(d.date)} CT</p>
+
+      <!-- Player: shown once a valid viewing code is found -->
+      <div class="pv__player" hidden>
+        <div class="pv__frame"></div>
+        <p class="pv__note"></p>
+      </div>
+
+      <!-- Messages (payment received, link problems, another device) -->
+      <p class="pv__msg" role="status" hidden></p>
+
+      <!-- Buy / recover: shown when there is no viewing code -->
+      <div class="pv__buy">
+        <p class="pv__pitch">One price, <b>{price}</b>, gets you the live show and the replay afterward. Watch on your phone, computer, or cast it to your TV.</p>
+        {p.onSale ? (
+          <button type="button" class="btn pv__buybtn">Buy the stream · {price}</button>
+        ) : (
+          <p class="pv__soon display">Stream on sale soon</p>
+        )}
+        <div class="pv__cd"><Countdown to={d.date} /></div>
+
+        <form class="pv__resend">
+          <label for="pv-email">Already bought it? We'll email your viewing link again.</label>
+          <div class="pv__row">
+            <input id="pv-email" name="email" type="email" required autocomplete="email" placeholder="Email you used at checkout" />
+            <button type="submit" class="btn btn--ghost">Resend my link</button>
+          </div>
+        </form>
+        <p class="pv__fine">Your link works on one device at a time. Questions? Reply to your receipt email.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script src="../../scripts/ppv.ts"></script>
+
+<style>
+  .pv { background: radial-gradient(55% 80% at 75% 10%, rgba(217,165,32,0.22), transparent 70%), var(--black); padding: 7rem 0 5rem; min-height: 80vh; }
+  .pv__in { display: grid; gap: 1rem; }
+  .pv__back { color: var(--silver); font-size: 0.9rem; }
+  .pv__title { font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 0.95; margin: 0; }
+  .pv__meta { color: var(--silver); font-size: 1.15rem; margin: 0 0 1rem; }
+  .pv__frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; overflow: hidden; }
+  .pv__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pv__note, .pv__fine { color: var(--silver); font-size: 0.9rem; }
+  .pv__msg { background: rgba(217,165,32,0.12); border: 1px solid rgba(217,165,32,0.4); padding: 0.9rem 1.1rem; border-radius: 8px; max-width: 60ch; }
+  .pv__buy { display: grid; gap: 1.25rem; max-width: 60ch; }
+  .pv__pitch { font-size: 1.1rem; margin: 0; }
+  .pv__buybtn { justify-self: start; font-size: 1.1rem; }
+  .pv__soon { color: var(--gold); font-size: 1.4rem; margin: 0; }
+  .pv__resend { display: grid; gap: 0.5rem; margin-top: 1.5rem; }
+  .pv__resend label { color: var(--silver); }
+  .pv__row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .pv__row input { flex: 1 1 16rem; padding: 0.75rem 0.9rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: inherit; font: inherit; }
+</style>

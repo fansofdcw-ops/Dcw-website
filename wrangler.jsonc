@@ -1,12 +1,30 @@
 // Cloudflare hosting settings. The site is plain files from the "dist" folder,
-// served by Cloudflare's global network. No server code runs yet.
+// served by Cloudflare's global network. The only server code is the pay-per-view
+// backend in worker/index.ts, which handles addresses starting with /api/.
+// Setup steps for it are in docs/ppv-setup.md.
 {
   "name": "dcw-website",
   "compatibility_date": "2026-12-09",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // Where purchases and viewing links are stored. Create it once with
+  // `npx wrangler kv namespace create PPV` and paste the id it prints here.
+  "kv_namespaces": [{ "binding": "PPV", "id": "PASTE_KV_NAMESPACE_ID_HERE" }],
+  // Settings that are not secret. Secret keys are added in the Cloudflare dashboard
+  // (Workers & Pages > dcw-website > Settings > Variables and Secrets), never here.
+  "vars": {
+    "SITE_URL": "https://dcw2017.com",
+    "SQUARE_ENV": "production",
+    "SQUARE_LOCATION_ID": "PASTE_SQUARE_LOCATION_ID",
+    "STREAM_CUSTOMER_CODE": "PASTE_STREAM_CUSTOMER_CODE",
+    "MAIL_FROM": "DCW Pay-Per-View <ppv@dcw2017.com>"
+  },
+  "observability": { "enabled": true },
   // Lets Cloudflare build a preview link for each pull request
   "previews": {}
 }

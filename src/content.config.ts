@@ -40,6 +40,15 @@ const events = defineCollection({
     kind: z.enum(['Live Event', 'PPV']).default('Live Event'),
     date: z.coerce.date(), // bell time, local
     streamLink: z.string().optional(), // PPV livestream link
+    // In-house pay-per-view (sold on dcw2017.com/ppv/<event>/). Leave out to use streamLink instead.
+    ppv: z
+      .object({
+        price: z.number().default(11.99), // stream price in dollars
+        liveInput: z.string().optional(), // Cloudflare Stream live input ID (from the Stream dashboard)
+        replay: z.string().optional(), // Cloudflare Stream video ID of the recording, once it exists
+        onSale: z.boolean().default(true), // false = hide the Buy button
+      })
+      .optional(),
     tapings: z.number().default(2), // Synergy episodes taped at this show
     doors: z.string().optional(),
     venue: z.string(),
