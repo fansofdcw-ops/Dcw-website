@@ -1,5 +1,5 @@
 ---
 title: Tag Team Championship
-holder: lone-wolves
+holder: Uncle Earl & Aaron Stone
 order: 5
 ---
