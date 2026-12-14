@@ -1,11 +1,16 @@
 ---
-// A secure form. In step 3 the "action" is pointed at the form service so
-// submissions land in DCW's inbox. Until then, submitting shows a preview notice.
+// A secure form. Submissions are emailed to fansofdcw@gmail.com (see formKey in
+// src/site.config.ts). With no key set, submitting shows a preview notice.
+import { site } from '../site.config';
+import { FORM_ENDPOINT } from '../scripts/send-form';
 interface Field { name: string; label: string; type?: string; required?: boolean; options?: string[]; full?: boolean; placeholder?: string }
 interface Props { id: string; fields: Field[]; submit: string; formName: string }
 const { id, fields, submit, formName } = Astro.props;
+const key = site.formKey;
 ---
-<form class="fm" id={id} data-form={formName} method="post" action="#">
+<form class="fm" id={id} data-form={formName} data-key={key} method="post" action={key ? FORM_ENDPOINT : '#'}>
+  {key && <input type="hidden" name="access_key" value={key} />}
+  {key && <input type="hidden" name="subject" value={`DCW website: ${formName}`} />}
   <input type="hidden" name="form" value={formName} />
   <!-- spam trap: real people never see or fill this -->
   <div class="fm__hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
@@ -30,13 +35,32 @@ const { id, fields, submit, formName } = Astro.props;
   </div>
 </form>
 <script>
+  import { sendForm } from '../scripts/send-form';
   document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((f) => {
-    if (f.getAttribute('action') !== '#') return;
-    f.addEventListener('submit', (e) => {
+    const msg = f.querySelector<HTMLElement>('.fm__msg')!;
+    const btn = f.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const key = f.dataset.key;
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const msg = f.querySelector<HTMLElement>('.fm__msg')!;
       msg.hidden = false;
-      msg.textContent = 'Preview only: this form gets connected to DCW\'s inbox before launch.';
+      msg.classList.remove('fm__msg--err');
+      if (!key) {
+        msg.textContent = 'Preview only: this form gets connected to DCW\'s inbox before launch.';
+        return;
+      }
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      const res = await sendForm(f, key, f.dataset.form!);
+      btn.disabled = false;
+      btn.textContent = label;
+      if (res.ok) {
+        f.reset();
+        msg.textContent = 'Got it! Thanks, we\'ll be in touch soon.';
+      } else {
+        msg.classList.add('fm__msg--err');
+        msg.textContent = 'Sorry, that didn\'t go through. Please try again or email fansofdcw@gmail.com.';
+      }
     });
   });
 </script>
@@ -52,5 +76,7 @@ const { id, fields, submit, formName } = Astro.props;
   .fm input:focus, .fm select:focus, .fm textarea:focus { outline: none; border-bottom-color: var(--blue-bright); background: rgba(43,140,240,0.08); }
   .fm__foot { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; margin-top: 0.4rem; }
   .fm__msg { margin: 0; color: var(--blue-bright); font-size: 0.95rem; }
+  .fm__msg--err { color: #ff6b6b; }
+  .fm button:disabled { opacity: 0.6; cursor: wait; }
   @media (max-width: 640px) { .fm { grid-template-columns: 1fr; } }
 </style>

@@ -38,3 +38,14 @@ built and published automatically within a minute or two.
 Security headers (HTTPS-only, a strict content security policy, no
 framing) are set in `public/_headers`. If you embed something new from
 another website, its address must be added there or the browser will block it.
+
+## Website forms (where submissions go)
+
+Every form on the site (Diamond Club signup, Academy tryout application, sponsor
+inquiry, Book DCW, Contact) is emailed to **fansofdcw@gmail.com** through
+[Web3Forms](https://web3forms.com). Each email's subject says which form it came
+from, and hitting Reply answers the person who filled it in.
+
+To turn it on (or change the inbox): get an Access Key at web3forms.com for the
+inbox, then paste it into `formKey` in `src/site.config.ts`. With no key, forms
+show a "preview only" notice instead of sending.

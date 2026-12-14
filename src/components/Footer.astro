@@ -11,10 +11,12 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
         <h2 class="display">First to know. First in line.</h2>
         <p>Show announcements, presale codes and card reveals, straight to your inbox.</p>
       </div>
-      <form class="ftr__form" data-signup>
+      <form class="ftr__form" data-signup data-key={site.formKey}>
+        <div class="ftr__hp" aria-hidden="true"><label>Leave blank<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label></div>
         <label class="sr-only" for="email">Email address</label>
-        <input id="email" type="email" placeholder="Your email" autocomplete="email" required />
+        <input id="email" name="email" type="email" placeholder="Your email" autocomplete="email" required maxlength="200" />
         <button class="btn btn--steel" type="submit">Sign up</button>
+        <p class="ftr__msg" role="status" hidden></p>
       </form>
     </div>
   </div>
@@ -48,15 +50,33 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
 </footer>
 
 <script>
-  // Email signup gets connected to the newsletter service in step 3
-  document.querySelector<HTMLFormElement>('[data-signup]')?.addEventListener('submit', (e) => {
+  import { sendForm } from '../scripts/send-form';
+  // Diamond Club signups are emailed to fansofdcw@gmail.com (formKey in site.config)
+  const f = document.querySelector<HTMLFormElement>('[data-signup]');
+  f?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const btn = (e.target as HTMLFormElement).querySelector('button')!;
-    btn.textContent = 'Coming soon';
+    const btn = f.querySelector('button')!;
+    const msg = f.querySelector<HTMLElement>('.ftr__msg')!;
+    if (!f.dataset.key) { btn.textContent = 'Coming soon'; return; }
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    const res = await sendForm(f, f.dataset.key, 'Diamond Club signup');
+    btn.disabled = false;
+    msg.hidden = false;
+    if (res.ok) {
+      f.reset();
+      btn.textContent = 'You\'re in!';
+      msg.textContent = 'Welcome to the Diamond Club.';
+    } else {
+      btn.textContent = 'Sign up';
+      msg.textContent = 'Sorry, that didn\'t go through. Please try again.';
+    }
   });
 </script>
 
 <style>
+  .ftr__hp { position: absolute; left: -9999px; }
+  .ftr__msg { flex-basis: 100%; margin: 0.4rem 0 0; color: var(--silver); font-size: 0.9rem; }
   .ftr { background: #040507; border-top: 1px solid var(--line); }
   .ftr__signup { background: linear-gradient(100deg, #0d3f73 0%, var(--blue) 55%, #0d3f73 100%); position: relative; overflow: hidden; }
   .ftr__signup::before { content: ''; position: absolute; right: -80px; top: -120px; width: 420px; height: 420px; background: rgba(255,255,255,0.07); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
@@ -65,7 +85,7 @@ const socials = Object.entries(site.socials).filter(([, url]) => url);
   .ftr__signup .eyebrow::before { background: #fff; }
   .ftr__signup h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0.5rem 0; }
   .ftr__signup p { margin: 0; color: #e3eefa; }
-  .ftr__form { display: flex; gap: 0.6rem; }
+  .ftr__form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .ftr__form input { flex: 1; min-width: 0; padding: 0.95rem 1rem; font: inherit; border: 0; background: rgba(0,0,0,0.35); color: #fff; border-bottom: 2px solid #fff; }
   .ftr__form input::placeholder { color: #c5d6ea; }
   .ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding: 4rem 0 3rem; }
