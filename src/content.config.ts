@@ -54,7 +54,13 @@ const events = defineCollection({
     flyer: z.string().optional(), // path under /public, e.g. /images/events/name.webp
     partners: z.array(z.string()).default([]), // sponsors shown on the event page
     card: z
-      .array(z.object({ match: z.string(), stipulation: z.string().optional(), title: z.boolean().default(false) }))
+      .array(z.object({
+          match: z.string(), // "Name vs Name" (add more "vs Name" for 3+ way matches)
+          stipulation: z.string().optional(),
+          title: z.boolean().default(false),
+          winner: z.string().optional(), // after the show: the winner, spelled exactly as in `match`
+          result: z.string().optional(), // after the show: e.g. "No Contest", "New Tag Team Champions"
+        }))
       .default([]),
     sample: z.boolean().default(false),
   }),
