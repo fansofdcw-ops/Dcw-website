@@ -13,27 +13,27 @@ vipLabel: VIP guest experience
 flyer: /images/events/2026-12-11-christmas-bash.webp
 partners: [Misfit Toy Mission, Big Bad Breakfast, AOTCS, 97.5 WABD, The Stables Bar]
 card:
-  - match: Crusher Cottrell vs Ace Lee
-    winner: Ace Lee
-  - match: Leo Valentino vs Zamir Dixon
-    winner: Leo Valentino
-  - match: Wilson Reed vs Hezi Bills vs Air O'Naira
-    winner: Air O'Naira
-  - match: Masen Mosley vs Judas Haze
-    winner: Judas Haze
+  - match: Bobbi Thunder & Gigi Turner vs "The Exquisite" Kalen
+    result: No Contest
+  - match: The Kid vs Isiah Cone
+    winner: The Kid
+  - match: Cajun Thibo vs Quinten Black
+    result: No Contest
+  - match: Thaddeus Collins vs Bobby Ford
+    winner: Thaddeus Collins
   - match: Lone Wolves vs Uncle Earl & Aaron Stone
     stipulation: Tag Team Championship
     title: true
     winner: Uncle Earl & Aaron Stone
     result: New Tag Team Champions
-  - match: Thaddeus Collins vs Bobby Ford
-    winner: Thaddeus Collins
-  - match: Cajun Thibo vs Quinten Black
-    result: No Contest
-  - match: The Kid vs Isiah Cone
-    winner: The Kid
-  - match: Bobbi Thunder & Gigi Turner vs "The Exquisite" Kalen
-    result: No Contest
+  - match: Masen Mosley vs Judas Haze
+    winner: Judas Haze
+  - match: Wilson Reed vs Hezi Bills vs Air O'Naira
+    winner: Air O'Naira
+  - match: Leo Valentino vs Zamir Dixon
+    winner: Leo Valentino
+  - match: Crusher Cottrell vs Ace Lee
+    winner: Ace Lee
 ---
 DCW's **Christmas Bash** toy drive with the **Misfit Toy Mission** is in the books. Thank you to everyone who brought a toy and packed the Bullet Bob Armstrong Memorial Arena.
 

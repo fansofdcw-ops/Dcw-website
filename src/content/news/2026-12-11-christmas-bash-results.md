@@ -5,7 +5,7 @@ summary: Uncle Earl & Aaron Stone dethroned the Lone Wolves, and Ace Lee took do
 kind: Results
 ---
 
-Full results from **Christmas Bash** (December 11, 2026) at the Bullet Bob Armstrong Memorial Arena in Bayou La Batre:
+Full results from **Christmas Bash** (December 11, 2026) at the Bullet Bob Armstrong Memorial Arena in Bayou La Batre, in match order:
 
 - **Ace Lee** defeated Crusher Cottrell
 - **Leo Valentino** defeated Zamir Dixon
