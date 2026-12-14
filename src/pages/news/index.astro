@@ -21,6 +21,11 @@ const [lead, ...rest] = posts;
           <span class="date">{shortDate(lead.data.date)} · Read more →</span>
         </a>
       )}
+      <div class="soon reveal" data-kind="Podcast">
+        <span class="kind kind--podcast">Podcast</span>
+        <h2 class="display">Coming soon</h2>
+        <p>The official DCW podcast is on the way. Stay tuned for episodes, interviews and behind-the-scenes talk.</p>
+      </div>
       <div class="grid reveal-stagger">
         {rest.map((n) => (
           <a href={`/news/${n.id}/`} class="post" data-kind={n.data.kind}>
@@ -39,6 +44,7 @@ const [lead, ...rest] = posts;
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((x) => x.classList.toggle('is-on', x === b));
     document.querySelectorAll<HTMLElement>('[data-kind]').forEach((p) => { p.hidden = b.dataset.k !== 'All' && p.dataset.kind !== b.dataset.k; });
+    document.querySelector('.soon')?.classList.toggle('is-shown', b.dataset.k === 'Podcast');
   }));
 </script>
 <style>
@@ -57,6 +63,10 @@ const [lead, ...rest] = posts;
   .kind { align-self: flex-start; display: inline-block; font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; padding: 0.3rem 0.6rem; background: var(--blue); color: #fff; }
   .kind--results { background: #2c313c; }
   .kind--podcast { background: var(--steel); color: var(--black); }
+  .soon { display: none; padding: 3rem; margin-bottom: 1.4rem; background: var(--panel); border: 1px dashed var(--line); }
+  .soon.is-shown { display: block; }
+  .soon h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 1rem 0; }
+  .soon p { color: var(--silver); font-size: 1.1rem; max-width: 60ch; margin: 0; }
   .date { font: 500 0.8rem var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); }
   [hidden] { display: none !important; }
   @media (max-width: 1020px) { .grid { grid-template-columns: 1fr; } .lead { padding: 2rem; } }

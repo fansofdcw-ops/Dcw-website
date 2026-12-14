@@ -21,7 +21,7 @@ const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
 const featured = roster.filter((r) => r.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 
 const champs = (await getCollection('champions')).sort((a, b) => a.data.order - b.data.order);
-const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 2);
 ---
 <Base>
   <!-- ============ HERO ============ -->
@@ -241,6 +241,12 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
             <span class="post__date">{shortDate(n.data.date)}</span>
           </a>
         ))}
+        <div class="post post--soon">
+          <span class="post__kind post__kind--podcast">Podcast</span>
+          <h3 class="display">Coming soon</h3>
+          <p>The official DCW podcast is on the way. Stay tuned for episodes, interviews and behind-the-scenes talk.</p>
+          <span class="post__date">Stay tuned</span>
+        </div>
       </div>
     </div>
   </section>
@@ -388,6 +394,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   .post__kind { align-self: flex-start; font: 700 0.68rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; padding: 0.3rem 0.6rem; background: var(--blue); color: #fff; }
   .post__kind--results { background: #2c313c; }
   .post__kind--podcast { background: var(--steel); color: var(--black); }
+  .post--soon { border-style: dashed; }
+  .post--soon:hover { transform: none; }
+  .post--soon:hover::after { transform: scaleX(0); }
   .post h3 { font-size: 1.6rem; font-weight: 400; line-height: 1.05; }
   .post p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
   .post__date { font: 500 0.8rem var(--font-head); letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); }
