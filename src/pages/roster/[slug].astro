@@ -47,7 +47,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
       </div>
       <div class="pf__copy">
         <a href="/roster/" class="pf__back">← Roster</a>
-        <span class="eyebrow">{d.division === 'Officials' ? 'DCW officials' : `${d.division} division`}</span>
+        <span class="eyebrow">{d.division === 'Officials' ? 'DCW officials' : d.division === 'Commentary' ? 'DCW commentary team' : `${d.division} division`}</span>
         <h1 class="display pf__title"><span class="steel-text">{d.name}</span></h1>
         {d.role && <p class="pf__nick">{d.role}</p>}
         {d.nickname && <p class="pf__nick">{d.division === 'Tag Team' ? d.nickname : `"${d.nickname}"`}</p>}
