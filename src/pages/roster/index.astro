@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import WrestlerCard from '../../components/WrestlerCard.astro';
 import { getCollection } from 'astro:content';
 const roster = (await getCollection('roster')).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
-const divisions = ['Men', 'Women', 'Tag Team', 'Officials', 'Commentary'] as const;
+const divisions = ['Men', 'Women', 'Tag Team', 'Officials', 'Broadcast Team'] as const;
 ---
 <Base title="Roster">
   <section class="rh">
@@ -21,12 +21,13 @@ const divisions = ['Men', 'Women', 'Tag Team', 'Officials', 'Commentary'] as con
       {roster.map((w) => <div data-div={w.data.division}><WrestlerCard w={w} /></div>)}
     </div>
   </section>
-  <section class="section ct" data-band="Commentary" style="padding-top:1rem">
+  <section class="section ct" data-band="Broadcast Team" style="padding-top:1rem">
     <div class="wrap ct__inner">
       <div class="ct__copy">
-        <span class="eyebrow">Behind the desk</span>
+        <span class="eyebrow">The broadcast team</span>
         <h2 class="display ct__title"><span class="steel-text">The voices</span> <span class="rh__blue">of DCW</span></h2>
         <ul class="ct__list">
+          <li><a href="/roster/david-manning/"><b class="display">David "Storm" Manning</b><span>Ring Announcer</span></a></li>
           <li><a href="/roster/landon-corbin/"><b class="display">Landon Corbin</b><span>Color Commentator</span></a></li>
           <li><a href="/roster/spenser-hunt/"><b class="display">Spenser Hunt</b><span>Play-by-Play Analyst</span></a></li>
         </ul>

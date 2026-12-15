@@ -1,6 +1,6 @@
 ---
 name: Spenser Hunt
-division: Commentary
+division: Broadcast Team
 role: Play-by-Play Analyst
 photo: /images/roster/spenser-hunt.webp
 order: 211
