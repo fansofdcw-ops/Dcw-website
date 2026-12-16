@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { getCollection } from 'astro:content';
 import { initials, monthYear, shortDate } from '../lib/format';
+import { resolveHolder } from '../lib/champions';
 const roster = await getCollection('roster');
 const byId = Object.fromEntries(roster.map((r) => [r.id, r]));
 const champs = (await getCollection('champions')).sort((a, b) => a.data.order - b.data.order);
@@ -12,19 +13,22 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
 <Base title="Champions" description="The current champions of Diamond Championship Wrestling.">
   <PageHero eyebrow="Holding the gold" title="DCW" accent="Champions" gold sub="The men and women who stand at the top of Diamond Championship Wrestling." />
   {champs.map((c, i) => {
-    const w = byId[c.data.holder];
-    const name = w ? w.data.name : c.data.holder;
+    const { name, members } = resolveHolder(c.data.holder, byId);
+    const w = members.length === 1 ? members[0] : undefined;
+    const team = members.length > 1 && members.every((m) => m.data.photo);
     const days = daysSince(c.data.since);
     return (
       <section class:list={['section', { 'section--ink': i % 2 === 1 }]}>
         <div class="wrap belt reveal">
-          {w?.data.photo
+          {team
+            ? <div class="belt__photo belt__photo--team">{members.map((m) => <a href={`/roster/${m.id}/`}><img src={m.data.photo} alt={m.data.name} loading="lazy" /></a>)}</div>
+            : w?.data.photo
             ? <div class="belt__photo"><img src={w.data.photo} alt={name} loading="lazy" /></div>
             : <div class="belt__plate" aria-hidden="true"><span class="display">{initials(name)}</span></div>}
           <div class="belt__info">
             <span class="eyebrow" style="color:var(--gold)">{c.data.title}</span>
             {c.data.subtitle && <p class="belt__sub">{c.data.subtitle}</p>}
-            <h2 class="display belt__name">{w ? <a href={`/roster/${w.id}/`}>{name}</a> : name}</h2>
+            <h2 class="display belt__name">{w ? <a href={`/roster/${w.id}/`}>{name}</a> : members.length > 1 ? members.map((m, j) => <>{j > 0 && ' & '}<a href={`/roster/${m.id}/`}>{m.data.name}</a></>) : name}</h2>
             <div class="belt__stats">
               {c.data.since && <div><span>Won</span><b class="display">{monthYear(c.data.since)}</b></div>}
               {days !== null && c.data.since && <div><span>Days as champion</span><b class="display" data-since={c.data.since.toISOString()}>{days}</b></div>}
@@ -56,6 +60,9 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
 </script>
 <style>
   .belt__photo { width: 300px; aspect-ratio: 4 / 5; position: relative; background: radial-gradient(70% 55% at 50% 75%, rgba(217,165,32,0.5), transparent 70%); border-bottom: 3px solid var(--gold); }
+  .belt__photo--team { display: flex; justify-content: center; }
+  .belt__photo--team a { position: relative; width: 56%; height: 100%; flex: none; }
+  .belt__photo--team a + a { margin-left: -12%; }
   .belt__photo img { position: absolute; inset: auto 0 0 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 30px rgba(0,0,0,0.7)); }
   .belt { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; }
   .belt__plate { width: 200px; height: 200px; display: grid; place-items: center; background: var(--gold-metal); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); filter: drop-shadow(0 0 40px rgba(217,165,32,0.5)); animation: shine 4s ease-in-out infinite; }
