@@ -24,7 +24,7 @@ const nextShow = (await getEvents()).upcoming
 const nextMatch = nextShow?.data.card.find((m) => m.match.toLowerCase().includes(d.name.toLowerCase()));
 
 const stats = [
-  ['Hometown', d.hometown],
+  ['Billed from', d.hometown],
   ['Height', d.height],
   ['Weight', d.weight],
   ['Finisher', d.finisher],
