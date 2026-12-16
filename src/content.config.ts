@@ -20,6 +20,7 @@ const roster = defineCollection({
     titles: z.array(z.string()).default([]),
     socials: z
       .object({
+        facebook: z.string().optional(),
         instagram: z.string().optional(),
         x: z.string().optional(),
         tiktok: z.string().optional(),
