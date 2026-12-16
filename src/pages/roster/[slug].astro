@@ -130,7 +130,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
   .pf__stats dt { font: 700 0.7rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
   .pf__stats dd { margin: 0.25rem 0 0; font-size: 1.7rem; color: var(--white); }
   .pf__btns { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .pf__social { display: flex; gap: 1.4rem; margin-top: 1.6rem; }
+  .pf__social { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.6rem; }
   .pf__social a { font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
   .pf__social a:hover { color: var(--white); }
   .pf__next { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; margin-top: -1.5rem; position: relative; z-index: 2; padding: 1.4rem 1.6rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gold); transition: transform 0.3s var(--ease); }
