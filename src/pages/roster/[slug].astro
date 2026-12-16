@@ -4,6 +4,7 @@ import WrestlerCard from '../../components/WrestlerCard.astro';
 import { getCollection, render } from 'astro:content';
 import { initials, month, day } from '../../lib/format';
 import { getEvents, endsAt } from '../../lib/events';
+import { socialLabels } from '../../site.config';
 
 export async function getStaticPaths() {
   const roster = await getCollection('roster');
@@ -63,7 +64,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
         </div>
         {socials.length > 0 && (
           <div class="pf__social">
-            {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener">{k}</a>)}
+            {socials.map(([k, v]) => <a href={v} target="_blank" rel="noopener">{socialLabels[k] ?? k}</a>)}
           </div>
         )}
       </div>
