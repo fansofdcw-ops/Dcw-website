@@ -73,6 +73,7 @@ const champions = defineCollection({
     subtitle: z.string().optional(),
     holder: z.string(), // roster file name (slug) or plain name
     since: z.coerce.date().optional(),
+    wonAt: z.string().optional(), // show where the current reign began, e.g. "All Sales Final 3"
     // Past holders, newest first
     history: z
       .array(z.object({ holder: z.string(), won: z.coerce.date(), lost: z.coerce.date().optional(), note: z.string().optional() }))

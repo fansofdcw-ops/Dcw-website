@@ -31,6 +31,7 @@ const daysSince = (d?: Date) => (d ? Math.max(0, Math.floor((+now - +d) / 864000
             <h2 class="display belt__name">{w ? <a href={`/roster/${w.id}/`}>{name}</a> : members.length > 1 ? members.map((m, j) => <>{j > 0 && ' & '}<a href={`/roster/${m.id}/`}>{m.data.name}</a></>) : name}</h2>
             <div class="belt__stats">
               {c.data.since && <div><span>Won</span><b class="display">{monthYear(c.data.since)}</b></div>}
+              {c.data.wonAt && <div><span>Won at</span><b class="display">{c.data.wonAt}</b></div>}
               {days !== null && c.data.since && <div><span>Days as champion</span><b class="display" data-since={c.data.since.toISOString()}>{days}</b></div>}
               {c.data.history.length > 0 && <div><span>Reign</span><b class="display">#{c.data.history.length + 1}</b></div>}
               {w?.data.nickname && w.data.division === 'Tag Team' && <div><span>Members</span><b class="display">{w.data.nickname}</b></div>}
