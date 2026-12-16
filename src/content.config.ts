@@ -22,7 +22,6 @@ const roster = defineCollection({
       .object({
         facebook: z.string().optional(),
         instagram: z.string().optional(),
-        facebook: z.string().optional(),
         x: z.string().optional(),
         tiktok: z.string().optional(),
         youtube: z.string().optional(),
