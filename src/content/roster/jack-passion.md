@@ -2,6 +2,7 @@
 name: Jack Passion
 nickname: The Rarity
 division: Men
+hometown: Long Island, NY
 height: 6'3"
 weight: 235 lbs
 finisher:

@@ -146,7 +146,8 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
   .pf__stats div { background: rgba(14,16,22,0.85); padding: 1rem 1.2rem; }
   .pf__stats dt { font: 700 0.7rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
   .pf__stats dd { margin: 0.25rem 0 0; font-size: 1.7rem; color: var(--white); }
-  .pf__stats .pf__stat-wide { grid-column: 1 / -1; }
+  .pf__stats .pf__stat-wide,
+  .pf__stats div:nth-child(odd):has(+ .pf__stat-wide) { grid-column: 1 / -1; } /* no empty box beside the last stat */
   .pf__btns { display: flex; gap: 1rem; flex-wrap: wrap; }
   .pf__social { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.6rem; }
   .pf__social a { font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
