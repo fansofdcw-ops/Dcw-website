@@ -23,11 +23,11 @@ const nextShow = (await getEvents()).upcoming
   .sort((a, b) => +a.data.date - +b.data.date)[0];
 const nextMatch = nextShow?.data.card.find((m) => m.match.toLowerCase().includes(d.name.toLowerCase()));
 
+const finishers = [d.finisher ?? []].flat();
 const stats = [
   ['Billed from', d.hometown],
   ['Height', d.height],
   ['Weight', d.weight],
-  ['Finisher', d.finisher],
 ].filter(([, v]) => v) as [string, string][];
 const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, string][];
 ---
@@ -57,6 +57,12 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
           {stats.map(([k, v]) => (
             <div><dt>{k}</dt><dd class="display">{v}</dd></div>
           ))}
+          {finishers.length > 0 && (
+            <div class:list={[finishers.length > 1 && 'pf__stat-wide']}>
+              <dt>{finishers.length > 1 ? 'Finishers' : 'Finisher'}</dt>
+              {finishers.map((f) => <dd class="display">{f}</dd>)}
+            </div>
+          )}
         </dl>
         <div class="pf__btns">
           {d.merchLink && <a href={d.merchLink} class="btn">Shop {d.name.split(' ')[0]} merch</a>}
@@ -89,6 +95,17 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
       </div>
       <div class="pf__bio reveal"><Content /></div>
     </div>
+    {d.accomplishments.length > 0 && (
+      <div class="wrap pf__body pf__acc">
+        <div class="reveal">
+          <span class="eyebrow">The résumé</span>
+          <h2 class="display section-title">Accom&shy;plishments</h2>
+        </div>
+        <ul class="pf__acc-list reveal">
+          {d.accomplishments.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+    )}
   </section>
 
   <section class="section section--ink">
@@ -129,6 +146,7 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
   .pf__stats div { background: rgba(14,16,22,0.85); padding: 1rem 1.2rem; }
   .pf__stats dt { font: 700 0.7rem var(--font-head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
   .pf__stats dd { margin: 0.25rem 0 0; font-size: 1.7rem; color: var(--white); }
+  .pf__stats .pf__stat-wide { grid-column: 1 / -1; }
   .pf__btns { display: flex; gap: 1rem; flex-wrap: wrap; }
   .pf__social { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; margin-top: 1.6rem; }
   .pf__social a { font: 700 0.8rem var(--font-head); letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); border-bottom: 2px solid var(--blue); padding-bottom: 0.2rem; }
@@ -142,12 +160,19 @@ const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, strin
   .pf__body { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
   .pf__bio { font-size: 1.15rem; color: var(--silver); max-width: 65ch; }
   .pf__bio :global(p:first-child) { margin-top: 0; }
+  .pf__acc { margin-top: 4rem; }
+  .pf__acc-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-content: start; }
+  .pf__acc-list li { padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--gold); font: 500 1.15rem var(--font-head); color: var(--white); }
   .pf__more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
   @media (max-width: 1020px) {
     .pf__in, .pf__body { grid-template-columns: 1fr; gap: 2rem; }
     .pf__media { max-width: 460px; }
     .pf__more { grid-template-columns: repeat(2, 1fr); }
+    .pf__acc { margin-top: 3rem; }
     .pf__next { grid-template-columns: auto 1fr; }
     .pf__next .btn { grid-column: 1 / -1; justify-self: start; }
+  }
+  @media (max-width: 600px) {
+    .pf__acc-list { grid-template-columns: 1fr; }
   }
 </style>

@@ -14,7 +14,8 @@ const roster = defineCollection({
     hometown: z.string().optional(),
     height: z.string().optional(),
     weight: z.string().optional(),
-    finisher: z.string().optional(),
+    finisher: z.union([z.string(), z.array(z.string())]).optional(), // one move, or a list of moves
+    accomplishments: z.array(z.string()).default([]), // career highlights; current belts go in titles
     photo: z.string().optional(), // path under /public, e.g. /images/roster/name.webp
     accent: z.string().default('#1571C6'),
     titles: z.array(z.string()).default([]),
