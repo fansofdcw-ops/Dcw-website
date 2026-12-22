@@ -20,8 +20,6 @@ photo: /images/roster/jack-passion.webp
 order: 50
 socials:
   facebook: https://www.facebook.com/jackpassion2023
-  instagram: https://www.instagram.com/jackpassion2023/
-  tiktok: https://www.tiktok.com/@jackpassion2023
   x: https://x.com/jackpassion2023
 ---
 Jack Passion began his wrestling journey on July 15, 2023 at the Diamond Mine Wrestling Academy. Jack made his television debut in October of the same year and has been active ever since. During that time he trained under the tutelage of Diamond Mine Head Trainer Scott Armstrong, where he learned the valuable lessons Jack utilizes in and outside the ring.
