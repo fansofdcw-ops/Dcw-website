@@ -5,7 +5,7 @@ division: Men
 hometown: Birmingham, AL
 height: 6'1"
 weight: 170 lbs
-finisher: No Merc-Knee
+finisher: No Merc-Knee (Busaiku Knee)
 accomplishments:
   - Former DCW Tag Team Champion
 photo: /images/roster/masen-mosley.webp

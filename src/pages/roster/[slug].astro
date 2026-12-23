@@ -27,7 +27,7 @@ const finishers = [d.finisher ?? []].flat();
 const stats = [
   ['Billed from', d.hometown],
   ['Height', d.height],
-  ['Weight', d.weight],
+  [d.division === 'Tag Team' ? 'Combined weight' : 'Weight', d.weight],
 ].filter(([, v]) => v) as [string, string][];
 const socials = Object.entries(d.socials).filter(([, v]) => v) as [string, string][];
 ---
