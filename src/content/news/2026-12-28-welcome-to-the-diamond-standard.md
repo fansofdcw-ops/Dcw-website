@@ -5,7 +5,7 @@ summary: Meet the roster, grab official merch, train at the Diamond Mine and get
 kind: News
 ---
 
-The Holidays might be over, but Santa’s got one last gift in his bag: an official website for **Diamond Championship Wrestling**! Since opening its doors in 2017, DCW delivers hard-hitting action, big personalities, and family focused content.
+The Holidays might be over, but Santa’s got one last gift in his bag: an official website for **Diamond Championship Wrestling**! Since opening its doors in 2017, DCW has delivered hard-hitting action, big personalities, and family focused content.
 
 Now you, our DCW family, can dive off the turnbuckle and explore everything DCW has to offer!
 
